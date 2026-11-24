@@ -1,5 +1,5 @@
 // File: GuestbookUpload.js
-// Date: 2025-04-15
+// Date: 2026-11-24
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -138,7 +138,9 @@ function callbackAllXmlObjectsCreatedForUpload()
     // The extension will be defined by the image file that the user selected
     var upload_file_extension = ''; 
 
-    var image_max_size_mb = 1.5;
+    var image_max_size_mb = 2.5;
+
+    console.log("callbackAllXmlObjectsCreatedForUpload Maximum MByte image size: ", image_max_size_mb);
 
     // 20241111 var default_img = 'https://jazzliveaarau.ch/Guestbook/Icons/default_upload_image.jpg';
 
@@ -147,7 +149,7 @@ function callbackAllXmlObjectsCreatedForUpload()
     var caption_select_img = 'Bild wählen';
 
     var input_data = new JazzUploadImageInput(upload_file_name, upload_file_extension, upload_path, 
-            image_max_size_mb, default_img, caption_select_img, eventImageIsUploaded);
+            image_max_size_mb, default_img, caption_select_img, eventImageIsUploaded, eventUserselectedImage);
 
     g_upload_image_object = new JazzUploadImage(getIdDivUploadFileImage(), input_data);
 
@@ -168,24 +170,42 @@ function callbackAllXmlObjectsCreatedForUpload()
 // Event default image is uploaded
 // i_b_hide: true or false
 // There is (or was) a default image in the class JazzUploadImageInput. The object
-// will call this function for every image that has been uploaded. If it is the 
+// will call this function when an image has been uploaded. If it is the 
 // default image that was loaded this function will do nothing.
-// TODO callback functions should be added for the handling of the 
-// forward an back buttons. Both should be hidden when an image is being loaded
-// otherwise the app may fail. Parameter g_one_image_is_uploaded should also be
-// deleted
+// After an image is uploaded, the forward and back buttons will be displayed
+// (both are hidden when an image is being loaded
+// Parameter g_one_image_is_uploaded should also be deleted
 function eventImageIsUploaded(i_b_hide)
 {
+    // console.log("eventImageIsUploaded called with i_b_hide =", i_b_hide);
     if (i_b_hide)
     {
         hideElementDivUploadButtonForwardTwo();
+
+        console.log("eventImageIsUploaded Forward button hidden");
     }
     else
     {
         displayElementDivUploadButtonForwardTwo();
+
+        displayElementDivUploadButtonBackTwo();
+
+        console.log("eventImageIsUploaded Forward and Back buttons displayed");
     }
 
-} // eventSelectedImageIsUploaded
+} // eventImageIsUploaded
+
+// Event user selected an image
+// Hide the forward and back buttons when the new image is being uploaded
+function eventUserselectedImage()
+{
+    hideElementDivUploadButtonForwardTwo();
+
+    hideElementDivUploadButtonBackTwo();
+
+    console.log("eventUserselectedImage Forward and Back buttons hidden");
+
+} // eventUserselectedImage
 
 function initAllInputCodes()
 {
@@ -734,12 +754,9 @@ function onClickForwardTwoButton()
 
 } // onClickReqireCodeButton
 
-// Returns true if the user uploaded one or more images in edit mode
-// TODO Bad solution. Implement something else in JazzUploadImage!
-// For every new image there will be two (2) calls. Why?
-// In edit mode is the default image replaced ==> n_loaded_images = 2
-// (The user never klicked on the upload button for replace ...)
-// Upload of a new image  ==> n_loaded_images = 4
+// Returns true if the user uploaded a new  in edit mode
+// Please note that number of uploaded images excludes the default image
+// 
 function userUploadedAnImageInEditMode()
 {
     var ret_uploaded = false;
@@ -753,7 +770,7 @@ function userUploadedAnImageInEditMode()
 
     var n_loaded_images = g_upload_image_object.getNumberOfUploadedImages();
 
-    if (n_loaded_images >= 4)
+    if (n_loaded_images >= 2) 
     {
         ret_uploaded = true;
     }
