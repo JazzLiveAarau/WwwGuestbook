@@ -1,5 +1,5 @@
 // File: GuestbookUpload.js
-// Date: 2026-11-24
+// Date: 2026-11-28
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -138,7 +138,7 @@ function callbackAllXmlObjectsCreatedForUpload()
     // The extension will be defined by the image file that the user selected
     var upload_file_extension = ''; 
 
-    var image_max_size_mb = 2.5;
+    var image_max_size_mb = 9.5; // TODO After compress with different images more than once the wrong picture may appear
 
     console.log("callbackAllXmlObjectsCreatedForUpload Maximum MByte image size: ", image_max_size_mb);
 
