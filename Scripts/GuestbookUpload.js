@@ -188,14 +188,22 @@ function eventImageIsUploaded(i_b_hide)
     }
     else
     {
-        displayElementDivUploadButtonForwardTwo();
-
-        displayElementDivUploadButtonBackTwo();
-
-        console.log("eventImageIsUploaded Forward and Back buttons displayed");
+        setTimeout(displayForwardAndBackButtons, 3000); // Three seconds
     }
 
 } // eventImageIsUploaded
+
+// Display the forward and back buttons after a delay
+// TODO An event function should be implemented when the new image has been displayed
+function displayForwardAndBackButtons()
+{
+    displayElementDivUploadButtonForwardTwo();
+
+    displayElementDivUploadButtonBackTwo();
+
+    console.log("displayForwardAndBackButtons Forward and Back buttons displayed");
+
+} // displayForwardAndBackButtons
 
 // Event user selected an image
 // Hide the forward and back buttons when the new image is being uploaded
