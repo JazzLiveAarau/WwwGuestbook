@@ -157,6 +157,8 @@ function callbackAllXmlObjectsCreatedForUpload()
 
     JazzUploadImage.initDebugFile();
 
+    UtilImage.initDebugFile();
+
 } // callbackAllXmlObjectsCreatedForUpload
 
 ///////////////////////////////////////////////////////////////////////////////////////////
