@@ -110,7 +110,7 @@ function callbackAllXmlObjectsCreatedForUpload()
 
     hideElementDivUploadContainerTwo();
 
-    setUploadTestInstructions();
+    //QQQQQ setUploadTestInstructions();
 
     // Alternative to instructions with text
     hideElementDivImageUploadIcon();
@@ -430,7 +430,7 @@ function onInputCodeFive()
 // User input of names character
 function onInputTextUpdateNames()
 {
-    var guestbook_names = g_upload_names_text_box.getValue();
+    var guestbook_names = g_admin_names_text_box.getValue();
 
     g_guestbook_data.setImageNames(guestbook_names);
 
@@ -439,7 +439,7 @@ function onInputTextUpdateNames()
 // User input of email character
 function onInputTextUpdateEmail()
 {
-    var guestbook_email = g_upload_email_text_box.getValue();
+    var guestbook_email = g_admin_email_text_box.getValue();
 
     if (!g_guestbook_data.inputCodeEqualToRandomCode())
     {
@@ -479,7 +479,7 @@ function continueChangingEmailAddress()
     {
         return true;
     }
-    g_upload_email_text_box.setValue(g_guestbook_data.m_email);
+    g_admin_email_text_box.setValue(g_guestbook_data.m_email);
 
     return false;
     
@@ -599,7 +599,7 @@ function onClickContactButton()
 {
     setContactDropdownTexts();
     
-    hideElementDivNamesEmailCode();
+    hideElementDivAdminLogin();
 
     displayElementDivContactContainer();
 
@@ -612,7 +612,7 @@ function onClickContactCancelButton()
 {
     hideElementDivContactContainer();
 
-    displayElementDivNamesEmailCode();
+    displayElementDivAdminLogin();
 
     g_upload_window.cancelContact();
 
@@ -688,7 +688,7 @@ function onClickForwardOneButton()
             return;
         }
 
-        hideElementDivNamesEmailCode();
+        hideElementDivAdminLogin();
 
         displayElementDivUploadContainerTwo();
 
@@ -715,7 +715,7 @@ function onClickForwardOneButton()
 // the user comes bac to the start part with email address and names
 function onClickBackTwoButton()
 {
-    displayElementDivNamesEmailCode();
+    displayElementDivAdminLogin();
 
     hideElementDivUploadContainerTwo();
 
@@ -872,7 +872,7 @@ function setControlsEditLastUploadedRecord()
 
     var guest_names = g_guestbook_data.getImageNames();
 
-    g_upload_names_text_box.setValue(guest_names);
+    g_admin_names_text_box.setValue(guest_names);
 
     var header_txt = g_guestbook_data.getImageTitle();
 
@@ -1494,7 +1494,7 @@ class SaveEditedRecord
 // Get and check the guestbook names
 function getGuestbookNames()
 {
-    var guestbook_names = g_upload_names_text_box.getValue();
+    var guestbook_names = g_admin_names_text_box.getValue();
 
     if (!UtilString.twoOrMoreWordsInString(guestbook_names))
     {
@@ -1512,7 +1512,7 @@ function getGuestbookNames()
 // Get and check the guestbook names
 function getGuestbookEmail()
 {
-    var guestbook_email = g_upload_email_text_box.getValue();
+    var guestbook_email = g_admin_email_text_box.getValue();
 
     if (!UtilString.validEmailAddress(guestbook_email))
     {
@@ -1538,9 +1538,9 @@ function setGuestbookNamesAndEmailFromLocalStorage()
        return;
    }
 
-   g_upload_names_text_box.setValue(name_txt);
+   g_admin_names_text_box.setValue(name_txt);
 
-   g_upload_email_text_box.setValue(email_txt); 
+   g_admin_email_text_box.setValue(email_txt); 
 
 } // setGuestbookNamesAndEmailFromLocalStorage
 
@@ -1559,9 +1559,9 @@ function setGuestbookNamesAndEmailForTestVersionMobile()
     // test telephone. The user could also change the email address to his own
     var email_text = "guestjazzliveaarau@gmail.com";
 
-    g_upload_names_text_box.setValue(name_txt);
+    g_admin_names_text_box.setValue(name_txt);
 
-    g_upload_email_text_box.setValue(email_text); 
+    g_admin_email_text_box.setValue(email_text); 
 
 } // setGuestbookNamesAndEmailForTestVersionMobile
 

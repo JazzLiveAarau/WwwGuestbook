@@ -945,6 +945,9 @@ class GuestStr
 
     } // getUploadWindowTitleArray
 
+
+    ///////////////////////// Admin Texts /////////////////////////
+
     // Returns an array with titles for the admin windows
     static getAdminWindowTitleArray()
     {
@@ -964,6 +967,46 @@ class GuestStr
 
     } // getAdminWindowTitleArray
 
+    // Label for the admin textbox names
+    static labelAdminTextBoxNames()
+    {
+        return 'Administrator Vorname und Nachname';
 
+    } // labelAdminTextBoxNames
+
+    // Title (tooltip) for the admin textbox names
+    static titleAdminTextBoxNames()
+    {
+        return 'Name oder Namen des Administrators eingeben.';
+
+    } // titleAdminTextBoxNames
+
+    // Label for the admin textbox email
+    static labelAdminTextBoxEmail()
+    {
+        return 'Administrator E-Mail';
+
+    } // labelAdminTextBoxEmail
+
+    // Title (tooltip) for the admin textbox email
+    static titleAdminTextBoxEmail()
+    {
+        return 'E-Mail-Adresse des Administrators. Die Adresse kann nicht geändert werden.';
+
+    } // titleAdminTextBoxEmail
+
+    // Caption for the button request admin login code
+    static captionButtonRequestLoginCode()
+    {
+        return 'Login Code verlangen';
+
+    } // captionButtonRequestLoginCode
+
+    // Title (tooltip) for the the button request admin login code
+    static titleButtonRequestLoginCode()
+    {
+        return 'Eine E-Mail mit dem Code wird an diese Adresse gesendet ';
+
+    } // titleButtonRequestLoginCode
 
 } // GuestStr

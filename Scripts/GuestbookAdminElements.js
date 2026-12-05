@@ -7,33 +7,33 @@
 //
 // Functions to get identies, objects and hide elements for the application guestbook admin
 
-// Hides the container element div for the names, email and code
-function hideElementDivNamesEmailCode()
+// Hides the container element div for the admin login
+function hideElementDivAdminLogin()
 {
-    getElementDivNamesEmailCode().style.display = 'none';
+    getElementDivAdminLogin().style.display = 'none';
 
 } // hideElementDivNamesEmailCode
 
-// Displays the container element div for the names, email and code
-function displayElementDivNamesEmailCode()
+// Displays the container element div for the admin login
+function displayElementDivAdminLogin()
 {
-    getElementDivNamesEmailCode().style.display = 'block';
+    getElementDivAdminLogin().style.display = 'block';
 
-} // displayElementDivNamesEmailCode
+} // displayElementDivAdminLogin
 
-// Returns the container element div for the names, email and code
-function getElementDivNamesEmailCode()
+// Returns the container element div for the admin login
+function getElementDivAdminLogin()
 {
-    return document.getElementById(getIdDivNamesEmailCode());
+    return document.getElementById(getIdDivAdminLogin());
 
-} // getElementDivNamesEmailCode
+} // getElementDivAdminLogin
 
 // Returns the identity of the container div for the names, email and code
-function getIdDivNamesEmailCode()
+function getIdDivAdminLogin()
 {
-    return 'id_div_upload_names_email_code';
+    return 'id_div_admin_names_email_code';
 
-} // getIdDivNamesEmailCode
+} // getIdDivAdminLogin
 
 // Hides the container element div for the upload of the image
 function hideElementDivUploadContainerTwo()

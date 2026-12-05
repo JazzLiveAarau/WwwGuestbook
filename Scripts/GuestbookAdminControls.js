@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-11-05
+// Date: 2026-12-05
 // Authors: Gunnar Lidén
 
 // Content
@@ -16,11 +16,11 @@
 // Object DisplayImageText for the display of image text
 var g_display_image_text = null;
 
-// Upload names
-var g_upload_names_text_box = null;
+// Admin names
+var g_admin_names_text_box = null;
 
-// Upload email
-var g_upload_email_text_box = null;
+// Admin email
+var g_admin_email_text_box = null;
 
 // The request code button
 var g_request_code_button = null;
@@ -104,9 +104,9 @@ function createUpdateControls()
 {
     createTextImageContainer();
 
-    createTextBoxUpdateNames();
+    createTextBoxAdminNames();
 
-    createTextBoxUpdateEmail();
+    createTextBoxAdminEmail();
 
     createRequestCodeButton();
 
@@ -270,61 +270,61 @@ function createTextImageContainer()
 
 } // createTextImageContainer
 
-// Create the update names text box
-function createTextBoxUpdateNames()
+// Create the admin names text box
+function createTextBoxAdminNames()
 {
-    g_upload_names_text_box = new JazzTextBox("id_upload_names", 'id_div_upload_names');
+    g_admin_names_text_box = new JazzTextBox("id_upload_names", 'id_div_upload_names');
 
-    g_upload_names_text_box.setLabelText(GuestStr.labelTextBoxNames());
+    g_admin_names_text_box.setLabelText(GuestStr.labelAdminTextBoxNames());
 
-    g_upload_names_text_box.setLabelTextPositionAbove();
+    g_admin_names_text_box.setLabelTextPositionAbove();
 
-    g_upload_names_text_box.setSize("39");
+    g_admin_names_text_box.setSize("39");
 
-    g_upload_names_text_box.setValue("");
+    g_admin_names_text_box.setValue("");
 
-    g_upload_names_text_box.setOninputFunctionName("onInputTextUpdateNames");
+    g_admin_names_text_box.setOninputFunctionName("onInputTextUpdateNames");
 
-    g_upload_names_text_box.setReadOnlyFlag(false);
+    g_admin_names_text_box.setReadOnlyFlag(false);
 
-    g_upload_names_text_box.setTitle(GuestStr.titleTextBoxNames());
+    g_admin_names_text_box.setTitle(GuestStr.titleAdminTextBoxNames());
 
-} // createTextBoxUpdateNames
+} // createTextBoxAdminNames
 
 // Sets the size for the update names text box
-function setTextBoxUpdateNamesSizeMobile()
+function setTextBoxAdminNamesSizeMobile()
 {
-    g_upload_names_text_box.setSize(getTextBoxMaxCharsMobile());
+    g_admin_names_text_box.setSize(getTextBoxMaxCharsMobile());
 
-} // setTextBoxUpdateNamesSizeMobile
+} // setTextBoxAdminNamesSizeMobile
 
 // Create the admin email text box
-function createTextBoxUpdateEmail()
+function createTextBoxAdminEmail()
 {
-    g_upload_email_text_box = new JazzTextBox("id_upload_email", 'id_div_upload_email');
+    g_admin_email_text_box = new JazzTextBox("id_upload_email", 'id_div_upload_email');
 
-    g_upload_email_text_box.setLabelText(GuestStr.labelTextBoxEmail());
+    g_admin_email_text_box.setLabelText(GuestStr.labelAdminTextBoxEmail());
 
-    g_upload_email_text_box.setLabelTextPositionAbove();
+    g_admin_email_text_box.setLabelTextPositionAbove();
 
-    g_upload_email_text_box.setSize("39");
+    g_admin_email_text_box.setSize("39");
 
-    g_upload_email_text_box.setValue(""); 
+    g_admin_email_text_box.setValue(""); 
 
-    g_upload_email_text_box.setOninputFunctionName("onInputTextUpdateEmail");
+    g_admin_email_text_box.setOninputFunctionName("onInputTextUpdateEmail");
 
-    g_upload_email_text_box.setReadOnlyFlag(false);
+    g_admin_email_text_box.setReadOnlyFlag(false);
 
-    g_upload_email_text_box.setTitle(GuestStr.titleTextBoxEmail());
+    g_admin_email_text_box.setTitle(GuestStr.titleAdminTextBoxEmail());
 
-} // createTextBoxUpdateEmail
+} // createTextBoxAdminEmail
 
 // Sets the size for the update email text box
-function setTextBoxUpdateEmailSizeMobile()
+function setTextBoxAdminEmailSizeMobile()
 {
-    g_upload_email_text_box.setSize(getTextBoxMaxCharsMobile());
+    g_admin_email_text_box.setSize(getTextBoxMaxCharsMobile());
 
-} // setTextBoxUpdateEmailSizeMobile
+} // setTextBoxAdminEmailSizeMobile
 
 // Creates the request code button
 function createRequestCodeButton()
@@ -333,11 +333,11 @@ function createRequestCodeButton()
 
     g_request_code_button.setOnclickFunctionName("onClickRequestCodeButton");
 
-    g_request_code_button.setCaption(GuestStr.captionButtonRequestCode());
+    g_request_code_button.setCaption(GuestStr.captionButtonRequestLoginCode());
 
     g_request_code_button.setLabelText("");
 
-    g_request_code_button.setTitle(GuestStr.titleButtonRequestCode());
+    g_request_code_button.setTitle(GuestStr.titleButtonRequestLoginCode());
 
 } // createRequestCodeButton
 
