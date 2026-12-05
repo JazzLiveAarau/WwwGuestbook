@@ -189,6 +189,7 @@ function getIdDivImageUploadIcon()
 
 } // getIdDivImageUploadIcon
 
+/*QQQQQQQ
 // Hides the container element div for the upload start instructions
 function hideElementDivUploadStartInstructions()
 {
@@ -203,6 +204,7 @@ function displayElementDivUploadStartInstructions()
 
 } // displayElementDivUploadStartInstructions
 
+
 // Returns the container element div for the upload start instructions
 function getElementDivUploadStartInstructions()
 {
@@ -216,6 +218,7 @@ function getIdDivUploadStartInstructions()
     return 'id_div_start_instructions';
 
 } // getIdDivUploadStartInstructions
+ QQQQ*/
 
 // Returns the container element <div> continer for the JazzUploadImage object
 function getElementDivUploadFileImage()

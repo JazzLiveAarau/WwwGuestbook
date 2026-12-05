@@ -664,7 +664,7 @@ function onClickRequestCodeButton()
         return;
     }
 
-    hideElementDivUploadStartInstructions();
+    //QQQQ hideElementDivUploadStartInstructions();
 
     sendGuestbookCodeEmailToUser();
 
