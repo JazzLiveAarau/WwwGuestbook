@@ -301,7 +301,7 @@ function setTextBoxAdminNamesSizeMobile()
 // Create the admin email text box
 function createTextBoxAdminEmail()
 {
-    g_admin_email_text_box = new JazzTextBox("id_upload_email", 'id_div_upload_email');
+    g_admin_email_text_box = new JazzTextBox("id_admin_email", 'id_div_admin_email');
 
     g_admin_email_text_box.setLabelText(GuestStr.labelAdminTextBoxEmail());
 
@@ -329,7 +329,7 @@ function setTextBoxAdminEmailSizeMobile()
 // Creates the request code button
 function createRequestCodeButton()
 {
-    g_request_code_button = new JazzButton('id_upload_button_code', 'id_div_upload_button_code');
+    g_request_code_button = new JazzButton('id_admin_button_code', 'id_div_admin_button_code');
 
     g_request_code_button.setOnclickFunctionName("onClickRequestCodeButton");
 
@@ -344,7 +344,7 @@ function createRequestCodeButton()
 // Create the figure one code text box
 function createTextBoxCodeOne()
 {
-    g_code_one_text_box = new JazzTextBox("id_upload_code_one", 'id_div_upload_code_one');
+    g_code_one_text_box = new JazzTextBox("id_admin_code_one", 'id_div_admin_code_one');
 
     g_code_one_text_box.setLabelText(GuestStr.labelTextBoxCodeOne());
 
@@ -371,7 +371,7 @@ function createTextBoxCodeOne()
 // Create the figure two code text box
 function createTextBoxCodeTwo()
 {
-    g_code_two_text_box = new JazzTextBox("id_upload_code_two", 'id_div_upload_code_two');
+    g_code_two_text_box = new JazzTextBox("id_admin_code_two", 'id_div_admin_code_two');
 
     g_code_two_text_box.setLabelText("");
 
@@ -398,7 +398,7 @@ function createTextBoxCodeTwo()
 // Create the figure three code text box
 function createTextBoxCodeThree()
 {
-    g_code_three_text_box = new JazzTextBox("id_upload_code_three", 'id_div_upload_code_three');
+    g_code_three_text_box = new JazzTextBox("id_admin_code_three", 'id_div_admin_code_three');
 
     g_code_three_text_box.setLabelText("");
 
@@ -425,7 +425,7 @@ function createTextBoxCodeThree()
 // Create the figure four code text box
 function createTextBoxCodeFour()
 {
-    g_code_four_text_box = new JazzTextBox("id_upload_code_four", 'id_div_upload_code_four');
+    g_code_four_text_box = new JazzTextBox("id_admin_code_four", 'id_div_admin_code_four');
 
     g_code_four_text_box.setLabelText("");
 
@@ -452,7 +452,7 @@ function createTextBoxCodeFour()
 // Create the figure five code text box
 function createTextBoxCodeFive()
 {
-    g_code_five_text_box = new JazzTextBox("id_upload_code_five", 'id_div_upload_code_five');
+    g_code_five_text_box = new JazzTextBox("id_admin_code_five", 'id_div_admin_code_five');
 
     g_code_five_text_box.setLabelText("");
 
@@ -479,11 +479,11 @@ function createTextBoxCodeFive()
 // Creates the send code button
 function createSendCodeButton()
 {
-    g_send_code_button = new JazzButton('id_upload_button_send', 'id_div_upload_button_send');
+    g_send_code_button = new JazzButton('id_admin_button_send', 'id_div_admin_button_send');
 
     g_send_code_button.setOnclickFunctionName("onClickForwardOneButton");
 
-    g_send_code_button.setCaption(GuestStr.captionButtonSendCode());
+    g_send_code_button.setCaption(GuestStr.captionButtonSendCode() + " TODO Move button to page search");
 
     g_send_code_button.setLabelText("");
 

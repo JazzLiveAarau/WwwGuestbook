@@ -129,7 +129,7 @@ function getElementDivInputCode()
 // Returns the identity of the container div for the input of the code
 function getIdDivInputCode()
 {
-    return 'id_div_upload_code';
+    return 'id_div_admin_code';
 
 } // getIdDivInputCode
 
@@ -157,7 +157,7 @@ function getElementDivButtonSendCode()
 // Returns the identity of the container div for the button send code
 function getIdDivButtonSendCode()
 {
-    return 'id_div_upload_button_send';
+    return 'id_div_admin_button_send';
 
 } // getIdDivButtonSendCode
 

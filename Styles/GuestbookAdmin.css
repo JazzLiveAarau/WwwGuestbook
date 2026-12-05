@@ -196,32 +196,32 @@ button
     font-weight: bold;
 }
 
-.cl_div_upload_email
+.cl_div_admin_email
 {
     /* border: solid 1px yellow; */
     clear: both;    
 }
 
 
-.cl_div_upload_email input
+.cl_div_admin_email input
 {
     font-weight: bold;
 }
 
-.cl_div_upload_button_code
+.cl_div_admin_button_code
 {
     /* border: solid 1px yellow; */
     clear: both;    
 }
 
-.cl_div_upload_code
+.cl_div_admin_code
 {
     /* border: solid 1px yellow; */
     overflow: hidden;
     clear: both;    
 }
 
-.cl_div_upload_code_cell_one
+.cl_div_admin_code_cell_one
 {
     /* border: solid 1px green; */
     min-width: 30px;
@@ -229,7 +229,7 @@ button
     float: left;
 }
 
-.cl_div_upload_code_cell
+.cl_div_admin_code_cell
 {
     /* border: solid 1px blue; */
     padding-top: 16px;
@@ -238,13 +238,13 @@ button
     float: left;
 }
 
-.cl_div_upload_code_cell_one input
+.cl_div_admin_code_cell_one input
 {
     font-weight: bold;
     text-align: center;
 }
 
-.cl_div_upload_code_cell input
+.cl_div_admin_code_cell input
 {
     font-weight: bold;
     text-align: center;
