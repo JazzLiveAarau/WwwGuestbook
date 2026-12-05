@@ -165,7 +165,7 @@ function modifyGuiForMobile()
     {
         return;
     }
-    var el_guestbook_page = getElementDivGuestbookPage();
+    var el_guestbook_page = getElementDivGuestbookAdminPage();
 
     if (null == el_guestbook_page)
     {

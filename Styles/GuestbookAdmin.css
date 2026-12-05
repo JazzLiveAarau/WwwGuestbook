@@ -11,7 +11,7 @@ Defines all style classes for the application guestbook admin
 */
 
 /* The whole page */
-.cl_upload_page
+.cl_admin_page
 {
     border: solid 2px blue;
     font-family: 'Arial';

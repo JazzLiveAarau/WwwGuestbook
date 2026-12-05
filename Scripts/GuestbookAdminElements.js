@@ -574,25 +574,25 @@ function getIdDivUploadTextsConcert()
 
 } // getIdDivUploadTextsConcert
 
-// Returns the container element div for the guestbook main page
-function getElementDivGuestbookPage()
+// Returns the container element div for the guestbook admin main page
+function getElementDivGuestbookAdminPage()
 {
-    var elements_array = document.getElementsByClassName(getClassDivGuestbookPage());
+    var elements_array = document.getElementsByClassName(getClassDivGuestbookAdminPage());
 
     if (elements_array.length != 1)
     {
-        alert("getElementDivGuestbookPage Programming error get array with a given class name");
+        alert("getElementDivGuestbookAdminPage Programming error get array with a given class name for admin page");
 
         return null;
     }
     
     return elements_array[0];
 
-} // getElementDivGuestbookPage
+} // getElementDivGuestbookAdminPage
 
-// Returns the class for the container div for the guestbook main page
-function getClassDivGuestbookPage()
+// Returns the class for the container div for the guestbook admin main page
+function getClassDivGuestbookAdminPage()
 {
-    return 'cl_upload_page';
+    return 'cl_admin_page';
 
-} // getClassDivGuestbookPage
+} // getClassDivGuestbookAdminPage
