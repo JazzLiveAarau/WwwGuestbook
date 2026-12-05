@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2025-04-18
+// Date: 2026-12-05
 // Author: Gunnar Liden
 
 // File content
@@ -944,6 +944,26 @@ class GuestStr
         return upload_window_title_array;
 
     } // getUploadWindowTitleArray
+
+    // Returns an array with titles for the admin windows
+    static getAdminWindowTitleArray()
+    {
+        var admin_window_title_array = [];
+
+        admin_window_title_array[0] = 'Admin Login';
+	
+        admin_window_title_array[1] = 'Bild wählen';
+    
+        admin_window_title_array[2] = 'Texte eingeben';
+
+        admin_window_title_array[3] = 'Änderung eines Beitrags';
+
+        admin_window_title_array[4] = 'Beitrag suchen';
+
+        return admin_window_title_array;
+
+    } // getAdminWindowTitleArray
+
 
 
 } // GuestStr
