@@ -189,37 +189,6 @@ function getIdDivImageUploadIcon()
 
 } // getIdDivImageUploadIcon
 
-/*QQQQQQQ
-// Hides the container element div for the upload start instructions
-function hideElementDivUploadStartInstructions()
-{
-    getElementDivUploadStartInstructions().style.display = 'none';
-
-} // hideElementDivUploadStartInstructions
-
-// Displays the container element div for the upload start instructions
-function displayElementDivUploadStartInstructions()
-{
-    getElementDivUploadStartInstructions().style.display = 'block';
-
-} // displayElementDivUploadStartInstructions
-
-
-// Returns the container element div for the upload start instructions
-function getElementDivUploadStartInstructions()
-{
-    return document.getElementById(getIdDivUploadStartInstructions());
-
-} // getElementDivUploadStartInstructions
-
-// Returns the identity of the container div for the upload start instructions
-function getIdDivUploadStartInstructions()
-{
-    return 'id_div_start_instructions';
-
-} // getIdDivUploadStartInstructions
- QQQQ*/
-
 // Returns the container element <div> continer for the JazzUploadImage object
 function getElementDivUploadFileImage()
 {
