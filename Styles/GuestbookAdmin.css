@@ -1,5 +1,5 @@
 /* 
-File: GuestbookAdmin.css Date: 2026-12-05
+File: GuestbookAdmin.css Date: 2026-12-07
 
 Author: Gunnar Liden
 
@@ -95,7 +95,7 @@ button
     background-color: white;
 }
 
-.cl_div_container_contact
+.cl_div_container_search_record
 {
     /* border: solid 1px yellow; */
     padding-left: 25px;
@@ -124,7 +124,7 @@ button
     clear: both;    
 }
 
-.cl_div_contact_textbox_last_rec
+.cl_div_container_search_record
 {
     /* border: solid 1px green; */
     margin-top: 10px;

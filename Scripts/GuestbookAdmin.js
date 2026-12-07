@@ -124,11 +124,11 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     hideElementDivInputCode();
 
-    hideElementDivButtonSendCode();
+    hideElementDivButtonEditRecord();
 
     hideElementDivContactButton();
 
-    hideElementDivContactContainer();
+    hideElementDivSearchRecordContainer();
 
     hideDivUploadTextsRemark();
 
@@ -349,7 +349,7 @@ function inputCodeIsEqualToRandomCode()
 {
     if (g_guestbook_data.inputCodeEqualToRandomCode())
     {
-        displayElementDivButtonSendCode();
+        displayElementDivButtonEditRecord();
         setBackgroundColorValidElementDivInputCode();
         displayElementDivContactButton();
     }
@@ -358,7 +358,7 @@ function inputCodeIsEqualToRandomCode()
         // alert("Code ist falsch");
         setBackgroundColorInvalidElementDivInputCode();
 
-        hideElementDivButtonSendCode();
+        hideElementDivButtonEditRecord();
 
         hideElementDivContactButton();
     }
@@ -455,7 +455,7 @@ function onInputTextUpdateEmail()
                 return;
             }
 
-            hideElementDivButtonSendCode();
+            hideElementDivButtonEditRecord();
 
             hideElementDivInputCode();
     
@@ -602,7 +602,7 @@ function onClickContactButton()
     
     hideElementDivAdminLogin();
 
-    displayElementDivContactContainer();
+    displayElementDivSearchRecordContainer();
 
     g_upload_window.toContact();
 
@@ -611,7 +611,7 @@ function onClickContactButton()
 // User clicked the contact cancel button
 function onClickContactCancelButton()
 {
-    hideElementDivContactContainer();
+    hideElementDivSearchRecordContainer();
 
     displayElementDivAdminLogin();
 
@@ -886,7 +886,7 @@ function setControlsEditLastUploadedRecord()
 {
     debugGuestbookAdmin('setControlsEditLastUploadedRecord Set controls for edit of record');
 
-    hideElementDivContactContainer();
+    hideElementDivSearchRecordContainer();
 
     g_upload_window.toUploadImage();
     

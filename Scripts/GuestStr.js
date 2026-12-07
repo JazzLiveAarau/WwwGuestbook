@@ -1052,4 +1052,18 @@ class GuestStr
 
     } // getAdminEmailArray
 
+    // Label for the textbox search record string
+    static labelTextBoxSearchRecordString()
+    {
+        return 'Suchtext';
+
+    } // labelTextBoxSearchRecordString
+
+    // Title (tooltip) for the textbox search record string
+    static titleTextBoxSearchRecordString()
+    {
+        return 'Bitte Suchtext eingeben';
+
+    } // titleTextBoxSearchRecordString
+
 } // GuestStr

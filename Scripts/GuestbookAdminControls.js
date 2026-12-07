@@ -83,7 +83,7 @@ var g_contact_from_text_box = null;
 var g_contact_email_text_box = null;
 
 // Textbox last uploaded record
-var g_last_record_text_box = null;
+var g_search_string_text_box = null;
 
 // Textarea for the contact message
 var g_contact_msg_textarea = null;
@@ -148,7 +148,7 @@ function createAdminControls()
 
     createTextBoxContactEmail();
 
-    createTextBoxLastRecord();
+    createTextBoxSearchRecord();
 
     createContactMessageTextArea();
 
@@ -479,12 +479,12 @@ function createTextBoxCodeFive()
 // Creates the send code button
 function createSendCodeButton()
 {
-    g_send_code_button = new JazzButton('id_admin_button_send', 'id_div_admin_button_send');
+    g_send_code_button = new JazzButton('id_admin_button_edit', 'id_div_admin_button_edit');
 
     g_send_code_button.setOnclickFunctionName("onClickForwardOneButton");
 
-    g_send_code_button.setCaption(GuestStr.captionButtonSendCode() + " TODO Move button to page search");
-
+    //g_send_code_button.setCaption(GuestStr.captionButtonSendCode() + " TODO Move button to page search");
+    g_send_code_button.setCaption("Editieren");
     g_send_code_button.setLabelText("");
 
     g_send_code_button.setTitle(GuestStr.titleButtonSendCode());
@@ -717,11 +717,13 @@ function createContactButton()
 
     g_contact_button.setOnclickFunctionName("onClickContactButton");
 
-    g_contact_button.setCaption(GuestStr.captionButtonContactAdministrator());
+    //QQg_contact_button.setCaption(GuestStr.captionButtonContactAdministrator());
+
+    g_contact_button.setCaption("Weiter zum Suchen");
 
     g_contact_button.setLabelText("");
 
-    g_contact_button.setTitle(GuestStr.titleButtonContactAdministrator());
+    g_contact_button.setTitle("Titel für Weiter zum Suchen");
 
 } // createContactButton
 
@@ -732,7 +734,8 @@ function createContactCancelButton()
 
     g_contact_cancel_button.setOnclickFunctionName("onClickContactCancelButton");
 
-    g_contact_cancel_button.setCaption(GuestStr.captionButtonContactAdministratorCancel());
+    // g_contact_cancel_button.setCaption(GuestStr.captionButtonContactAdministratorCancel());
+    g_contact_cancel_button.setCaption("Löschen");
 
     g_contact_cancel_button.setLabelText("");
 
@@ -747,7 +750,8 @@ function createContactSendButton()
 
     g_contact_send_button.setOnclickFunctionName("onClickContactSendButton");
 
-    g_contact_send_button.setCaption(GuestStr.captionButtonContactAdministratorSend());
+    // g_contact_send_button.setCaption(GuestStr.captionButtonContactAdministratorSend());
+    g_contact_send_button.setCaption("Ende editieren");
 
     g_contact_send_button.setLabelText("");
 
@@ -843,28 +847,28 @@ function setTextBoxContactEmailSizeMobile()
 } // setTextBoxContactEmailSizeMobile
 
 // Create the last uploaded record text box
-function createTextBoxLastRecord()
+function createTextBoxSearchRecord()
 {
-    g_last_record_text_box = new JazzTextBox("id_contact_textbox_last_rec", 'id_div_contact_textbox_last_rec');
+    g_search_string_text_box = new JazzTextBox("id_string_search_record", 'id_div_string_search_record');
 
-    g_last_record_text_box.setLabelText(GuestStr.labelTextBoxLastRecord());
+    g_search_string_text_box.setLabelText(GuestStr.labelTextBoxSearchRecordString());
 
-    g_last_record_text_box.setLabelTextPositionAbove();
+    g_search_string_text_box.setLabelTextPositionAbove();
 
-    g_last_record_text_box.setSize("39");
+    g_search_string_text_box.setSize("29");
 
-    g_last_record_text_box.setValue("");
+    g_search_string_text_box.setValue("");
 
-    g_last_record_text_box.setReadOnlyFlag(true);
+    g_search_string_text_box.setReadOnlyFlag(true);
 
-    g_last_record_text_box.setTitle(GuestStr.titleTextBoxLastRecord());
+    g_search_string_text_box.setTitle(GuestStr.titleTextBoxSearchRecordString());
 
-} // createTextBoxLastRecord
+} // createTextBoxSearchRecord
 
 // Sets the size for the last uploaded record text box
 function setTextBoxLastRecordSizeMobile()
 {
-    g_last_record_text_box.setSize(getTextBoxMaxCharsMobile());
+    g_search_string_text_box.setSize(getTextBoxMaxCharsMobile());
 
 } // setTextBoxLastRecordSizeMobile
 

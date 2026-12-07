@@ -134,30 +134,30 @@ function getIdDivInputCode()
 } // getIdDivInputCode
 
 // Hides the container element div for the button send code
-function hideElementDivButtonSendCode()
+function hideElementDivButtonEditRecord()
 {
-    getElementDivButtonSendCode().style.display = 'none';
+    getElementDivButtonEditRecord().style.display = 'none';
 
 } // hideElementDivButtonSendCode
 
 // Displays the container element div for the button send code
-function displayElementDivButtonSendCode()
+function displayElementDivButtonEditRecord()
 {
-    getElementDivButtonSendCode().style.display = 'block';
+    getElementDivButtonEditRecord().style.display = 'block';
 
 } // displayElementDivButtonSendCode
 
 // Returns the container element div for the button send code
-function getElementDivButtonSendCode()
+function getElementDivButtonEditRecord()
 {
-    return document.getElementById(getIdDivButtonSendCode());
+    return document.getElementById(getIdDivButtonEditRecord());
 
 } // getElementDivButtonSendCode
 
 // Returns the identity of the container div for the button send code
-function getIdDivButtonSendCode()
+function getIdDivButtonEditRecord()
 {
-    return 'id_div_admin_button_send';
+    return 'id_div_admin_button_edit';
 
 } // getIdDivButtonSendCode
 
@@ -406,49 +406,49 @@ function getIdDivUploadTextsRemark()
 
 } // getIdDivUploadTextsRemark
 
-// Hides the container element div for contact
-function hideElementDivContactContainer()
+// Hides the container element div for search of recort
+function hideElementDivSearchRecordContainer()
 {
-    getElementDivContactContainer().style.display = 'none';
+    getElementDivSearchRecordContainer().style.display = 'none';
 
 } // hideElementDivContactContainer
 
-// Displays the container element div for contact
-function displayElementDivContactContainer()
+// Displays the container element div for search of recort
+function displayElementDivSearchRecordContainer()
 {
-    getElementDivContactContainer().style.display = 'block';
+    getElementDivSearchRecordContainer().style.display = 'block';
 
 } // displayElementDivContactContainer
 
-// Returns the container element div for contact
-function getElementDivContactContainer()
+// Returns the container element div for search of recort
+function getElementDivSearchRecordContainer()
 {
-    return document.getElementById(getIdDivContactContainer());
+    return document.getElementById(getIdDivSearchRecordContainer());
 
 } // getElementDivContactContainer
 
-// Returns the identity of the container div for contact
-function getIdDivContactContainer()
+// Returns the identity of the container div for search of recort
+function getIdDivSearchRecordContainer()
 {
-    return 'id_div_container_contact';
+    return 'id_div_container_search_record';
 
 } // getIdDivContactContainer
 
-// Hides the container element div for contact
+// Hides the container element div for search of recort
 function hideElementDivContactButton()
 {
     getElementDivContactButton().style.display = 'none';
 
 } // hideElementDivContactButton
 
-// Displays the container element div for contact
+// Displays the container element div for search of recort
 function displayElementDivContactButton()
 {
     getElementDivContactButton().style.display = 'block';
 
 } // displayElementDivContactButton
 
-// Returns the container element div for contact
+// Returns the container element div for search of recort
 function getElementDivContactButton()
 {
     return document.getElementById(getIdDivContactButton());
