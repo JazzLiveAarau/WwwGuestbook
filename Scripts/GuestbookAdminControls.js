@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-12-05
+// Date: 2026-12-07
 // Authors: Gunnar Lidén
 
 // Content
@@ -100,7 +100,7 @@ var g_contact_case_drop_down = null;
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Creates all the controls for the web page
-function createUpdateControls()
+function createAdminControls()
 {
     createTextImageContainer();
 
@@ -152,11 +152,11 @@ function createUpdateControls()
 
     createContactMessageTextArea();
 
-    createContactCaseDropdown();
+    createAdminNameDropdown();
 
     modifyGuiForMobile();
 
-} // createUpdateControls
+} // createAdminControls
 
 // Modify GUI for a smartphone
 function modifyGuiForMobile()
@@ -313,7 +313,7 @@ function createTextBoxAdminEmail()
 
     g_admin_email_text_box.setOninputFunctionName("onInputTextUpdateEmail");
 
-    g_admin_email_text_box.setReadOnlyFlag(false);
+    g_admin_email_text_box.setReadOnlyFlag(true);
 
     g_admin_email_text_box.setTitle(GuestStr.titleAdminTextBoxEmail());
 
@@ -331,7 +331,7 @@ function createRequestCodeButton()
 {
     g_request_code_button = new JazzButton('id_admin_button_code', 'id_div_admin_button_code');
 
-    g_request_code_button.setOnclickFunctionName("onClickRequestCodeButton");
+    g_request_code_button.setOnclickFunctionName("onClickRequestAdminCodeButton");
 
     g_request_code_button.setCaption(GuestStr.captionButtonRequestLoginCode());
 
@@ -889,24 +889,24 @@ function createContactMessageTextArea()
 
 } // createContactMessageTextArea
 
-// Creates the contact case dropdown control
-function createContactCaseDropdown()
+// Creates the admin name dropdown control
+function createAdminNameDropdown()
 {
-    g_contact_case_drop_down = new JazzDropdown('id_contact_dropdown_case', 'id_div_contact_dropdown_case');
+    g_contact_case_drop_down = new JazzDropdown('id_admin_name_dropdown', 'id_div_admin_name_dropdown');
 
-    g_contact_case_drop_down.setNameArray(GuestStr.getContactDropdownArray());
+    g_contact_case_drop_down.setNameArray(GuestStr.getAdminNameDropdownArray());
 
-    g_contact_case_drop_down.setOnchangeFunctionName("eventSelectContactCaseDropdown");
+    g_contact_case_drop_down.setOnchangeFunctionName("eventSelectAdminNameDropdown");
 
-    g_contact_case_drop_down.setLabelText(GuestStr.labelDropdownContactCase());
+    g_contact_case_drop_down.setLabelText(GuestStr.labelDropdownAdminName());
 
     g_contact_case_drop_down.setLabelTextPositionAbove();
 
-    g_contact_case_drop_down.setTitle(GuestStr.titleDropdownContactCase());
+    g_contact_case_drop_down.setTitle(GuestStr.titleDropdownAdminName());
 
     g_contact_case_drop_down.setSelectOptionNumber(1);
 
-} // createContactCaseDropdown
+} // createAdminNameDropdown
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Create Controls /////////////////////////////////////////////

@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-05
+// Date: 2026-12-07
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -11,20 +11,23 @@
 ///////////////////////// Start Global Parameters /////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// Instance of GuestbookData that holds all the user input data
-var g_guestbook_data = null;
+// Guestbook admin name and email
+var g_guestbook_admin_name = '';
+var g_guestbook_admin_email = '';
 
-// Instance of GuestbookData that holds data from the last uploaded record
-var g_guestbook_data_last_record = null;
+// Instance of GuestbookData that holds all the data for one guestbook entry
+var g_guestbook_data = null;
 
 // Object JazzUploadImage control defined in WwwControls
 var g_upload_image_object = null;
 
 var g_email_secure = 'guestbook@jazzliveaarau.ch';
 
+/*QQQQQQ
 // Flag telling if guestbook app is a test version for the JAZZ live AARAU mobile telephon
 // Querystring shall be ?TestVersion&MobileTelephone for this case
 var g_upload_test_version_mobile_telephone = false;
+QQQQQ*/
 
 // Instance of class UploadWindow handling the title and infor for the active window
 var g_upload_window = null;  
@@ -60,53 +63,51 @@ var g_make_debug_to_files = false;
 // Initialization for Guestbook Admin
 // 1. Load objects JazzGuests.xml and JazzGuestsUploaded.xml. 
 //    Call of loadAllXmlObjectsForAdminAndUpload
-// 2. Get guestbook data from local storage from the last record
-//    Call of GuestStorage.getGuestbookData
 // 3. Create the UtilLock object. The functions of this call is used to lock and unlock
 //    the files JazzGuests.xml and JazzGuestsUploaded.xml.
 // 4. Set the edit recor mode to false
 //    Call of setEditRecordModeToFalse
 function initGuestbookAdmin()
 {
-    g_load_for_guestbook_admin = false;
+    g_load_for_guestbook_admin = true; // Determines which callback function will be used after loading all XML objects
 
     loadAllXmlObjectsForAdminAndUpload();
-
-    g_guestbook_data_last_record = GuestStorage.getGuestbookData();
 
     initJazzGuestsLockUnlock();
 
     setEditRecordModeToFalse();
 
+    /*QQQQ
     if (UtilQuery.isParamCurrentUrl('TestVersion') && UtilQuery.isParamCurrentUrl('MobileTelephone'))
     {
         g_upload_test_version_mobile_telephone = true;
 
     }
+        QQQQQ */
 
     if (g_make_debug_to_files)
     {
-        alert("initGuestbookUpload Debug files will be initialized");
+        alert("initGuestbookAdmin Debug files will be initialized");
 
-        UtilServer.initDebugFile('GuestbookUpload'); 
+        UtilServer.initDebugFile('GuestbookAdmin'); 
 
         g_debug_to_file = new DebugToFile();
 
         g_debug_is_initialized = true;
     }
 
-} // initGuestbookUpload
+} // initGuestbookAdmin
 
 // All XML objects have been created
-function callbackAllXmlObjectsCreatedForUpload()
+function callbackAllXmlObjectsCreatedForAdmin()
 {
     g_guestbook_data = new GuestbookData();
 
-    createUpdateControls();
+    createAdminControls();
 
-    setGuestbookNamesAndEmailFromLocalStorage();
+    //QQQ setGuestbookNamesAndEmailFromLocalStorage();
 
-    setGuestbookNamesAndEmailForTestVersionMobile();
+    //QQQ setGuestbookNamesAndEmailForTestVersionMobile();
 
     hideElementDivUploadContainerTwo();
 
@@ -159,7 +160,7 @@ function callbackAllXmlObjectsCreatedForUpload()
 
     UtilImage.initDebugFile();
 
-} // callbackAllXmlObjectsCreatedForUpload
+} // callbackAllXmlObjectsCreatedForAdmin
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Main Functions //////////////////////////////////////////////
@@ -597,7 +598,7 @@ function clickGuestbookInfo()
 // User clicked the contact button
 function onClickContactButton()
 {
-    setContactDropdownTexts();
+    //QQQ setContactDropdownTexts();
     
     hideElementDivAdminLogin();
 
@@ -621,7 +622,7 @@ function onClickContactCancelButton()
 // User clicked the contact send button
 function onClickContactSendButton()
 {
-    debugGuestbookUpload('onClickContactSendButton User clicked the contact execution button');
+    debugGuestbookAdmin('onClickContactSendButton User clicked the contact execution button');
 
     executeContactRequest();
 
@@ -634,12 +635,35 @@ function onInputContactMessageTextArea()
 
 } // onInputContactMessageTextArea
 
-// User selected a contact case
-function eventSelectContactCaseDropdown()
+// User selected selected an admin name from the dropdown
+function eventSelectAdminNameDropdown()
 {
-    setContactDropdownTexts();
+    var selected_contact_case_number = g_contact_case_drop_down.getSelectOptionNumber();
 
-} // eventSelectContactCaseDropdown
+    var index_case = parseInt(selected_contact_case_number) - 1;
+
+    if (index_case == 0)
+    {
+        debugGuestbookAdmin('eventSelectAdminNameDropdown Name not selected, setting email to empty');
+
+        g_admin_email_text_box.setValue("");
+        g_guestbook_admin_email = "";
+        g_guestbook_admin_name = "";
+
+    }
+    else if (index_case >= 1)
+    {
+        var admin_name = GuestStr.getAdminNameDropdownArray()[index_case];
+        var admin_email = GuestStr.getAdminEmailArray()[index_case];
+        debugGuestbookAdmin('eventSelectAdminNameDropdown Admin name = ' + admin_name 
+                    + ' email = ' + admin_email);
+
+        g_admin_email_text_box.setValue(admin_email);
+        g_guestbook_admin_email = admin_email;
+        g_guestbook_admin_name = admin_name;
+    } 
+
+} // eventSelectAdminNameDropdown
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Event Contact Functions /////////////////////////////////////
@@ -649,17 +673,17 @@ function eventSelectContactCaseDropdown()
 ///////////////////////// Start Process Event Functions ///////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// User clicked the request code button
-function onClickRequestCodeButton()
+// User clicked the request admin login code button
+function onClickRequestAdminCodeButton()
 {
     initAllInputCodes();
 
-    if (!getGuestbookNames())
+    if (!getGuestbookAdminName())
     {
         return;
     }
 
-    if (!getGuestbookEmail())
+    if (!getGuestbookAdminEmail())
     {
         return;
     }
@@ -672,7 +696,7 @@ function onClickRequestCodeButton()
 
     g_code_one_text_box.setFocus();
 
-} // onClickReqireCodeButton
+} // onClickRequestAdminCodeButton
 
 // User clicked the forward part one button, i.e. the code input is valid
 // and the user can in part two upload an image if the code is correct
@@ -683,7 +707,7 @@ function onClickForwardOneButton()
 {
     if (g_guestbook_data.inputCodeEqualToRandomCode())
     {
-        if (!getGuestbookNames())
+        if (!getGuestbookAdminName())
         {
             return;
         }
@@ -814,7 +838,7 @@ function onClickForwardThreeButton()
 
     hideElementDivUploadButtonForwardThree();
 
-    debugGuestbookUpload('onClickForwardThreeButton User clicked save record');
+    debugGuestbookAdmin('onClickForwardThreeButton User clicked save record');
 
     var b_edited_record_mode = getEditRecordMode();
 
@@ -860,7 +884,7 @@ function onClickForwardThreeButton()
 //     Call of displayElementDivUploadContainerTwo
 function setControlsEditLastUploadedRecord()
 {
-    debugGuestbookUpload('setControlsEditLastUploadedRecord Set controls for edit of record');
+    debugGuestbookAdmin('setControlsEditLastUploadedRecord Set controls for edit of record');
 
     hideElementDivContactContainer();
 
@@ -1011,7 +1035,7 @@ class AppendBothXml
     // The next function to be called is sendNotificationEmail
     static appendXmlUserInputData()
     {
-        debugGuestbookUpload('AppendBothXml.appendUploaded Enter');
+        debugGuestbookAdmin('AppendBothXml.appendUploaded Enter');
 
         var b_upload_also_to_homepage = true;
     
@@ -1021,7 +1045,7 @@ class AppendBothXml
 
         g_guestbook_data.setUploadedXmlNewRecordNumber(n_records);
     
-        debugGuestbookUpload('Record appended to JazzGuestsUploaded.xml. Number of records is ' + n_records.toString());
+        debugGuestbookAdmin('Record appended to JazzGuestsUploaded.xml. Number of records is ' + n_records.toString());
     
         var escaped_data = '';
     
@@ -1066,7 +1090,7 @@ class AppendBothXml
     
         g_guests_uploaded_xml.setGuestRegNumber(n_records, 'Will be set when moved to JazzGuests.xml');
     
-        debugGuestbookUpload('AppendBothXml.appendUploaded All members set. Status= ' + g_guests_uploaded_xml.getGuestStatus(n_records));
+        debugGuestbookAdmin('AppendBothXml.appendUploaded All members set. Status= ' + g_guests_uploaded_xml.getGuestStatus(n_records));
 
         UtilServer.saveFileCallback(GuestbookServer.absoluteUrlJazzGuestsUploaded(), 
                                     GuestbookServer.getPrettyPrintContent(g_guests_uploaded_xml), 
@@ -1117,11 +1141,11 @@ class AppendBothXml
     
         var rel_output_file_name= output_image_file_name.substring(length_homepage);
     
-        debugGuestbookUpload('AppendBothXml.constructImageFileNameAndCopy Image input name =    ' + input_image_file_name);
+        debugGuestbookAdmin('AppendBothXml.constructImageFileNameAndCopy Image input name =    ' + input_image_file_name);
     
-        debugGuestbookUpload('AppendBothXml.constructImageFileNameAndCopy Image output name =   ' + output_image_file_name);
+        debugGuestbookAdmin('AppendBothXml.constructImageFileNameAndCopy Image output name =   ' + output_image_file_name);
     
-        debugGuestbookUpload('AppendBothXml.constructImageFileNameAndCopy Image relative name = ' + rel_output_file_name);
+        debugGuestbookAdmin('AppendBothXml.constructImageFileNameAndCopy Image relative name = ' + rel_output_file_name);
     
         // Please not that this relative path will be stored in the XML JazzGuests.xml
         g_guestbook_data.setXmlNewRegisterImageFileName(rel_output_file_name);
@@ -1139,7 +1163,7 @@ class AppendBothXml
 
         var n_records = g_guests_xml.getNumberOfGuestRecords();
 
-        debugGuestbookUpload('AppendBothXml.appendXmlUploadedData Record was added to JazzGuests.xml. Number of records= ' + n_records.toString());
+        debugGuestbookAdmin('AppendBothXml.appendXmlUploadedData Record was added to JazzGuests.xml. Number of records= ' + n_records.toString());
 
         // TODO var b_case_admin = false;
 
@@ -1186,7 +1210,7 @@ class AppendBothXml
 
         }
 
-        debugGuestbookUpload('AppendBothXml.appendSetSaveGuestbookData Record status set to: ' + g_guests_xml.getGuestStatus(n_records));
+        debugGuestbookAdmin('AppendBothXml.appendSetSaveGuestbookData Record status set to: ' + g_guests_xml.getGuestStatus(n_records));
 
         g_guests_xml.setGuestPublishBool(n_records, true);
 
@@ -1194,7 +1218,7 @@ class AppendBothXml
 
         AppendBothXml.setGuestbookDataFileNameRegNumber(n_records);
 
-        debugGuestbookUpload('AppendBothXml.appendXmlUploadedData Record appended to JazzGuests.xlm object. Record ' 
+        debugGuestbookAdmin('AppendBothXml.appendXmlUploadedData Record appended to JazzGuests.xlm object. Record ' 
                             + g_guestbook_data.getXmlNewRegisterNumber().toString());
 
         UtilServer.saveFileCallback(GuestbookServer.absoluteUrlJazzGuests(), 
@@ -1250,7 +1274,7 @@ class SaveEditedRecord
     {
         SaveEditedRecord.debugStart();
 
-        debugGuestbookUpload("SaveEditedRecord.start Enter");
+        debugGuestbookAdmin("SaveEditedRecord.start Enter");
 
         var user_email = g_guestbook_data.getImageEmail();
 
@@ -1270,7 +1294,7 @@ class SaveEditedRecord
     //    GuestbookData.getFileName and UtilServer.copyFileCallback
     static copyNewImageFile()
     {
-        debugGuestbookUpload("SaveEditedRecord.copyNewImageFile Enter");
+        debugGuestbookAdmin("SaveEditedRecord.copyNewImageFile Enter");
 
         var b_user_uploaded_new_image = userUploadedAnImageInEditMode();
 
@@ -1284,7 +1308,7 @@ class SaveEditedRecord
         }
         else
         {
-            debugGuestbookUpload("SaveEditedRecord.copyNewImageFile User did not upload a new window. Call reloadJazzGuestsObject direct");
+            debugGuestbookAdmin("SaveEditedRecord.copyNewImageFile User did not upload a new window. Call reloadJazzGuestsObject direct");
 
             SaveEditedRecord.reloadJazzGuestsObject();
         }
@@ -1295,7 +1319,7 @@ class SaveEditedRecord
     // Call of reloadJazzGuestXmlObject
     static reloadJazzGuestsObject()
     {
-        debugGuestbookUpload("SaveEditedRecord.reloadJazzGuestsObject Enter");
+        debugGuestbookAdmin("SaveEditedRecord.reloadJazzGuestsObject Enter");
 
         reloadJazzGuestXmlObject(SaveEditedRecord.backupJazzGuests);
 
@@ -1305,7 +1329,7 @@ class SaveEditedRecord
    // Call of UtilServer.copyFileCallback
    static backupJazzGuests()
    {
-       debugGuestbookUpload("SaveEditedRecord.backupJazzGuests Enter");
+       debugGuestbookAdmin("SaveEditedRecord.backupJazzGuests Enter");
 
        UtilServer.copyFileCallback(GuestbookServer.absoluteUrlJazzGuests(), 
                                    GuestbookServer.absoluteUrlJazzGuestsBackup(), 
@@ -1326,7 +1350,7 @@ class SaveEditedRecord
     //    Call of UtilServer.saveFileCallback
     static changeXmlRecordAndSaveFile()
     {
-        debugGuestbookUpload("SaveEditedRecord.changeXmlRecordAndSaveFile Enter");
+        debugGuestbookAdmin("SaveEditedRecord.changeXmlRecordAndSaveFile Enter");
 
         var registration_number = g_guestbook_data.getRegNumber();
 
@@ -1385,7 +1409,7 @@ class SaveEditedRecord
     // 2. Unlock. Call UtilLock.unlock
     static unlockFiles()
     {
-        debugGuestbookUpload("SaveEditedRecord.unlockFiles Enter");
+        debugGuestbookAdmin("SaveEditedRecord.unlockFiles Enter");
 
         g_util_lock_object.setUnlockedCallbackFunctionName(SaveEditedRecord.sendNotificationEmail);
 
@@ -1397,7 +1421,7 @@ class SaveEditedRecord
     // Call of sendNoticationEmailToAdministrator. Callback function SaveEditedRecord.finish
     static sendNotificationEmail()
     {
-        debugGuestbookUpload("SaveEditedRecord.sendNotificationEmail Enter");
+        debugGuestbookAdmin("SaveEditedRecord.sendNotificationEmail Enter");
 
         var email_case = 'last_edited';
 
@@ -1412,7 +1436,7 @@ class SaveEditedRecord
     //    Call of GuestStr.TODO and alert
     static finish()
     {
-        debugGuestbookUpload("SaveEditedRecord.finish Enter");
+        debugGuestbookAdmin("SaveEditedRecord.finish Enter");
 
         GuestStorage.setGuestbookData(g_guestbook_data);
 
@@ -1426,55 +1450,55 @@ class SaveEditedRecord
     // Bebug output for the start situation
     static debugStart()
     {
-        debugGuestbookUpload('SaveEditedRecord.debugStart ***************** Start **********************************');
+        debugGuestbookAdmin('SaveEditedRecord.debugStart ***************** Start **********************************');
 
-        debugGuestbookUpload('User has edited a record and klicked save (on page 3)');
+        debugGuestbookAdmin('User has edited a record and klicked save (on page 3)');
 
-        debugGuestbookUpload('A backup of the XML file and the registered image is already made with class ChangeLastUploadedRecord');
+        debugGuestbookAdmin('A backup of the XML file and the registered image is already made with class ChangeLastUploadedRecord');
 
         var image_file = g_guestbook_data.getImageFile();
 
-        debugGuestbookUpload('image_file=' + image_file);
+        debugGuestbookAdmin('image_file=' + image_file);
 
         var reg_file = g_guestbook_data.getFileName();
 
-        debugGuestbookUpload('reg_file=' + reg_file);
+        debugGuestbookAdmin('reg_file=' + reg_file);
 
         var registration_number = g_guestbook_data.getRegNumber();
 
-        debugGuestbookUpload('registration_number=' + registration_number);
+        debugGuestbookAdmin('registration_number=' + registration_number);
 
         var record_number = g_guests_xml.getRecordNumberForRegistrationNumber(registration_number);
 
-        debugGuestbookUpload('record_number=' + record_number.toString());
+        debugGuestbookAdmin('record_number=' + record_number.toString());
 
         var b_user_uploaded_new_image = userUploadedAnImageInEditMode();
 
-        debugGuestbookUpload('The record to be save has registration number ' + registration_number);  
+        debugGuestbookAdmin('The record to be save has registration number ' + registration_number);  
 
-        debugGuestbookUpload('The record number is ' + record_number.toString());   
+        debugGuestbookAdmin('The record number is ' + record_number.toString());   
 
-        debugGuestbookUpload('The name of the registered image in the directory JazzGuests is ');
-        debugGuestbookUpload(reg_file);
+        debugGuestbookAdmin('The name of the registered image in the directory JazzGuests is ');
+        debugGuestbookAdmin(reg_file);
 
-        debugGuestbookUpload('The name of the uploaded file in the directory JazzGuests/Uploaded is ');
-        debugGuestbookUpload(image_file);
+        debugGuestbookAdmin('The name of the uploaded file in the directory JazzGuests/Uploaded is ');
+        debugGuestbookAdmin(image_file);
 
         if (!b_user_uploaded_new_image)
         {
-            debugGuestbookUpload('The user did not upload a new image:');
-            debugGuestbookUpload('The upload image name will not be changed in the XML file');
+            debugGuestbookAdmin('The user did not upload a new image:');
+            debugGuestbookAdmin('The upload image name will not be changed in the XML file');
         }
         else
         {
-            debugGuestbookUpload('The user has uploaded a new image:');
-            debugGuestbookUpload('The upload image name will be changed in the XML file and');
-            debugGuestbookUpload('the uploaded file be copied to the JazzGuests directory.');
+            debugGuestbookAdmin('The user has uploaded a new image:');
+            debugGuestbookAdmin('The upload image name will be changed in the XML file and');
+            debugGuestbookAdmin('the uploaded file be copied to the JazzGuests directory.');
         }
 
-        debugGuestbookUpload('Data that shall be written to the XML file is in the GuestbookData object g_guestbook_data');
+        debugGuestbookAdmin('Data that shall be written to the XML file is in the GuestbookData object g_guestbook_data');
 
-        debugGuestbookUpload('SaveEditedRecord.debugStart ***************** End ************************************');
+        debugGuestbookAdmin('SaveEditedRecord.debugStart ***************** End ************************************');
 
         g_guestbook_data.debugOutput();
         
@@ -1491,28 +1515,28 @@ class SaveEditedRecord
 ///////////////////////// Start Get User Input ////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// Get and check the guestbook names
-function getGuestbookNames()
+// Get and check the guestbook admin name
+function getGuestbookAdminName()
 {
-    var guestbook_names = g_admin_names_text_box.getValue();
+    var guestbook_admin_name = g_guestbook_admin_name;
 
-    if (!UtilString.twoOrMoreWordsInString(guestbook_names))
+    if (!UtilString.twoOrMoreWordsInString(guestbook_admin_name))
     {
         alert("Bitte Vorname und Nachname eingeben");
 
         return false;
     }
 
-    g_guestbook_data.m_names = guestbook_names;
+    g_guestbook_data.m_names = guestbook_admin_name; // TODO Replace with global variable
 
     return true;
 
-} // getGuestbookNames
+} // getGuestbookAdminName
 
-// Get and check the guestbook names
-function getGuestbookEmail()
+// Get and check the guestbook admin email
+function getGuestbookAdminEmail()
 {
-    var guestbook_email = g_admin_email_text_box.getValue();
+    var guestbook_email = g_guestbook_admin_email;
 
     if (!UtilString.validEmailAddress(guestbook_email))
     {
@@ -1521,12 +1545,13 @@ function getGuestbookEmail()
         return false;
     }
 
-    g_guestbook_data.m_email = guestbook_email;
+    g_guestbook_data.m_email = guestbook_email; // TODO Replace with global variable
 
     return true;
 
-} // getGuestbookEmail
+} // getGuestbookAdminEmail
 
+/*QQQQQQ
 // Get names and email from local storage and set controls
 function setGuestbookNamesAndEmailFromLocalStorage()
 {
@@ -1543,6 +1568,7 @@ function setGuestbookNamesAndEmailFromLocalStorage()
    g_admin_email_text_box.setValue(email_txt); 
 
 } // setGuestbookNamesAndEmailFromLocalStorage
+
 
 function setGuestbookNamesAndEmailForTestVersionMobile()
 {
@@ -1564,6 +1590,7 @@ function setGuestbookNamesAndEmailForTestVersionMobile()
     g_admin_email_text_box.setValue(email_text); 
 
 } // setGuestbookNamesAndEmailForTestVersionMobile
+QQQQQ*/
 
 // Get the texts from the part three user input. Returns false if data not is OK
 function getCheckGuestbookDataPartThree()
@@ -1882,18 +1909,18 @@ class UploadWindow
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Displays the input string in the debugger Console
-function debugGuestbookUpload(i_msg_str)
+function debugGuestbookAdmin(i_msg_str)
 {
-    console.log('GuestbookUpload: ' + i_msg_str);
+    console.log('GuestbookAdmin: ' + i_msg_str);
 
-    UtilServer.appendDebugFile('GuestbookUpload: ' + i_msg_str, 'GuestbookAdminSave');
+    UtilServer.appendDebugFile('GuestbookAdmin: ' + i_msg_str, 'GuestbookAdminSave');
 
     if (g_debug_to_file != null)
     {
         g_debug_to_file.append(i_msg_str);
     }
 
-} // debugGuestbookUpload
+} // debugGuestbookAdmin
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Debug Function //////////////////////////////////////////////

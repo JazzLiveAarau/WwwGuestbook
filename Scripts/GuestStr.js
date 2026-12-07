@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-05
+// Date: 2026-12-07
 // Author: Gunnar Liden
 
 // File content
@@ -548,31 +548,6 @@ class GuestStr
 
     } // startUploadInstructionText
 
-    // Returns the contact dropdown alternatives
-    static getContactDropdownArray()
-    {
-        var contact_case_array = [];
-
-        contact_case_array[0] = 'Grund noch nicht gewählt &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-
-        contact_case_array[1] = 'Letzten Beitrag ändern';
-
-        contact_case_array[2] = 'Letzten Beitrag löschen';
-	
-        contact_case_array[3] = 'Änderung eines Beitrags verlangen';
-    
-        contact_case_array[4] = 'Löschen eines Beitrags verlangen';
-
-        contact_case_array[5] = 'Fehler melden';
-    
-        contact_case_array[6] = 'Vorschlag der App';
-
-        contact_case_array[7] = 'Anderes';
-
-        return contact_case_array;
-
-    } // getContactDropdownArray
-
     // Successful automatic deletion of guestbook record
     static successAutomaticRemovalOfRecord()
     {
@@ -771,21 +746,6 @@ class GuestStr
 
     } // placeholderTextAreaContactText
 
-    // Label for the contact case dropdown
-    static labelDropdownContactCase()
-    {
-        return 'Kontakt-Grund wählen';
-
-    } // labelDropdownContactCase
-
-    // Title (tooltip) for the contact case dropdown
-    static titleDropdownContactCase()
-    {
-        return 'Kontakt-Grund bitte wählen';
-
-    } // titleDropdownContactCase
-
-
      // Title (tooltip) for the textarea contact text case automatic delete
      static titleTextAreaContactTextCaseAutoDelete()
      {
@@ -977,14 +937,14 @@ class GuestStr
     // Title (tooltip) for the admin textbox names
     static titleAdminTextBoxNames()
     {
-        return 'Name oder Namen des Administrators eingeben.';
+        return 'Name des Administrators eingeben.';
 
     } // titleAdminTextBoxNames
 
     // Label for the admin textbox email
     static labelAdminTextBoxEmail()
     {
-        return 'Administrator E-Mail';
+        return 'E-Mail';
 
     } // labelAdminTextBoxEmail
 
@@ -1008,5 +968,49 @@ class GuestStr
         return 'Eine E-Mail mit dem Code wird an diese Adresse gesendet ';
 
     } // titleButtonRequestLoginCode
+
+    // Label for the admin name dropdown
+    static labelDropdownAdminName()
+    {
+        return 'Name';
+
+    } // labelDropdownAdminName
+
+    // Title (tooltip) for the admin name dropdown
+    static titleDropdownAdminName()
+    {
+        return 'Administrator Name bitte wählen';
+
+    } // titleDropdownAdminName
+
+    // Returns the admin name dropdown alternatives
+    static getAdminNameDropdownArray()
+    {
+        var admin_name_array = [];
+
+        admin_name_array[0] = 'Bitte wählen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+
+        admin_name_array[1] = 'Gunnar Liden';
+
+        admin_name_array[2] = 'Hanni Heller';
+
+        return admin_name_array;
+
+    } // getAdminNameDropdownArray
+
+    // Returns the admin email addresses
+    static getAdminEmailArray()
+    {
+        var admin_email_array = [];
+
+        admin_email_array[0] = 'Not used .....';
+
+        admin_email_array[1] = 'gunnar.liden@jazzliveaarau.ch';
+
+        admin_email_array[2] = 'hanni.heller@jazzliveaarau.ch';
+
+        return admin_email_array;
+
+    } // getAdminEmailArray
 
 } // GuestStr
