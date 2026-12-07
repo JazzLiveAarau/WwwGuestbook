@@ -548,6 +548,31 @@ class GuestStr
 
     } // startUploadInstructionText
 
+    // Returns the contact dropdown alternatives
+    static getContactDropdownArray()
+    {
+        var contact_case_array = [];
+
+        contact_case_array[0] = 'Grund noch nicht gewählt &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+
+        contact_case_array[1] = 'Letzten Beitrag ändern';
+
+        contact_case_array[2] = 'Letzten Beitrag löschen';
+	
+        contact_case_array[3] = 'Änderung eines Beitrags verlangen';
+    
+        contact_case_array[4] = 'Löschen eines Beitrags verlangen';
+
+        contact_case_array[5] = 'Fehler melden';
+    
+        contact_case_array[6] = 'Vorschlag der App';
+
+        contact_case_array[7] = 'Anderes';
+
+        return contact_case_array;
+
+    } // getContactDropdownArray
+
     // Successful automatic deletion of guestbook record
     static successAutomaticRemovalOfRecord()
     {
@@ -745,6 +770,20 @@ class GuestStr
         return  ret_str;
 
     } // placeholderTextAreaContactText
+
+    // Label for the contact case dropdown
+    static labelDropdownContactCase()
+    {
+        return 'Kontakt-Grund wählen';
+
+    } // labelDropdownContactCase
+
+    // Title (tooltip) for the contact case dropdown
+    static titleDropdownContactCase()
+    {
+        return 'Kontakt-Grund bitte wählen';
+
+    } // titleDropdownContactCase
 
      // Title (tooltip) for the textarea contact text case automatic delete
      static titleTextAreaContactTextCaseAutoDelete()
