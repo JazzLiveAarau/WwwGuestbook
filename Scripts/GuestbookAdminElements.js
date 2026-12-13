@@ -1,5 +1,5 @@
 // File: GuestbookAdminElements.js
-// Date: 2026-11-05
+// Date: 2026-11-13
 // Author: Gunnar Liden
 
 // File content
@@ -406,61 +406,61 @@ function getIdDivUploadTextsRemark()
 
 } // getIdDivUploadTextsRemark
 
-// Hides the container element div for search of recort
+// Hides the container element div for search of record
 function hideElementDivSearchRecordContainer()
 {
     getElementDivSearchRecordContainer().style.display = 'none';
 
-} // hideElementDivContactContainer
+} // hideElementDivSearchRecordContainer
 
-// Displays the container element div for search of recort
+// Displays the container element div for search of record
 function displayElementDivSearchRecordContainer()
 {
     getElementDivSearchRecordContainer().style.display = 'block';
 
-} // displayElementDivContactContainer
+} // displayElementDivSearchRecordContainer
 
-// Returns the container element div for search of recort
+// Returns the container element div for search of record
 function getElementDivSearchRecordContainer()
 {
     return document.getElementById(getIdDivSearchRecordContainer());
 
-} // getElementDivContactContainer
+} // getElementDivSearchRecordContainer
 
-// Returns the identity of the container div for search of recort
+// Returns the identity of the container div for search of record
 function getIdDivSearchRecordContainer()
 {
     return 'id_div_container_search_record';
 
-} // getIdDivContactContainer
+} // getIdDivSearchRecordContainer
 
-// Hides the container element div for search of recort
-function hideElementDivContactButton()
+// Hides the container element div for search of record
+function hideElementDivSearchButton()
 {
-    getElementDivContactButton().style.display = 'none';
+    getElementDivSearchButton().style.display = 'none';
 
-} // hideElementDivContactButton
+} // hideElementDivSearchButton
 
-// Displays the container element div for search of recort
-function displayElementDivContactButton()
+// Displays the container element div for search of record
+function displayElementDivSearchButton()
 {
-    getElementDivContactButton().style.display = 'block';
+    getElementDivSearchButton().style.display = 'block';
 
-} // displayElementDivContactButton
+} // displayElementDivSearchButton
 
-// Returns the container element div for search of recort
-function getElementDivContactButton()
+// Returns the container element div for search of record
+function getElementDivSearchButton()
 {
-    return document.getElementById(getIdDivContactButton());
+    return document.getElementById(getIdDivSearchButton());
 
-} // getElementDivContactButton
+} // getElementDivSearchButton
 
-// Returns the identity of the contact button
-function getIdDivContactButton()
+// Returns the identity of the search button
+function getIdDivSearchButton()
 {
-    return 'id_div_button_contact';
+    return 'id_div_button_search';
 
-} // getIdDivContactButton
+} // getIdDivSearchButton
 
 // Hides the container element div for the contact last record textbook
 function hideElementDivContactTextBoxLastRecord()

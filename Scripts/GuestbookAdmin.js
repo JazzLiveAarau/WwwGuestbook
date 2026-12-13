@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-07
+// Date: 2026-12-13
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -126,7 +126,7 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     hideElementDivButtonEditRecord();
 
-    hideElementDivContactButton();
+    hideElementDivSearchButton();
 
     hideElementDivSearchRecordContainer();
 
@@ -351,7 +351,7 @@ function inputCodeIsEqualToRandomCode()
     {
         displayElementDivButtonEditRecord();
         setBackgroundColorValidElementDivInputCode();
-        displayElementDivContactButton();
+        displayElementDivSearchButton();
     }
     else if (g_guestbook_data.allInputCodeAreSet() && !g_guestbook_data.inputCodeEqualToRandomCode())
     {
@@ -360,7 +360,7 @@ function inputCodeIsEqualToRandomCode()
 
         hideElementDivButtonEditRecord();
 
-        hideElementDivContactButton();
+        hideElementDivSearchButton();
     }
 
 } // inputCodeIsEqualToRandomCode
@@ -698,6 +698,40 @@ function onClickRequestAdminCodeButton()
 
 } // onClickRequestAdminCodeButton
 
+// Administrator is on the page "Search record to edit" and clicks 
+// the forward button for the editing of a record. The next page
+// is the "Select image" page
+// 1. Programming check. Call of getGuestbookAdminName
+// 2. Hide page "Search record to edit". 
+//    Call of hideElementDivSearchRecordContainer
+// 3. Display page "Select image". 
+//    Call of displayElementDivUploadContainerTwo
+// 4. Display the forward button for page "Select image". 
+//    Call of displayElementDivUploadButtonForwardTwo
+// 5. Display the back button for page "Select image".
+//    Call of displayElementDivUploadButtonBackTwo
+// 6. Set the title for the next window when the user klicks a forward button
+//    Call of UploadWindow.forward()
+function onClickForwardOneButton()
+{
+    if (!getGuestbookAdminName())
+    {
+        return;
+    }
+
+    hideElementDivSearchRecordContainer();
+
+    displayElementDivUploadContainerTwo();
+
+    displayElementDivUploadButtonForwardTwo();
+    
+    displayElementDivUploadButtonBackTwo();
+
+    g_upload_window.forward();
+
+} // onClickForwardOneButton
+
+/* QQQQQ Version GuestbookUpload.htm
 // User clicked the forward part one button, i.e. the code input is valid
 // and the user can in part two upload an image if the code is correct
 // The names are checked when the user requires the code, but has to be
@@ -734,18 +768,19 @@ function onClickForwardOneButton()
     g_upload_window.forward();
 
 } // onClickForwardOneButton
+QQQQQ Version GuestbookUpload.htm */
 
 // User clicked the back part two (upload of image) button, i.e.
-// the user comes bac to the start part with email address and names
+// the user comes back to the page "Search Record"
 function onClickBackTwoButton()
 {
-    displayElementDivAdminLogin();
+    displayElementDivSearchRecordContainer();
 
     hideElementDivUploadContainerTwo();
 
     g_upload_window.backward();
 
-} // onClickReqireCodeButton
+} // onClickBackTwoButton
 
 // User clicked the forward part two (upload of image) button, i.e. the user 
 // can in part three input the image title and other texts
@@ -786,7 +821,7 @@ function onClickForwardTwoButton()
 
     g_upload_window.forward();
 
-} // onClickReqireCodeButton
+} // onClickForwardTwoButton
 
 // Returns true if the user uploaded a new  in edit mode
 // Please note that number of uploaded images excludes the default image
@@ -824,7 +859,7 @@ function onClickBackThreeButton()
 
     g_upload_window.backward();
 
-} // onClickReqireCodeButton
+} // onClickBackThreeButton
 
 // User clicked the forward three part three (texts input) button. i.e.
 // the user wants to save the data (finish the input of data)
@@ -1516,18 +1551,20 @@ class SaveEditedRecord
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Get and check the guestbook admin name
+// This is a program error message (and not a user error)
 function getGuestbookAdminName()
 {
     var guestbook_admin_name = g_guestbook_admin_name;
 
     if (!UtilString.twoOrMoreWordsInString(guestbook_admin_name))
     {
-        alert("Bitte Vorname und Nachname eingeben");
+        alert("Error: Nicht Vorname und Nachname!");
 
         return false;
     }
 
-    g_guestbook_data.m_names = guestbook_admin_name; // TODO Replace with global variable
+    // TODO This member shall be the edit record name an not the admin name
+    g_guestbook_data.m_names = guestbook_admin_name; 
 
     return true;
 
@@ -1797,12 +1834,16 @@ class UploadWindow
 
     } // setTitle
 
-    // Sets the title for the next window
-    // 1. Increase active number with one
+    // Sets the title for the next window when the user klicked a forward button
+    // 1. Set the active number based on the current number and maximum
     // 2. Set the windows title. Call UploadWindow.title
     forward()
     {
-        if (this.m_active_window_index < this.m_n_forward_max)
+        if (this.m_active_window_index == 4) // Page Search
+        {
+            this.m_active_window_index = 1; // Page Select image
+        }
+        else if (this.m_active_window_index < this.m_n_forward_max)
         {
             this.m_active_window_index = this.m_active_window_index + 1;
         }
@@ -1822,7 +1863,11 @@ class UploadWindow
     // 2. Set the windows title. Call UploadWindow.title
     backward()
     {
-        if (this.m_active_window_index >= 1)
+        if (this.m_active_window_index == 1)
+        {
+            this.m_active_window_index = 4;
+        }
+        else if (this.m_active_window_index >= 1)
         {
             this.m_active_window_index = this.m_active_window_index - 1;
         }

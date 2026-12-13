@@ -1,5 +1,5 @@
 /* 
-File: GuestbookAdmin.css Date: 2026-12-07
+File: GuestbookAdmin.css Date: 2026-12-08
 
 Author: Gunnar Liden
 
@@ -250,7 +250,7 @@ button
     text-align: center;
 }
 
-.cl_div_upload_button_send
+.cl_div_admin_button_edit
 {
     /* border: solid 1px yellow; */
     margin-top: 5px;

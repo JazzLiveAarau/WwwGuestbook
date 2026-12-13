@@ -41,7 +41,7 @@ var g_code_four_text_box = null;
 var g_code_five_text_box = null;
 
 // The send code button
-var g_send_code_button = null;
+var g_edit_record_button = null;
 
 // The back two button
 var g_upload_back_two_button = null;
@@ -120,7 +120,7 @@ function createAdminControls()
 
     createTextBoxCodeFive();
 
-    createSendCodeButton();
+    createEditRecordButton();
 
     createBackTwoButton();
 
@@ -476,20 +476,21 @@ function createTextBoxCodeFive()
 
 } // createTextBoxCodeFive
 
-// Creates the send code button
-function createSendCodeButton()
+// Creates the edit record button
+function createEditRecordButton()
 {
-    g_send_code_button = new JazzButton('id_admin_button_edit', 'id_div_admin_button_edit');
+    g_edit_record_button = new JazzButton('id_admin_button_edit', 'id_div_admin_button_edit');
 
-    g_send_code_button.setOnclickFunctionName("onClickForwardOneButton");
+    g_edit_record_button.setOnclickFunctionName("onClickForwardOneButton");
 
-    //g_send_code_button.setCaption(GuestStr.captionButtonSendCode() + " TODO Move button to page search");
-    g_send_code_button.setCaption("Editieren");
-    g_send_code_button.setLabelText("");
+    //g_edit_record_button.setCaption(GuestStr.captionButtonSendCode() + " TODO Move button to page search");
+    g_edit_record_button.setCaption("Editieren");
+    g_edit_record_button.setLabelText("");
 
-    g_send_code_button.setTitle(GuestStr.titleButtonSendCode());
+    //g_edit_record_button.setTitle(GuestStr.titleButtonSendCode());
+    g_edit_record_button.setTitle("Editieren");
 
-} // createSendCodeButton
+} // createEditRecordButton
 
 // Creates the back two button
 function createBackTwoButton()
@@ -713,7 +714,7 @@ function setTextBoxUpdateRemarkMobile()
 // Create button contact
 function createContactButton()
 {
-    g_contact_button = new JazzButton('id_button_contact', 'id_div_button_contact');
+    g_contact_button = new JazzButton('id_button_search', 'id_div_button_search');
 
     g_contact_button.setOnclickFunctionName("onClickContactButton");
 
