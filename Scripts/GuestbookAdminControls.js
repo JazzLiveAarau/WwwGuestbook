@@ -67,29 +67,23 @@ var g_text_textarea = null;
 // Textbox upload remark
 var g_upload_remark_text_box = null;
 
-// The contact button
-var g_contact_button = null;
+// The search record button
+var g_search_record_button = null;
 
-// The contact cancel button
+// The delete record button
 var g_delete_record_button = null;
 
-// The contact send button
+// The end session button
 var g_end_session_button = null;
 
-// Textbox contact from
-var g_contact_from_text_box = null;
+// Textbox record name
+var g_record_name_text_box = null;
 
-// Textbox contact email
-var g_contact_email_text_box = null;
+// Textbox record email
+var g_record_email_text_box = null;
 
 // Textbox last uploaded record
 var g_search_string_text_box = null;
-
-// Textarea for the contact message
-var g_contact_msg_textarea = null;
-
-// The contact case dropdown control
-var g_contact_case_drop_down = null;
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Global Parameters ///////////////////////////////////////////
@@ -138,15 +132,15 @@ function createAdminControls()
     
     createTextBoxUpdateRemark();
 
-    createContactButton();
+    createSearchRecordButton();
 
     createDeleteRecordButton();
 
     createEndSessionButton();
 
-    createTextBoxContactFrom();
+    createTextBoxRecordName();
 
-    createTextBoxContactEmail();
+    createTextBoxRecordEmail();
 
     createTextBoxSearchRecord();
 
@@ -708,22 +702,22 @@ function setTextBoxUpdateRemarkMobile()
 
 } // setTextBoxUpdateRemarkMobile
 
-// Create button contact
-function createContactButton()
+// Create button open page "Search Record"
+function createSearchRecordButton()
 {
-    g_contact_button = new JazzButton('id_button_search', 'id_div_button_search');
+    g_search_record_button = new JazzButton('id_button_search', 'id_div_button_search');
 
-    g_contact_button.setOnclickFunctionName("onClickContactButton");
+    g_search_record_button.setOnclickFunctionName("onClickOpenSearchRecordButton");
 
-    //QQg_contact_button.setCaption(GuestStr.captionButtonContactAdministrator());
+    //QQg_search_record_button.setCaption(GuestStr.captionButtonContactAdministrator());
 
-    g_contact_button.setCaption("Weiter zum Suchen");
+    g_search_record_button.setCaption("Weiter zum Suchen");
 
-    g_contact_button.setLabelText("");
+    g_search_record_button.setLabelText("");
 
-    g_contact_button.setTitle("Titel für Weiter zum Suchen");
+    g_search_record_button.setTitle("Titel für Weiter zum Suchen");
 
-} // createContactButton
+} // createSearchRecordButton
 
 // Create button delete record
 function createDeleteRecordButton()
@@ -755,63 +749,63 @@ function createEndSessionButton()
 
 } // createEndSessionButton
 
-// Create the contact from text box
-function createTextBoxContactFrom()
+// Create the record name text box
+function createTextBoxRecordName()
 {
-    g_contact_from_text_box = new JazzTextBox("id_contact_textbox_from", 'id_div_contact_textbox_from');
+    g_record_name_text_box = new JazzTextBox("id_record_textbox_name", 'id_div_record_textbox_name');
 
-    g_contact_from_text_box.setLabelText(GuestStr.labelTextBoxContactName());
+    g_record_name_text_box.setLabelText(GuestStr.labelTextBoxContactName());
 
-    g_contact_from_text_box.setLabelTextPositionAbove();
+    g_record_name_text_box.setLabelTextPositionAbove();
 
-    g_contact_from_text_box.setSize("39");
+    g_record_name_text_box.setSize("39");
 
-    g_contact_from_text_box.setValue("");
+    g_record_name_text_box.setValue("");
 
-    //g_contact_from_text_box.setPlaceholderText("");
+    g_record_name_text_box.setPlaceholderText("Current record name");
 
-    //g_contact_from_text_box.setOninputFunctionName("")
+    //g_record_name_text_box.setOninputFunctionName("")
 
-    g_contact_from_text_box.setReadOnlyFlag(false);
+    g_record_name_text_box.setReadOnlyFlag(false);
 
-    g_contact_from_text_box.setTitle(GuestStr.titleTextBoxContactName());
+    g_record_name_text_box.setTitle(GuestStr.titleTextBoxContactName());
 
-} // createTextBoxContactFrom
+} // createTextBoxRecordName
 
 // Sets the size for the contact from text box
 function setTextBoxContactFromSizeMobile()
 {
-    g_contact_from_text_box.setSize(getTextBoxMaxCharsMobile());
+    g_record_name_text_box.setSize(getTextBoxMaxCharsMobile());
 
 } // setTextBoxContactFromSizeMobile
 
 // Create the contact email text box
-function createTextBoxContactEmail()
+function createTextBoxRecordEmail()
 {
-    g_contact_email_text_box = new JazzTextBox("id_contact_textbox_mail", 'id_div_contact_textbox_mail');
+    g_record_email_text_box = new JazzTextBox("id_record_textbox_mail", 'id_div_record_textbox_mail');
 
-    g_contact_email_text_box.setLabelText(GuestStr.labelTextBoxContactEmail());
+    g_record_email_text_box.setLabelText(GuestStr.labelTextBoxContactEmail());
 
-    g_contact_email_text_box.setLabelTextPositionAbove();
+    g_record_email_text_box.setLabelTextPositionAbove();
 
-    g_contact_email_text_box.setSize("39");
+    g_record_email_text_box.setSize("39");
 
-    g_contact_email_text_box.setValue("");
+    g_record_email_text_box.setValue("");
 
-    //g_contact_email_text_box.setPlaceholderText("");
+    g_record_email_text_box.setPlaceholderText("Record email");
 
-    //g_contact_email_text_box.setOninputFunctionName("")
+    //g_record_email_text_box.setOninputFunctionName("")
 
-    g_contact_email_text_box.setReadOnlyFlag(true);
+    g_record_email_text_box.setReadOnlyFlag(true);
 
-    g_contact_email_text_box.setTitle(GuestStr.titleTextBoxContactEmail());
+    g_record_email_text_box.setTitle(GuestStr.titleTextBoxContactEmail());
 
-} // createTextBoxContactEmail
+} // createTextBoxRecordEmail
 
 // Sets the size for the contact email text box
 function setTextBoxContactEmailSizeMobile()
 {
-    g_contact_email_text_box.setSize(getTextBoxMaxCharsMobile());
+    g_record_email_text_box.setSize(getTextBoxMaxCharsMobile());
 
 } // setTextBoxContactEmailSizeMobile
 

@@ -29,8 +29,8 @@ var g_email_secure = 'guestbook@jazzliveaarau.ch';
 var g_upload_test_version_mobile_telephone = false;
 QQQQQ*/
 
-// Instance of class UploadWindow handling the title and infor for the active window
-var g_upload_window = null;  
+// Instance of class AdminWindow handling the title and infor for the active window
+var g_admin_window = null;  
 
 // Flag telling if one image has been uploaded
 var g_one_image_is_uploaded = false;
@@ -152,7 +152,7 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     g_upload_image_object = new JazzUploadImage(getIdDivUploadFileImage(), input_data);
 
-    g_upload_window = new UploadWindow(getElementDivUploadGuestbookTitle());
+    g_admin_window = new AdminWindow(getElementDivUploadGuestbookTitle());
 
     JazzUploadImage.initDebugFile();
 
@@ -579,7 +579,7 @@ function clickGuestbookInfo()
 {
     var file_name = 'https://jazzliveaarau.ch/Guestbook/Info/InfoGuestbookUpload.htm';
 
-    var file_name = g_upload_window.getInfoUrl();
+    var file_name = g_admin_window.getInfoUrl();
 
     window.open(file_name, '_blank');
 
@@ -590,11 +590,11 @@ function clickGuestbookInfo()
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////// Start Event Contact Functions ///////////////////////////////////
+///////////////////////// Start Event Search Functions ////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// User clicked the contact button
-function onClickContactButton()
+// User clicked the open search record button
+function onClickOpenSearchRecordButton()
 {
     //QQQ setContactDropdownTexts();
     
@@ -602,9 +602,9 @@ function onClickContactButton()
 
     displayElementDivSearchRecordContainer();
 
-    g_upload_window.toContact();
+    g_admin_window.toContact();
 
-} // onClickContactButton
+} // onClickOpenSearchRecordButton
 
 // User clicked the delete record button
 function onClickDeleteRecordButton()
@@ -616,7 +616,7 @@ function onClickDeleteRecordButton()
 
     displayElementDivAdminLogin();
 
-    g_upload_window.cancelContact();
+    g_admin_window.cancelContact();
 
     TODO */
 
@@ -671,7 +671,7 @@ function eventSelectAdminNameDropdown()
 } // eventSelectAdminNameDropdown
 
 ///////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////// End Event Contact Functions /////////////////////////////////////
+///////////////////////// End Event Search Functions //////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -716,7 +716,7 @@ function onClickRequestAdminCodeButton()
 // 5. Display the back button for page "Select image".
 //    Call of displayElementDivUploadButtonBackTwo
 // 6. Set the title for the next window when the user klicks a forward button
-//    Call of UploadWindow.forward()
+//    Call of AdminWindow.forward()
 function onClickForwardOneButton()
 {
     if (!getGuestbookAdminName())
@@ -732,7 +732,7 @@ function onClickForwardOneButton()
     
     displayElementDivUploadButtonBackTwo();
 
-    g_upload_window.forward();
+    g_admin_window.forward();
 
 } // onClickForwardOneButton
 
@@ -770,7 +770,7 @@ function onClickForwardOneButton()
     {
         alert(GuestStr.inputCodeError());
     }
-    g_upload_window.forward();
+    g_admin_window.forward();
 
 } // onClickForwardOneButton
 QQQQQ Version GuestbookUpload.htm */
@@ -783,7 +783,7 @@ function onClickBackTwoButton()
 
     hideElementDivUploadContainerTwo();
 
-    g_upload_window.backward();
+    g_admin_window.backward();
 
 } // onClickBackTwoButton
 
@@ -824,7 +824,7 @@ function onClickForwardTwoButton()
         displayElementDivUploadButtonForwardThree();
     }
 
-    g_upload_window.forward();
+    g_admin_window.forward();
 
 } // onClickForwardTwoButton
 
@@ -862,7 +862,7 @@ function onClickBackThreeButton()
 
     displayElementDivUploadContainerTwo();
 
-    g_upload_window.backward();
+    g_admin_window.backward();
 
 } // onClickBackThreeButton
 
@@ -899,7 +899,7 @@ function onClickForwardThreeButton()
 // 1. Close the contact page (with the open button)
 //    Call of hideElementDivContactContainer
 // 2. Set the title for this window
-//    Call of UploadWindows.toUploadImage
+//    Call of AdminWindows.toUploadImage
 // 3. Get the URL for the image that will be uploaded after edit
 //    Please note that the registered image will be displayed here
 //    (and not the uploaded image as when the user adds a record)
@@ -928,7 +928,7 @@ function setControlsEditLastUploadedRecord()
 
     hideElementDivSearchRecordContainer();
 
-    g_upload_window.toUploadImage();
+    g_admin_window.toUploadImage();
     
     var abs_reg_image_url = g_guestbook_data.getAbsoluteFileName();
 
@@ -1775,7 +1775,7 @@ function callbackSendGuestbookCodeEmailToUser()
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Sets the title for the active upload page
-class UploadWindow
+class AdminWindow
 {
     constructor(el_div_window_title)
     {
@@ -1806,7 +1806,7 @@ class UploadWindow
     {
         if (null == this.m_el_div_window_title)
         {
-            alert("UploadWindow.init m_el_div_window_title is null");
+            alert("AdminWindow.init m_el_div_window_title is null");
 
             return;
         }
@@ -1834,7 +1834,7 @@ class UploadWindow
 
     // Sets the title for the next window when the user klicked a forward button
     // 1. Set the active number based on the current number and maximum
-    // 2. Set the windows title. Call UploadWindow.title
+    // 2. Set the windows title. Call AdminWindow.title
     forward()
     {
         if (this.m_active_window_index == 4) // Page Search
@@ -1847,7 +1847,7 @@ class UploadWindow
         }
         else
         {
-            alert("UploadWindow.forward m_active_window_index >= " +  this.m_n_forward_max.toString());
+            alert("AdminWindow.forward m_active_window_index >= " +  this.m_n_forward_max.toString());
 
             return;
         }
@@ -1858,7 +1858,7 @@ class UploadWindow
 
     // Sets the title for the previous window
     // 1. Decrease active number with one
-    // 2. Set the windows title. Call UploadWindow.title
+    // 2. Set the windows title. Call AdminWindow.title
     backward()
     {
         if (this.m_active_window_index == 1)
@@ -1871,7 +1871,7 @@ class UploadWindow
         }
         else
         {
-            alert("UploadWindow.backward m_active_window_index < " +  this.m_active_window_index.toString());
+            alert("AdminWindow.backward m_active_window_index < " +  this.m_active_window_index.toString());
 
             return;
         }
@@ -1933,14 +1933,14 @@ class UploadWindow
         }
         else
         {
-            alert("UploadWindow.getInfoUrl m_active_window_index is not between 0 and 3");
+            alert("AdminWindow.getInfoUrl m_active_window_index is not between 0 and 3");
         }
 
         return ret_url;
 
     } // getInfoUrl
     
-} // UploadWindow
+} // AdminWindow
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////
