@@ -1,5 +1,5 @@
 /* 
-File: GuestbookAdmin.css Date: 2026-12-08
+File: GuestbookAdmin.css Date: 2026-12-13
 
 Author: Gunnar Liden
 
@@ -83,14 +83,14 @@ button
     cursor: pointer;
 }
 
-.cl_div_button_contact
+.cl_div_button_search
 {
     /* border: solid 1px yellow; */
     margin-top: 70px;
     clear: both;
 }
 
-.cl_div_button_contact button
+.cl_div_button_search button
 {
     background-color: white;
 }
@@ -132,13 +132,6 @@ button
     clear: both;    
 }
 
-.cl_div_contact_textarea_message
-{
-    /* border: solid 1px green; */
-    margin-top: 10px;
-    clear: both;    
-}
-
 .cl_div_contact_buttons_cancel_send
 {
     /* border: solid 1px green; */
@@ -148,14 +141,14 @@ button
     clear: both;       
 }
 
-.cl_div_contact_button_cancel
+.cl_div_button_delete_record
 {
     /* border: solid 1px green; */
     width: 40%;
     float: left;     
 }
 
-.cl_div_contact_button_send
+.cl_div_button_end_session
 {
     /* border: solid 1px green; */
     width: 40%;

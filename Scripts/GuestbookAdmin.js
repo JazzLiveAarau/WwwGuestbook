@@ -111,8 +111,6 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     hideElementDivUploadContainerTwo();
 
-    //QQQQQ setUploadTestInstructions();
-
     // Alternative to instructions with text
     hideElementDivImageUploadIcon();
 
@@ -608,25 +606,32 @@ function onClickContactButton()
 
 } // onClickContactButton
 
-// User clicked the contact cancel button
-function onClickContactCancelButton()
+// User clicked the delete record button
+function onClickDeleteRecordButton()
 {
+    alert("Delete record button clicked");
+
+    /* TODO
     hideElementDivSearchRecordContainer();
 
     displayElementDivAdminLogin();
 
     g_upload_window.cancelContact();
 
-} // onClickContactCancelButton
+    TODO */
 
-// User clicked the contact send button
-function onClickContactSendButton()
+} // onClickDeleteRecordButton
+
+// User clicked the end sessionbutton
+function onClickEndSessionButton()
 {
-    debugGuestbookAdmin('onClickContactSendButton User clicked the contact execution button');
+    debugGuestbookAdmin('onClickEndSessionButton User clicked the end session button');
 
-    executeContactRequest();
+    alert("End session button clicked");
 
-} // onClickContactSendButton
+    //TODO Implement end session functionality
+
+} // onClickEndSessionButton
 
 // User input of character for the contact message
 function onInputContactMessageTextArea()
@@ -1704,14 +1709,7 @@ function setImageTextContainer()
 ///////////////////////// Start Set Functions /////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// Sets the title for the upload guest application
-function setUploadTestInstructions()
-{
-    var el_div_test_instructions = getElementDivUploadStartInstructions();
 
-    el_div_test_instructions.innerHTML = GuestStr.startUploadInstructionText();
-
-} // setUploadTestInstructions
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Set Functions ///////////////////////////////////////////////

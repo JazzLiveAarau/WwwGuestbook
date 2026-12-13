@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-07
+// Date: 2026-12-13
 // Author: Gunnar Liden
 
 // File content
@@ -1065,5 +1065,47 @@ class GuestStr
         return 'Bitte Suchtext eingeben';
 
     } // titleTextBoxSearchRecordString
+
+    // Caption for the button delete record
+    static captionButtonDeleteRecord()
+    {
+        return 'Löschen';
+
+    } // captionButtonDeleteRecord
+
+    // Title (tooltip) for the the button delete record
+    static titleButtonDeleteRecord()
+    {
+        return 'Den gewählten Eintrag wird gelöscht beim Klicken auf diesen Button';
+
+    } // titleButtonDeleteRecord
+
+    // Caption for the end session button
+    static captionButtonEndSession()
+    {
+        return 'Ende';
+
+    } // captionButtonEndSession	
+
+    // Title (tooltip) for the end session button
+    static titleButtonEndSession()
+    {
+        return 'Beendet die Admin Sitzung';
+
+    } // titleButtonEndSession
+
+    // Caption for the button edit record
+    static captionButtonEditRecord()
+    {
+        return 'Weiter zum Editieren';
+
+    } // captionButtonEditRecord
+
+    // Title (tooltip) for the button edit record
+    static titleButtonEditRecord()
+    {
+        return 'Bitte klicken für eine Änderung des Beitrags';
+
+    } // titleButtonEditRecord
 
 } // GuestStr

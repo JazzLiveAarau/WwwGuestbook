@@ -23,7 +23,7 @@ var g_admin_names_text_box = null;
 var g_admin_email_text_box = null;
 
 // The request code button
-var g_request_code_button = null;
+var g_request_login_code_button = null;
 
 // Code figure one
 var g_code_one_text_box = null;
@@ -71,10 +71,10 @@ var g_upload_remark_text_box = null;
 var g_contact_button = null;
 
 // The contact cancel button
-var g_contact_cancel_button = null;
+var g_delete_record_button = null;
 
 // The contact send button
-var g_contact_send_button = null;
+var g_end_session_button = null;
 
 // Textbox contact from
 var g_contact_from_text_box = null;
@@ -108,7 +108,7 @@ function createAdminControls()
 
     createTextBoxAdminEmail();
 
-    createRequestCodeButton();
+    createRequestLoginCodeButton();
 
     createTextBoxCodeOne();
 
@@ -140,17 +140,15 @@ function createAdminControls()
 
     createContactButton();
 
-    createContactCancelButton();
+    createDeleteRecordButton();
 
-    createContactSendButton();
+    createEndSessionButton();
 
     createTextBoxContactFrom();
 
     createTextBoxContactEmail();
 
     createTextBoxSearchRecord();
-
-    createContactMessageTextArea();
 
     createAdminNameDropdown();
 
@@ -326,20 +324,20 @@ function setTextBoxAdminEmailSizeMobile()
 
 } // setTextBoxAdminEmailSizeMobile
 
-// Creates the request code button
-function createRequestCodeButton()
+// Creates the request login code button
+function createRequestLoginCodeButton()
 {
-    g_request_code_button = new JazzButton('id_admin_button_code', 'id_div_admin_button_code');
+    g_request_login_code_button = new JazzButton('id_admin_button_code', 'id_div_admin_button_code');
 
-    g_request_code_button.setOnclickFunctionName("onClickRequestAdminCodeButton");
+    g_request_login_code_button.setOnclickFunctionName("onClickRequestAdminCodeButton");
 
-    g_request_code_button.setCaption(GuestStr.captionButtonRequestLoginCode());
+    g_request_login_code_button.setCaption(GuestStr.captionButtonRequestLoginCode());
 
-    g_request_code_button.setLabelText("");
+    g_request_login_code_button.setLabelText("");
 
-    g_request_code_button.setTitle(GuestStr.titleButtonRequestLoginCode());
+    g_request_login_code_button.setTitle(GuestStr.titleButtonRequestLoginCode());
 
-} // createRequestCodeButton
+} // createRequestLoginCodeButton
 
 // Create the figure one code text box
 function createTextBoxCodeOne()
@@ -483,12 +481,11 @@ function createEditRecordButton()
 
     g_edit_record_button.setOnclickFunctionName("onClickForwardOneButton");
 
-    //g_edit_record_button.setCaption(GuestStr.captionButtonSendCode() + " TODO Move button to page search");
-    g_edit_record_button.setCaption("Editieren");
+    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecord());
+
     g_edit_record_button.setLabelText("");
 
-    //g_edit_record_button.setTitle(GuestStr.titleButtonSendCode());
-    g_edit_record_button.setTitle("Editieren");
+    g_edit_record_button.setTitle(GuestStr.titleButtonEditRecord());
 
 } // createEditRecordButton
 
@@ -728,64 +725,35 @@ function createContactButton()
 
 } // createContactButton
 
-// Create button contact cancel
-function createContactCancelButton()
+// Create button delete record
+function createDeleteRecordButton()
 {
-    g_contact_cancel_button = new JazzButton('id_contact_button_cancel', 'id_div_contact_button_cancel');
+    g_delete_record_button = new JazzButton('id_button_delete_record', 'id_div_button_delete_record');
 
-    g_contact_cancel_button.setOnclickFunctionName("onClickContactCancelButton");
+    g_delete_record_button.setOnclickFunctionName("onClickDeleteRecordButton");
 
-    // g_contact_cancel_button.setCaption(GuestStr.captionButtonContactAdministratorCancel());
-    g_contact_cancel_button.setCaption("Löschen");
+    g_delete_record_button.setCaption(GuestStr.captionButtonDeleteRecord());
 
-    g_contact_cancel_button.setLabelText("");
+    g_delete_record_button.setLabelText("");
 
-    g_contact_cancel_button.setTitle(GuestStr.titleButtonContactAdministratorCancel());
+    g_delete_record_button.setTitle(GuestStr.titleButtonDeleteRecord());
 
-} // createContactCancelButton
+} // createDeleteRecordButton
 
-// Create button contact send
-function createContactSendButton()
+// Create button end admin session (app)
+function createEndSessionButton()
 {
-    g_contact_send_button = new JazzButton('id_contact_button_send', 'id_div_contact_button_send');
+    g_end_session_button = new JazzButton('id_button_end_session', 'id_div_button_end_session');
 
-    g_contact_send_button.setOnclickFunctionName("onClickContactSendButton");
+    g_end_session_button.setOnclickFunctionName("onClickEndSessionButton");
 
-    // g_contact_send_button.setCaption(GuestStr.captionButtonContactAdministratorSend());
-    g_contact_send_button.setCaption("Ende editieren");
+    g_end_session_button.setCaption(GuestStr.captionButtonEndSession());
 
-    g_contact_send_button.setLabelText("");
+    g_end_session_button.setLabelText("");
 
-    g_contact_send_button.setTitle(GuestStr.titleButtonContactAdministratorSend());
+    g_end_session_button.setTitle(GuestStr.titleButtonEndSession());
 
-} // createContactSendButton
-
-// Set contact execute button to 'Send' and display the button
-function setAndDisplayContactExecuteButtonSend()
-{
-    g_contact_send_button.setCaption(GuestStr.captionButtonContactAdministratorSend());
-
-    displayElementDivContactSendButton();
-
-} // setAndDisplayContactExecuteButtonSend
-
-// Set contact execute button to 'Open' and display the button
-function setAndDisplayContactExecuteButtonOpen()
-{
-    g_contact_send_button.setCaption(GuestStr.captionButtonContactAdministratorOpen());
-
-    displayElementDivContactSendButton();
-
-} // setAndDisplayContactExecuteButtonOpen
-
-// Set contact execute button to 'Delete' and display the button
-function setAndDisplayContactExecuteButtonDelete()
-{
-    g_contact_send_button.setCaption(GuestStr.captionButtonContactAdministratorDelete());
-
-    displayElementDivContactSendButton();
-
-} // setAndDisplayContactExecuteButtonDelete
+} // createEndSessionButton
 
 // Create the contact from text box
 function createTextBoxContactFrom()
@@ -872,27 +840,6 @@ function setTextBoxLastRecordSizeMobile()
     g_search_string_text_box.setSize(getTextBoxMaxCharsMobile());
 
 } // setTextBoxLastRecordSizeMobile
-
-// Creates the textarea for the contact message
-function createContactMessageTextArea()
-{
-    g_contact_msg_textarea = new JazzTextArea("id_contact_textarea_message", "id_div_contact_textarea_message", "5", "39");
-
-    g_contact_msg_textarea.setLabelText(GuestStr.labelTextAreaContactText());
-
-    g_contact_msg_textarea.setLabelTextPositionAbove();
-
-    g_contact_msg_textarea.setPlaceholderText(GuestStr.placeholderTextAreaContactText());
-
-    g_contact_msg_textarea.setValue("");
-
-    g_contact_msg_textarea.setOninputFunctionName("onInputContactMessageTextArea")
-
-    g_contact_msg_textarea.setReadOnlyFlag(false);
-
-    g_contact_msg_textarea.setTitle(GuestStr.titleTextAreaContactText());
-
-} // createContactMessageTextArea
 
 // Creates the admin name dropdown control
 function createAdminNameDropdown()
