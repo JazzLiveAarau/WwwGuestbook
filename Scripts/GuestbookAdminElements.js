@@ -1,5 +1,5 @@
 // File: GuestbookAdminElements.js
-// Date: 2026-11-13
+// Date: 2026-11-14
 // Author: Gunnar Liden
 
 // File content
@@ -596,3 +596,17 @@ function getClassDivGuestbookAdminPage()
     return 'cl_admin_page';
 
 } // getClassDivGuestbookAdminPage
+
+// Returns the div group element jazz guests grid list container
+function getElementDivJazzGuestsGridListContainer()
+{
+    return document.getElementById(getIdDivJazzGuestsGridListContainer());
+
+} // getElementDivJazzGuestsGridListContainer
+
+// Returns the identity of the div group jazz guests grid list container
+function getIdDivJazzGuestsGridListContainer()
+{
+    return 'id_div_jazz_guests_grid_list_container';
+
+} // getIdDivJazzGuestsGridListContainer

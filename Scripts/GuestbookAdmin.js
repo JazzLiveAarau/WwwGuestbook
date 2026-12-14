@@ -23,6 +23,13 @@ var g_upload_image_object = null;
 
 var g_email_secure = 'guestbook@jazzliveaarau.ch';
 
+// Array of jazz guest record numbers to be displayed
+// Only guest images that can be published are in this array
+var g_jazz_guests_grid_rec_number_array = null;
+
+// Array of JazzGuest records to be displayed
+var g_display_guest_records = null;
+
 /*QQQQQQ
 // Flag telling if guestbook app is a test version for the JAZZ live AARAU mobile telephon
 // Querystring shall be ?TestVersion&MobileTelephone for this case
@@ -162,6 +169,195 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Main Functions //////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////// Start GridList Functions ////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+// Get the array of JazzGuest records to be displayed (g_display_guest_records)
+function getDisplayJazzGuestRecordArray()
+{
+    var jazz_guest_array = g_guests_xml.getJazzGuestArray();
+
+    g_display_guest_records = filterDisplayJazzGuestRecordArray(jazz_guest_array);
+
+    g_display_guest_records = orderDisplayJazzGuestRecordArray(g_display_guest_records);
+
+    console.log('getDisplayJazzGuestRecordArray g_display_guest_records:');
+    console.log(g_display_guest_records);
+
+    return g_display_guest_records;
+
+} // getDisplayJazzGuestRecordArray
+
+// Returns an array filtered by displayJazzGuestRecord
+function filterDisplayJazzGuestRecordArray(i_jazz_guest_array)
+{
+    var ret_array = [];
+
+    var index_out = 0;
+
+    for (var index_rec=0; index_rec < i_jazz_guest_array.length; index_rec++)
+    {
+        var current_rec = i_jazz_guest_array[index_rec];
+
+        if (displayJazzGuestRecord(current_rec))
+        {
+            ret_array[index_out] = current_rec;
+
+            index_out = index_out + 1;
+        }
+    }
+
+    return ret_array;
+
+} // filterDisplayJazzGuestRecordArray
+
+// Returns an array ordered after date
+function orderDisplayJazzGuestRecordArray(i_jazz_guest_array)
+{
+    var ret_array = [];
+
+    if (null == i_jazz_guest_array || 0 == i_jazz_guest_array.length)
+    {
+        alert("orderDisplayJazzGuestRecordArray i_jazz_guest_array undefined");
+
+        return ret_array;
+    }
+
+    var n_records = i_jazz_guest_array.length;
+
+    var sort_date_array = [];
+
+    for (var index_rec=0; index_rec < n_records; index_rec++)
+    {
+        var current_rec = i_jazz_guest_array[index_rec];
+
+        var sort_date = new SortDate(current_rec.getYear(), current_rec.getMonth(), current_rec.getDay());
+
+        sort_date_array[index_rec] = sort_date;
+
+    }
+
+    var sorted_index_array = UtilDate.sortDateArray(sort_date_array);
+
+    if (null == sorted_index_array || 0 == sorted_index_array.length)
+    {
+        alert("orderDisplayJazzGuestRecordArray UtilDate.sortDateArray failed");
+
+        return ret_array;
+    }
+
+    for (var index_out = 0; index_out < sorted_index_array.length; index_out++)
+    {
+        var sorted_index = sorted_index_array[index_out];
+
+        ret_array[index_out] = i_jazz_guest_array[sorted_index];
+    }
+    
+    return ret_array;
+
+} // orderDisplayJazzGuestRecordArray
+
+// Set the grid list arrays
+function setGridListArrays(i_display_guest_array)
+{
+    var rec_number_array = [];
+
+    var text_field_one_array = [];
+
+    var text_field_two_array = [];
+
+    //var text_field_three_array = [];
+
+    //var text_field_four_array = [];
+
+    //var icon_name_array = [];
+
+    for (var index_rec=0; index_rec < i_display_guest_array.length; index_rec++)
+    {
+        var current_rec = i_display_guest_array[index_rec];
+
+        var guest_year = current_rec.getYear();
+        var guest_month = current_rec.getMonth();
+        var guest_day = current_rec.getDay();
+        var guest_date = UtilDate.getSwissDateString(guest_year, guest_month, guest_day);
+
+        var guest_header = current_rec.getHeader();
+
+        var guest_names = current_rec.getNames();
+
+        var guest_text = current_rec.getText();
+
+        var text_one_str = guest_header + '<br>' + guest_date;
+        var text_two_str = guest_names;
+        //var text_three_str = guest_text;
+
+        rec_number_array[index_rec] = current_rec.getRegNumber();
+
+        text_field_one_array[index_rec] = text_one_str;
+
+        text_field_two_array[index_rec] = text_two_str;
+
+        //text_field_three_array[index_rec] = text_three_str;
+
+    } // index_rec
+
+    g_jazz_guests_grid_rec_number_array = rec_number_array;
+
+    g_jazz_guests_grid_list_obj.setRecordNumberArray(rec_number_array);
+    g_jazz_guests_grid_list_obj.setRecordTextFieldOneArray(text_field_one_array);
+    g_jazz_guests_grid_list_obj.setRecordTextFieldTwoArray(text_field_two_array);
+
+} // setGridListArrays
+
+// Returns true if the guest image can be displayed 
+function displayJazzGuestRecord(i_jazz_guest_rec)
+{
+    var b_publish_image = i_jazz_guest_rec.getPublishBool();
+
+    if (!b_publish_image)
+    {
+        return false;
+    }
+
+    // Homepage only var b_member_logged_in = getStorageValueMemberLoggedIn();
+
+    var b_user_uploaded_to_homepage = i_jazz_guest_rec.isGuestStatusUploadedByGuestToHomepage();
+
+    var b_admin_test_added_or_checked = i_jazz_guest_rec.isGuestStatusTestAddedOrCheckedByAdmin();
+
+    /* Homepage only
+    if (!b_member_logged_in)
+    {
+        if (b_user_uploaded_to_homepage || b_admin_test_added_or_checked)
+        {
+            return false;
+        }       
+    }
+        Homepage only */
+
+    return true;
+
+} // displayJazzGuestRecord
+
+// Returns style + equal
+function getStyleEqual()
+{
+    return ' style= ';
+
+} // getStyleEqual
+
+// Returns start div + id + equal
+function getDivIdEqual()
+{
+    return '<div id= ';
+
+} // getDivIdEqual
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////// End GridList Functions //////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -417,6 +613,17 @@ function onInputCodeFive()
     inputCodeIsEqualToRandomCode();
 
 } // onInputCodeFive
+
+// User clicked one of the listed jazz guest images
+function onClickGridListGuestRecord(i_record_index)
+{
+    console.log("onClickGridListGuestRecord i_record_index= " + i_record_index.toString());
+
+    //QQexecDisplayGuestRecordImage(i_record_index);
+
+    //QQgetElementDivJazzGuestsGridListContainer().style.height = '100px';
+
+} // onClickGridListGuestRecord
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Event Code //////////////////////////////////////////////////

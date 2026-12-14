@@ -146,6 +146,12 @@ function createAdminControls()
 
     createAdminNameDropdown();
 
+    var b_desktop = false;
+
+    var display_guest_array = getDisplayJazzGuestRecordArray();
+
+    defineJazzGuestsGridListControl(display_guest_array, b_desktop);
+
     modifyGuiForMobile();
 
 } // createAdminControls
@@ -855,6 +861,40 @@ function createAdminNameDropdown()
     g_contact_case_drop_down.setSelectOptionNumber(1);
 
 } // createAdminNameDropdown
+
+// Define the grid list control
+function defineJazzGuestsGridListControl(i_display_guest_array, i_b_desktop)
+{
+    g_jazz_guests_grid_list_obj = new GridList('jazz_guests', getIdDivJazzGuestsGridListContainer());
+
+    setGridListArrays(i_display_guest_array);
+    
+    g_jazz_guests_grid_list_obj.setOnclickFunctionName('onClickGridListGuestRecord');
+
+    var rec_icon_width = '50px';
+    g_jazz_guests_grid_list_obj.setRecordIconWidth(rec_icon_width);
+
+    var rec_text_width = '120px';
+    g_jazz_guests_grid_list_obj.setRecordTextWidth(rec_text_width);
+
+    g_jazz_guests_grid_list_obj.setRecordCaseOne();
+
+    if (i_b_desktop)
+    {
+        g_jazz_guests_grid_list_obj.setNumberOfColumns(5);
+
+        g_jazz_guests_grid_list_obj.setRowPosForAllRecIcon(1);
+    }
+    else
+    {
+        g_jazz_guests_grid_list_obj.setNumberOfColumns(2);
+
+        g_jazz_guests_grid_list_obj.setRowPosForAllRecIcon(2);
+    }
+
+    getElementDivJazzGuestsGridListContainer().innerHTML = g_jazz_guests_grid_list_obj.getHtmlString();
+
+} // defineJazzGuestsGridListControl
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Create Controls /////////////////////////////////////////////
