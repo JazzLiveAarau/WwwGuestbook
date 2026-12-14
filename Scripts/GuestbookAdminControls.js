@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-12-07
+// Date: 2026-12-14
 // Authors: Gunnar Lidén
 
 // Content
@@ -822,7 +822,9 @@ function createTextBoxSearchRecord()
 
     g_search_string_text_box.setValue("");
 
-    g_search_string_text_box.setReadOnlyFlag(true);
+    g_search_string_text_box.setPlaceholderText("Not yet implemented");
+
+    g_search_string_text_box.setReadOnlyFlag(false);
 
     g_search_string_text_box.setTitle(GuestStr.titleTextBoxSearchRecordString());
 

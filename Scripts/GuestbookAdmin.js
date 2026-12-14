@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-13
+// Date: 2026-12-14
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -65,8 +65,8 @@ var g_make_debug_to_files = false;
 //    Call of loadAllXmlObjectsForAdminAndUpload
 // 3. Create the UtilLock object. The functions of this call is used to lock and unlock
 //    the files JazzGuests.xml and JazzGuestsUploaded.xml.
-// 4. Set the edit recor mode to false
-//    Call of setEditRecordModeToFalse
+// 4. Set the edit recor mode to true
+//    Call of setEditRecordModeToTrue
 function initGuestbookAdmin()
 {
     g_load_for_guestbook_admin = true; // Determines which callback function will be used after loading all XML objects
@@ -75,7 +75,7 @@ function initGuestbookAdmin()
 
     initJazzGuestsLockUnlock();
 
-    setEditRecordModeToFalse();
+    setEditRecordModeToTrue();
 
     /*QQQQ
     if (UtilQuery.isParamCurrentUrl('TestVersion') && UtilQuery.isParamCurrentUrl('MobileTelephone'))
