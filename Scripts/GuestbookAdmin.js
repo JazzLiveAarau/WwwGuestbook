@@ -11,6 +11,9 @@
 ///////////////////////// Start Global Parameters /////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+
+var g_active_guestbook_xml_record_number = null;
+
 // Guestbook admin name and email
 var g_guestbook_admin_name = '';
 var g_guestbook_admin_email = '';
@@ -167,56 +170,66 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
 } // callbackAllXmlObjectsCreatedForAdmin
 
+// Execute actions for the selected record in the guestbook admin interface
+// i_record_index: Index of the selected record in the guestbook grid
+// 
+// 1. Get the registration number for the selected record in the guestbook grid
+//    The array g_jazz_guests_grid_rec_number_array contains the registration numbers for the guestbook grid records
+// 2. Get the XML record number for the registration number
+//    Call of JazzGuestsXml.getRecordNumberForRegistrationNumber
+// 3. Set the guestbook data from the XML record
+//    Call of setGuestBookDataFromXml
+// 4. Update the controls for the selected record
+//    Call of setControlsForSelectedRecord
 function executeForSelectedRecord(i_record_index)
 {
-    setGuestBookDataFromXml(i_record_index);
+    var register_guest_number = g_jazz_guests_grid_rec_number_array[i_record_index];
+
+    g_active_guestbook_xml_record_number = g_guests_xml.getRecordNumberForRegistrationNumber(register_guest_number);
+
+    setGuestBookDataFromXml(g_active_guestbook_xml_record_number);
 
     setControlsForSelectedRecord();
 
 } // executeForSelectedRecord
 
-function setGuestBookDataFromXml(i_record_index)
+// Set the guestbook data from the XML record for the given record number
+// i_record_number: XML record number for the guestbook entry
+function setGuestBookDataFromXml(i_record_number)
 {
-    if (i_record_index < 0 || i_record_index >= g_display_guest_records.length)
-    {
-        alert("setGuestBookDataFromXml: Invalid record index i_record_index: " + i_record_index);
+    var guest_year = g_guests_xml.getGuestYear(i_record_number);
 
-        return;
-    }
+    var guest_month = g_guests_xml.getGuestMonth(i_record_number);
 
-    var guest_year = g_guests_xml.getGuestYear(i_record_index);
+    var guest_day = g_guests_xml.getGuestDay(i_record_number);
 
-    var guest_month = g_guests_xml.getGuestMonth(i_record_index);
+    var guest_band = g_guests_xml.getGuestBand(i_record_number);
 
-    var guest_day = g_guests_xml.getGuestDay(i_record_index);
+    var guest_musicians = g_guests_xml.getGuestMusicians(i_record_number);
 
-    var guest_band = g_guests_xml.getGuestBand(i_record_index);
+    var guest_header = g_guests_xml.getGuestHeader(i_record_number);
 
-    var guest_musicians = g_guests_xml.getGuestMusicians(i_record_index);
+    var guest_text = g_guests_xml.getGuestText(i_record_number);
 
-    var guest_header = g_guests_xml.getGuestHeader(i_record_index);
+    var guest_names = g_guests_xml.getGuestNames(i_record_number);
 
-    var guest_text = g_guests_xml.getGuestText(i_record_index);
+    var guest_remark = g_guests_xml.getGuestRemark(i_record_number);
 
-    var guest_names = g_guests_xml.getGuestNames(i_record_index);
+    var guest_file_name = g_guests_xml.getGuestFileName(i_record_number);
 
-    var guest_remark = g_guests_xml.getGuestRemark(i_record_index);
+    var guest_file_type = g_guests_xml.getGuestFileType(i_record_number);
 
-    var guest_file_name = g_guests_xml.getGuestFileName(i_record_index);
+    var guest_avatar = g_guests_xml.getGuestAvatar(i_record_number);
 
-    var guest_file_type = g_guests_xml.getGuestFileType(i_record_index);
+    var guest_email = g_guests_xml.getGuestEmail(i_record_number);
 
-    var guest_avatar = g_guests_xml.getGuestAvatar(i_record_index);
+    var guest_telephone = g_guests_xml.getGuestTelephone(i_record_number);
 
-    var guest_email = g_guests_xml.getGuestEmail(i_record_index);
+    var guest_status = g_guests_xml.getGuestStatus(i_record_number);
 
-    var guest_telephone = g_guests_xml.getGuestTelephone(i_record_index);
+    var guest_publish = g_guests_xml.getGuestPublish(i_record_number);
 
-    var guest_status = g_guests_xml.getGuestStatus(i_record_index);
-
-    var guest_publish = g_guests_xml.getGuestPublish(i_record_index);
-
-    var guest_record_number = g_guests_xml.getGuestRegNumber(i_record_index); // String
+    var guest_record_number = g_guests_xml.getGuestRegNumber(i_record_number); // String
 
     debugGuestbookAdmin('setGuestBookDataFromXml guest_year: ' + guest_year);
     debugGuestbookAdmin('setGuestBookDataFromXml guest_month: ' + guest_month);
