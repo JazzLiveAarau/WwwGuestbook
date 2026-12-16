@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-14
+// Date: 2026-12-16
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -166,6 +166,97 @@ function callbackAllXmlObjectsCreatedForAdmin()
     UtilImage.initDebugFile();
 
 } // callbackAllXmlObjectsCreatedForAdmin
+
+function setGuestBookDataFromXml(i_record_index)
+{
+    if (i_record_index < 0 || i_record_index >= g_display_guest_records.length)
+    {
+        alert("setGuestBookDataFromXml: Invalid record index i_record_index: " + i_record_index);
+
+        return;
+    }
+
+    var guest_year = g_guests_xml.getGuestYear(i_record_index);
+
+    var guest_month = g_guests_xml.getGuestMonth(i_record_index);
+
+    var guest_day = g_guests_xml.getGuestDay(i_record_index);
+
+    var guest_band = g_guests_xml.getGuestBand(i_record_index);
+
+    var guest_musicians = g_guests_xml.getGuestMusicians(i_record_index);
+
+    var guest_header = g_guests_xml.getGuestHeader(i_record_index);
+
+    var guest_text = g_guests_xml.getGuestText(i_record_index);
+
+    var guest_names = g_guests_xml.getGuestNames(i_record_index);
+
+    var guest_remark = g_guests_xml.getGuestRemark(i_record_index);
+
+    var guest_file_name = g_guests_xml.getGuestFileName(i_record_index);
+
+    var guest_file_type = g_guests_xml.getGuestFileType(i_record_index);
+
+    var guest_avatar = g_guests_xml.getGuestAvatar(i_record_index);
+
+    var guest_email = g_guests_xml.getGuestEmail(i_record_index);
+
+    var guest_telephone = g_guests_xml.getGuestTelephone(i_record_index);
+
+    var guest_status = g_guests_xml.getGuestStatus(i_record_index);
+
+    var guest_publish = g_guests_xml.getGuestPublish(i_record_index);
+
+    var guest_record_number = g_guests_xml.getGuestRegNumber(i_record_index); // String
+
+    console.log('setGuestBookDataFromXml guest_year: ' + guest_year);
+    console.log('setGuestBookDataFromXml guest_month: ' + guest_month);
+    console.log('setGuestBookDataFromXml guest_day: ' + guest_day);
+    console.log('setGuestBookDataFromXml guest_band: ' + guest_band);
+    console.log('setGuestBookDataFromXml guest_musicians: ' + guest_musicians);
+    console.log('setGuestBookDataFromXml guest_header: ' + guest_header);
+    console.log('setGuestBookDataFromXml guest_text: ' + guest_text);
+    console.log('setGuestBookDataFromXml guest_names: ' + guest_names);
+    console.log('setGuestBookDataFromXml guest_remark: ' + guest_remark);
+    console.log('setGuestBookDataFromXml guest_file_name: ' + guest_file_name);
+    console.log('setGuestBookDataFromXml guest_file_type: ' + guest_file_type);
+    console.log('setGuestBookDataFromXml guest_avatar: ' + guest_avatar);
+    console.log('setGuestBookDataFromXml guest_email: ' + guest_email);
+    console.log('setGuestBookDataFromXml guest_telephone: ' + guest_telephone);
+    console.log('setGuestBookDataFromXml guest_status: ' + guest_status);
+    console.log('setGuestBookDataFromXml guest_publish: ' + guest_publish);
+    console.log('setGuestBookDataFromXml guest_record_number: ' + guest_record_number);
+
+    g_guestbook_data.setImageNames(guest_names);
+
+    g_guestbook_data.setImageEmail(guest_email);
+
+    g_guestbook_data.setImageTitle(guest_header);
+
+    g_guestbook_data.setImageText(guest_text);
+
+     g_guestbook_data.setImageRemark(guest_remark);
+
+     g_guestbook_data.setBand(guest_band);
+
+     g_guestbook_data.setMusicians(guest_musicians);
+
+     g_guestbook_data.setYear(guest_year);
+
+     g_guestbook_data.setMonth(guest_month);
+
+     g_guestbook_data.setDay(guest_day);
+
+     g_guestbook_data.setImageFile(guest_file_name);
+
+     g_guestbook_data.setFileName(guest_file_name);
+
+     g_guestbook_data.setRegNumber(guest_record_number);
+
+     console.log(g_guestbook_data);
+
+} // setGuestBookDataFromXml
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Main Functions //////////////////////////////////////////////
@@ -617,9 +708,15 @@ function onInputCodeFive()
 // User clicked one of the listed jazz guest images
 function onClickGridListGuestRecord(i_record_index)
 {
-    console.log("onClickGridListGuestRecord i_record_index= " + i_record_index.toString());
+   
+    setGuestBookDataFromXml(i_record_index);
 
-    //QQexecDisplayGuestRecordImage(i_record_index);
+    var guest_record_number = g_guestbook_data.getRegNumber();
+
+    console.log("onClickGridListGuestRecord i_record_index= " + i_record_index.toString() + " guest_record_number= " + guest_record_number);
+
+
+    //QQ execDisplayGuestRecordImage(i_record_index);
 
     //QQgetElementDivJazzGuestsGridListContainer().style.height = '100px';
 
@@ -839,13 +936,6 @@ function onClickEndSessionButton()
     //TODO Implement end session functionality
 
 } // onClickEndSessionButton
-
-// User input of character for the contact message
-function onInputContactMessageTextArea()
-{
-    console.log("onInputContactMessageTextArea");
-
-} // onInputContactMessageTextArea
 
 // User selected selected an admin name from the dropdown
 function eventSelectAdminNameDropdown()
