@@ -135,7 +135,7 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     hideElementDivSearchRecordContainer();
 
-    hideDivUploadTextsRemark();
+    //QQQQ hideDivUploadTextsRemark();
 
     var upload_path = 'https://jazzliveaarau.ch/JazzGuests/Uploaded/';
 
@@ -166,6 +166,14 @@ function callbackAllXmlObjectsCreatedForAdmin()
     UtilImage.initDebugFile();
 
 } // callbackAllXmlObjectsCreatedForAdmin
+
+function executeForSelectedRecord(i_record_index)
+{
+    setGuestBookDataFromXml(i_record_index);
+
+    setControlsForSelectedRecord();
+
+} // executeForSelectedRecord
 
 function setGuestBookDataFromXml(i_record_index)
 {
@@ -210,23 +218,23 @@ function setGuestBookDataFromXml(i_record_index)
 
     var guest_record_number = g_guests_xml.getGuestRegNumber(i_record_index); // String
 
-    console.log('setGuestBookDataFromXml guest_year: ' + guest_year);
-    console.log('setGuestBookDataFromXml guest_month: ' + guest_month);
-    console.log('setGuestBookDataFromXml guest_day: ' + guest_day);
-    console.log('setGuestBookDataFromXml guest_band: ' + guest_band);
-    console.log('setGuestBookDataFromXml guest_musicians: ' + guest_musicians);
-    console.log('setGuestBookDataFromXml guest_header: ' + guest_header);
-    console.log('setGuestBookDataFromXml guest_text: ' + guest_text);
-    console.log('setGuestBookDataFromXml guest_names: ' + guest_names);
-    console.log('setGuestBookDataFromXml guest_remark: ' + guest_remark);
-    console.log('setGuestBookDataFromXml guest_file_name: ' + guest_file_name);
-    console.log('setGuestBookDataFromXml guest_file_type: ' + guest_file_type);
-    console.log('setGuestBookDataFromXml guest_avatar: ' + guest_avatar);
-    console.log('setGuestBookDataFromXml guest_email: ' + guest_email);
-    console.log('setGuestBookDataFromXml guest_telephone: ' + guest_telephone);
-    console.log('setGuestBookDataFromXml guest_status: ' + guest_status);
-    console.log('setGuestBookDataFromXml guest_publish: ' + guest_publish);
-    console.log('setGuestBookDataFromXml guest_record_number: ' + guest_record_number);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_year: ' + guest_year);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_month: ' + guest_month);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_day: ' + guest_day);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_band: ' + guest_band);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_musicians: ' + guest_musicians);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_header: ' + guest_header);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_text: ' + guest_text);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_names: ' + guest_names);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_remark: ' + guest_remark);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_file_name: ' + guest_file_name);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_file_type: ' + guest_file_type);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_avatar: ' + guest_avatar);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_email: ' + guest_email);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_telephone: ' + guest_telephone);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_status: ' + guest_status);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_publish: ' + guest_publish);
+    debugGuestbookAdmin('setGuestBookDataFromXml guest_record_number: ' + guest_record_number);
 
     g_guestbook_data.setImageNames(guest_names);
 
@@ -254,7 +262,7 @@ function setGuestBookDataFromXml(i_record_index)
 
      g_guestbook_data.setRegNumber(guest_record_number);
 
-     console.log(g_guestbook_data);
+     debugGuestbookAdmin(g_guestbook_data);
 
 } // setGuestBookDataFromXml
 
@@ -709,16 +717,12 @@ function onInputCodeFive()
 function onClickGridListGuestRecord(i_record_index)
 {
    
-    setGuestBookDataFromXml(i_record_index);
+    executeForSelectedRecord(i_record_index);
 
     var guest_record_number = g_guestbook_data.getRegNumber();
 
     console.log("onClickGridListGuestRecord i_record_index= " + i_record_index.toString() + " guest_record_number= " + guest_record_number);
 
-
-    //QQ execDisplayGuestRecordImage(i_record_index);
-
-    //QQgetElementDivJazzGuestsGridListContainer().style.height = '100px';
 
 } // onClickGridListGuestRecord
 
@@ -731,16 +735,16 @@ function onClickGridListGuestRecord(i_record_index)
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // User input of names character
-function onInputTextUpdateNames()
+function onInputTextAdminNames()
 {
-    var guestbook_names = g_admin_names_text_box.getValue();
+    var guestbook_names = g_record_name_text_box.getValue();
 
     g_guestbook_data.setImageNames(guestbook_names);
 
-} // onInputTextUpdateNames
+} // onInputTextAdminNames
 
 // User input of email character
-function onInputTextUpdateEmail()
+function onInputTextAdminEmail()
 {
     var guestbook_email = g_admin_email_text_box.getValue();
 
@@ -767,7 +771,7 @@ function onInputTextUpdateEmail()
         }
     }
 
-} // onInputTextUdateEmail
+} // onInputTextAdminEmail
 
 // Returns true if the user will change the email address
 // Resets the email control and returns false if not
@@ -847,9 +851,9 @@ function eventSelectUploadConcertDropDown()
 } // eventSelectUploadConcertDropDown
 
 // User input of text in the title textbox
-function onInputTextBoxUpdateTitle()
+function onInputTextBoxAdminTitle()
 {
-    var titel_text = g_upload_title_text_box.getValue();
+    var titel_text = g_admin_title_text_box.getValue();
 
     titel_text = titel_text.trim();
 
@@ -866,7 +870,7 @@ function onInputTextBoxUpdateTitle()
 
     setImageTextContainer();
 
-} // onInputTextBoxUpdateTitle
+} // onInputTextBoxAdminTitle
 
 function onInputTextTextArea()
 {
@@ -1219,9 +1223,9 @@ function onClickForwardThreeButton()
 //     This will be the starting page for editing the record. The user can
 //     can go back to the first page and change the names (but not the email).
 //     Call of displayElementDivUploadContainerTwo
-function setControlsEditLastUploadedRecord()
+function setControlsForSelectedRecord()
 {
-    debugGuestbookAdmin('setControlsEditLastUploadedRecord Set controls for edit of record');
+    debugGuestbookAdmin('setControlsForSelectedRecord Set controls for edit of record');
 
     hideElementDivSearchRecordContainer();
 
@@ -1233,21 +1237,25 @@ function setControlsEditLastUploadedRecord()
 
     var guest_names = g_guestbook_data.getImageNames();
 
-    g_admin_names_text_box.setValue(guest_names);
+    g_record_name_text_box.setValue(guest_names);
+
+    var guest_email = g_guestbook_data.getImageEmail();
+
+    g_record_email_text_box.setValue(guest_email);
 
     var header_txt = g_guestbook_data.getImageTitle();
 
-    g_upload_title_text_box.setValue(header_txt);
+    g_admin_title_text_box.setValue(header_txt);
 
     var text_area = g_guestbook_data.getImageText();
 
     g_text_textarea.setValue(text_area);
 
-    setControlEditConcertDropdown();
+    //QQ setControlEditConcertDropdown();
 
     displayElementDivUploadContainerTwo();
 
-} // setControlsEditLastUploadedRecord
+} // setControlsForSelectedRecord
 
 // Sets the concert dopd
 function setControlEditConcertDropdown()
@@ -1890,51 +1898,10 @@ function getGuestbookAdminEmail()
 
 } // getGuestbookAdminEmail
 
-/*QQQQQQ
-// Get names and email from local storage and set controls
-function setGuestbookNamesAndEmailFromLocalStorage()
-{
-   var name_txt = GuestStorage.getNames();
-   var email_txt = GuestStorage.getEmail();
-
-   if (name_txt == null || email_txt == null)
-   {
-       return;
-   }
-
-   g_admin_names_text_box.setValue(name_txt);
-
-   g_admin_email_text_box.setValue(email_txt); 
-
-} // setGuestbookNamesAndEmailFromLocalStorage
-
-
-function setGuestbookNamesAndEmailForTestVersionMobile()
-{
-    if (!g_upload_test_version_mobile_telephone)
-    {
-        // Not the test version mobile telephone
-        return;
-    }
-
-    // Suppose that new tester (user) will upload image
-    var name_txt = '';
-
-    // This is the default email address. The user can see the email in the JAZZ live AARAU
-    // test telephone. The user could also change the email address to his own
-    var email_text = "guestjazzliveaarau@gmail.com";
-
-    g_admin_names_text_box.setValue(name_txt);
-
-    g_admin_email_text_box.setValue(email_text); 
-
-} // setGuestbookNamesAndEmailForTestVersionMobile
-QQQQQ*/
-
 // Get the texts from the part three user input. Returns false if data not is OK
 function getCheckGuestbookDataPartThree()
 {
-    var image_title = g_upload_title_text_box.getValue();
+    var image_title = g_admin_title_text_box.getValue();
 
     image_title = image_title.trim();
 

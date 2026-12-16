@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-13
+// Date: 2026-12-16
 // Author: Gunnar Liden
 
 // File content
@@ -969,14 +969,14 @@ class GuestStr
     // Label for the admin textbox names
     static labelAdminTextBoxNames()
     {
-        return 'Administrator Vorname und Nachname';
+        return 'Vorname und Nachname';
 
     } // labelAdminTextBoxNames
 
     // Title (tooltip) for the admin textbox names
     static titleAdminTextBoxNames()
     {
-        return 'Name des Administrators eingeben.';
+        return 'Name oder Namen eingeben. Mehrere Personen gerne mit Komma trennen';
 
     } // titleAdminTextBoxNames
 
@@ -990,7 +990,7 @@ class GuestStr
     // Title (tooltip) for the admin textbox email
     static titleAdminTextBoxEmail()
     {
-        return 'E-Mail-Adresse des Administrators. Die Adresse kann nicht geändert werden.';
+        return 'E-Mail-Adresse. Diese Adresse sollte nicht geändert werden.';
 
     } // titleAdminTextBoxEmail
 

@@ -17,7 +17,7 @@
 var g_display_image_text = null;
 
 // Admin names
-var g_admin_names_text_box = null;
+//QQQ var g_admin_names_text_box = null;
 
 // Admin email
 var g_admin_email_text_box = null;
@@ -59,7 +59,7 @@ var g_upload_forward_three_button = null;
 var g_upload_concert_drop_down = null;
 
 // Textbox upload title
-var g_upload_title_text_box = null;
+var g_admin_title_text_box = null;
 
 // Textarea for text
 var g_text_textarea = null;
@@ -98,7 +98,7 @@ function createAdminControls()
 {
     createTextImageContainer();
 
-    createTextBoxAdminNames();
+    //QQQQ createTextBoxAdminNames();
 
     createTextBoxAdminEmail();
 
@@ -126,7 +126,7 @@ function createAdminControls()
 
     createUploadConcertDropdown();
 
-    createTextBoxUpdateTitle();
+    createTextBoxAdminTitle();
 
     createTextTextArea();
     
@@ -268,26 +268,6 @@ function createTextImageContainer()
 
 } // createTextImageContainer
 
-// Create the admin names text box
-function createTextBoxAdminNames()
-{
-    g_admin_names_text_box = new JazzTextBox("id_upload_names", 'id_div_upload_names');
-
-    g_admin_names_text_box.setLabelText(GuestStr.labelAdminTextBoxNames());
-
-    g_admin_names_text_box.setLabelTextPositionAbove();
-
-    g_admin_names_text_box.setSize("39");
-
-    g_admin_names_text_box.setValue("");
-
-    g_admin_names_text_box.setOninputFunctionName("onInputTextUpdateNames");
-
-    g_admin_names_text_box.setReadOnlyFlag(false);
-
-    g_admin_names_text_box.setTitle(GuestStr.titleAdminTextBoxNames());
-
-} // createTextBoxAdminNames
 
 // Sets the size for the update names text box
 function setTextBoxAdminNamesSizeMobile()
@@ -296,7 +276,7 @@ function setTextBoxAdminNamesSizeMobile()
 
 } // setTextBoxAdminNamesSizeMobile
 
-// Create the admin email text box
+// Create the email text box for the administrator email address
 function createTextBoxAdminEmail()
 {
     g_admin_email_text_box = new JazzTextBox("id_admin_email", 'id_div_admin_email');
@@ -309,7 +289,7 @@ function createTextBoxAdminEmail()
 
     g_admin_email_text_box.setValue(""); 
 
-    g_admin_email_text_box.setOninputFunctionName("onInputTextUpdateEmail");
+    //QQQ g_admin_email_text_box.setOninputFunctionName("onInputTextAdminEmail");
 
     g_admin_email_text_box.setReadOnlyFlag(true);
 
@@ -631,33 +611,31 @@ function limitStringLengthOfArray(i_array, i_max_n_chars)
 
 } // limitStringLengthOfArray
 
-// Create the upload title text box
-function createTextBoxUpdateTitle()
+// Create the admin title text box
+function createTextBoxAdminTitle()
 {
-    g_upload_title_text_box = new JazzTextBox("id_upload_texts_title", 'id_div_upload_texts_title');
+    g_admin_title_text_box = new JazzTextBox("id_admin_texts_title", 'id_div_admin_texts_title');
 
-    g_upload_title_text_box.setLabelText(GuestStr.labelTextBoxTitle());
+    g_admin_title_text_box.setLabelText(GuestStr.labelTextBoxTitle());
 
-    g_upload_title_text_box.setLabelTextPositionAbove();
+    g_admin_title_text_box.setLabelTextPositionAbove();
 
-    g_upload_title_text_box.setSize("39");
+    g_admin_title_text_box.setSize("39");
 
-    g_upload_title_text_box.setValue("");
+    g_admin_title_text_box.setValue("");
 
-    g_upload_title_text_box.setPlaceholderText(GuestStr.placeholderTitleImageUpload());
+    g_admin_title_text_box.setOninputFunctionName("onInputTextBoxAdminTitle")
 
-    g_upload_title_text_box.setOninputFunctionName("onInputTextBoxUpdateTitle")
+    g_admin_title_text_box.setReadOnlyFlag(false);
 
-    g_upload_title_text_box.setReadOnlyFlag(false);
+    g_admin_title_text_box.setTitle(GuestStr.titleTextBoxTitle());
 
-    g_upload_title_text_box.setTitle(GuestStr.titleTextBoxTitle());
-
-} // createTextBoxUpdateTitle
+} // createTextBoxAdminTitle
 
 // Sets the size for the upload title text box
 function setTextBoxUpdateTitleMobile()
 {
-    g_upload_title_text_box.setSize(getTextBoxMaxCharsMobile());
+    g_admin_title_text_box.setSize(getTextBoxMaxCharsMobile());
 
 } // setTextBoxUpdateTitleMobile
 
@@ -670,7 +648,7 @@ function createTextTextArea()
 
     g_text_textarea.setLabelTextPositionAbove();
 
-    g_text_textarea.setPlaceholderText(GuestStr.placeholderTextareaUpload());
+    //QQQ g_text_textarea.setPlaceholderText(GuestStr.placeholderTextareaUpload());
 
     g_text_textarea.setValue("");
 
@@ -760,7 +738,7 @@ function createTextBoxRecordName()
 {
     g_record_name_text_box = new JazzTextBox("id_record_textbox_name", 'id_div_record_textbox_name');
 
-    g_record_name_text_box.setLabelText(GuestStr.labelTextBoxContactName());
+    g_record_name_text_box.setLabelText(GuestStr.labelAdminTextBoxNames());
 
     g_record_name_text_box.setLabelTextPositionAbove();
 
@@ -768,13 +746,13 @@ function createTextBoxRecordName()
 
     g_record_name_text_box.setValue("");
 
-    g_record_name_text_box.setPlaceholderText("Current record name");
+    //QQ g_record_name_text_box.setPlaceholderText("Current record name");
 
-    //g_record_name_text_box.setOninputFunctionName("")
+    g_record_name_text_box.setOninputFunctionName("onInputTextAdminNames");
 
     g_record_name_text_box.setReadOnlyFlag(false);
 
-    g_record_name_text_box.setTitle(GuestStr.titleTextBoxContactName());
+    g_record_name_text_box.setTitle(GuestStr.titleAdminTextBoxNames());
 
 } // createTextBoxRecordName
 
@@ -790,7 +768,7 @@ function createTextBoxRecordEmail()
 {
     g_record_email_text_box = new JazzTextBox("id_record_textbox_mail", 'id_div_record_textbox_mail');
 
-    g_record_email_text_box.setLabelText(GuestStr.labelTextBoxContactEmail());
+    g_record_email_text_box.setLabelText(GuestStr.labelAdminTextBoxEmail());
 
     g_record_email_text_box.setLabelTextPositionAbove();
 
@@ -798,13 +776,11 @@ function createTextBoxRecordEmail()
 
     g_record_email_text_box.setValue("");
 
-    g_record_email_text_box.setPlaceholderText("Record email");
+    g_record_email_text_box.setOninputFunctionName("onInputTextAdminEmail");
 
-    //g_record_email_text_box.setOninputFunctionName("")
+    g_record_email_text_box.setReadOnlyFlag(false);
 
-    g_record_email_text_box.setReadOnlyFlag(true);
-
-    g_record_email_text_box.setTitle(GuestStr.titleTextBoxContactEmail());
+    g_record_email_text_box.setTitle(GuestStr.titleAdminTextBoxEmail());
 
 } // createTextBoxRecordEmail
 
