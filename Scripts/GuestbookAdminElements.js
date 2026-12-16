@@ -64,30 +64,30 @@ function getIdDivUploadContainerTwo()
 } // getIdDivUploadImage
 
 // Hides the container element div for the upload of the texts
-function hideElementDivUploadTexts()
+function hideElementDivAdminTexts()
 {
-    getElementDivUploadTexts().style.display = 'none';
+    getElementDivAdminTexts().style.display = 'none';
 
 } // hideElementDivUploadTexts
 
 // Displays the container element div for the upload of the texts
-function displayElementDivUploadTexts()
+function displayElementDivAdminTexts()
 {
-    getElementDivUploadTexts().style.display = 'block';
+    getElementDivAdminTexts().style.display = 'block';
 
 } // displayElementDivUploadTexts
 
 // Returns the container element div for the upload of the texts
-function getElementDivUploadTexts()
+function getElementDivAdminTexts()
 {
-    return document.getElementById(getIdDivUploadTexts());
+    return document.getElementById(getIdDivAdminTexts());
 
 } // getElementDivUploadTexts
 
 // Returns the identity of the container div for the upload of the texts
-function getIdDivUploadTexts()
+function getIdDivAdminTexts()
 {
-    return 'id_div_upload_texts';
+    return 'id_div_admin_texts';
 
 } // getIdDivUploadTexts
 
@@ -204,51 +204,51 @@ function getIdDivUploadFileImage()
 } // getIdDivUploadFileImage
 
 // Hides the container element div for the buttons container part two
-function hideElementDivUploadButtonBackForwardTwo()
+function hideElementDivAdminButtonBackForwardTwo()
 {
-    getElementDivUploadButtonBackForwardTwo().style.display = 'none';
+    getElementDivAdminButtonBackForwardTwo().style.display = 'none';
 
 } // hideElementDivUploadButtonBackForwardTwo
 
 // Displays the container element div for the buttons container part two
-function displayElementDivUploadButtonBackForwardTwo()
+function displayElementDivAdminButtonBackForwardTwo()
 {
-    getElementDivUploadButtonBackForwardTwo().style.display = 'block';
+    getElementDivAdminButtonBackForwardTwo().style.display = 'block';
 
 } // displayElementDivUploadButtonBackForwardTwo
 
 // Returns the container element div for the buttons container part two
-function getElementDivUploadButtonBackForwardTwo()
+function getElementDivAdminButtonBackForwardTwo()
 {
-    return document.getElementById(getIdDivUploadButtonBackForwardTwo());
+    return document.getElementById(getIdDivAdminButtonBackForwardTwo());
 
 } // getElementDivUploadButtonBackForwardTwo
 
 // Returns the identity of the container div for the buttons container part two
-function getIdDivUploadButtonBackForwardTwo()
+function getIdDivAdminButtonBackForwardTwo()
 {
-    return 'id_div_upload_button_back_forward_part_two';
+    return 'id_div_admin_button_back_forward_part_two';
 
 } // getIdDivUploadButtonBackForwardTwo
 
 // Returns the container element div for the button back part two
-function getElementDivUploadButtonBackTwo()
+function getElementDivAdminButtonBackTwo()
 {
-    return document.getElementById(getIdDivUploadButtonBackTwo());
+    return document.getElementById(getIdDivAdminButtonBackTwo());
 
 } // getElementDivUploadButtonBackTwo
 
 // Returns the identity of the container div for the button back part two
-function getIdDivUploadButtonBackTwo()
+function getIdDivAdminButtonBackTwo()
 {
-    return 'id_div_upload_button_back_part_two';
+    return 'id_div_admin_button_back_part_two';
 
 } // getIdDivUploadButtonBackTwo
 
 // Returns the container element div for the button forward part two
-function getElementDivUploadButtonForwardTwo()
+function getElementDivAdminButtonForwardTwo()
 {
-    return document.getElementById(getIdDivUploadButtonForwardTwo());
+    return document.getElementById(getIdDivAdminButtonForwardTwo());
 
 } // getElementDivUploadButtonForwardTwo
 
@@ -260,58 +260,58 @@ function getElementDivUploadButtonBackForwardThree()
 } // getElementDivUploadButtonBackForwardThree
 
 // Hides the container element div for the button forward container part two
-function hideElementDivUploadButtonBackTwo()
+function hideElementDivAdminButtonBackTwo()
 {
-    getElementDivUploadButtonBackTwo().style.display = 'none';
+    getElementDivAdminButtonBackTwo().style.display = 'none';
 
 } // hideElementDivUploadButtonBackTwo
 
 // Displays the container element div for the button forward container part two
-function displayElementDivUploadButtonBackTwo()
+function displayElementDivAdminButtonBackTwo()
 {
-    getElementDivUploadButtonBackTwo().style.display = 'block';
+    getElementDivAdminButtonBackTwo().style.display = 'block';
 
 } // displayElementDivUploadButtonBackTwo
 
 // Returns the container element div for the button forward container part two
-function getElementDivUploadButtonBackTwo()
+function getElementDivAdminButtonBackTwo()
 {
-    return document.getElementById(getIdDivUploadButtonBackTwo());
+    return document.getElementById(getIdDivAdminButtonBackTwo());
 
 } // getElementDivUploadButtonBackTwo
 
 // Returns the identity of the container div for the button forward container part two
-function getIdDivUploadButtonBackTwo()
+function getIdDivAdminButtonBackTwo()
 {
-    return 'id_div_upload_button_back_part_two';
+    return 'id_div_admin_button_back_part_two';
 
 } // getIdDivUploadButtonBackTwo
 
 // Hides the container element div for the button forward container part two
-function hideElementDivUploadButtonForwardTwo()
+function hideElementDivAdminButtonForwardTwo()
 {
-    getElementDivUploadButtonForwardTwo().style.display = 'none';
+    getElementDivAdminButtonForwardTwo().style.display = 'none';
 
 } // hideElementDivUploadButtonForwardTwo
 
 // Displays the container element div for the button forward container part two
-function displayElementDivUploadButtonForwardTwo()
+function displayElementDivAdminButtonForwardTwo()
 {
-    getElementDivUploadButtonForwardTwo().style.display = 'block';
+    getElementDivAdminButtonForwardTwo().style.display = 'block';
 
 } // displayElementDivUploadButtonForwardTwo
 
 // Returns the container element div for the button forward container part two
-function getElementDivUploadButtonForwardTwo()
+function getElementDivAdminButtonForwardTwo()
 {
-    return document.getElementById(getIdDivUploadButtonForwardTwo());
+    return document.getElementById(getIdDivAdminButtonForwardTwo());
 
 } // getElementDivUploadButtonForwardTwo
 
 // Returns the identity of the container div for the button forward container part two
-function getIdDivUploadButtonForwardTwo()
+function getIdDivAdminButtonForwardTwo()
 {
-    return 'id_div_upload_button_forward_part_two';
+    return 'id_div_admin_button_forward_part_two';
 
 } // getIdDivUploadButtonForwardTwo
 
@@ -339,35 +339,35 @@ function getElementDivUploadButtonBackThree()
 // Returns the identity of the container div for the button back container part three
 function getIdDivUploadButtonBackThree()
 {
-    return 'id_div_upload_button_back_part_three';
+    return 'id_div_admin_button_back_part_three';
 
 } // getIdDivUploadButtonBackThree
 
 // Hides the container element div for the button forward container part three
-function hideElementDivUploadButtonForwardThree()
+function hideElementDivAdminButtonForwardThree()
 {
-    getElementDivUploadButtonForwardThree().style.display = 'none';
+    getElementDivAdminButtonForwardThree().style.display = 'none';
 
 } // hideElementDivUploadButtonForwardThree
 
 // Displays the container element div for the button forward container part three
-function displayElementDivUploadButtonForwardThree()
+function displayElementDivAdminButtonForwardThree()
 {
-    getElementDivUploadButtonForwardThree().style.display = 'block';
+    getElementDivAdminButtonForwardThree().style.display = 'block';
 
 } // displayElementDivUploadButtonForwardThree
 
 // Returns the container element div for the button forward container part three
-function getElementDivUploadButtonForwardThree()
+function getElementDivAdminButtonForwardThree()
 {
-    return document.getElementById(getIdDivUploadButtonForwardThree());
+    return document.getElementById(getIdDivAdminButtonForwardThree());
 
 } // getElementDivUploadButtonForwardThree
 
 // Returns the identity of the container div for the button forward container part three
-function getIdDivUploadButtonForwardThree()
+function getIdDivAdminButtonForwardThree()
 {
-    return 'id_div_upload_button_forward_part_three';
+    return 'id_div_admin_button_forward_part_three';
 
 } // getIdDivUploadButtonForwardThree
 
@@ -386,23 +386,23 @@ function getIdDivUploadGuestbookTitle()
 } // getIdDivUploadGuestbookTitle
 
 // Hides the container element div for the text box remark
-function hideDivUploadTextsRemark()
+function hideDivAdminTextsRemark()
 {
-    getElementDivUploadTextsRemark().style.display = 'none';
+    getElementDivAdminTextsRemark().style.display = 'none';
 
 } // hideDivUploadTextsRemark
 
 // Returns the div element for the text box remark
-function getElementDivUploadTextsRemark()
+function getElementDivAdminTextsRemark()
 {
-    return document.getElementById(getIdDivUploadTextsRemark());
+    return document.getElementById(getIdDivAdminTextsRemark());
 
 } // getElementDivUploadTextsRemark
 
 // Returns the div identity for the text box remark
-function getIdDivUploadTextsRemark()
+function getIdDivAdminTextsRemark()
 {
-    return 'id_div_upload_texts_remark';
+    return 'id_div_admin_texts_remark';
 
 } // getIdDivUploadTextsRemark
 
@@ -547,30 +547,30 @@ function getIdDivContactSendButton()
 } // getIdDivContactSendButton
 
 // Hides the container element div for the upload texts concert control
-function hideElementDivUploadTextsConcert()
+function hideElementDivAdminTextsConcert()
 {
-    getElementDivUploadTextsConcert().style.display = 'none';
+    getElementDivAdminTextsConcert().style.display = 'none';
 
 } // hideElementDivUploadTextsConcert
 
 // Displays the container element div for the upload texts concert control
-function displayElementDivUploadTextsConcert()
+function displayElementDivAdminTextsConcert()
 {
-    getElementDivUploadTextsConcert().style.display = 'block';
+    getElementDivAdminTextsConcert().style.display = 'block';
 
 } // displayElementDivUploadTextsConcert
 
 // Returns the container element div for the upload texts concert control
-function getElementDivUploadTextsConcert()
+function getElementDivAdminTextsConcert()
 {
-    return document.getElementById(getIdDivUploadTextsConcert());
+    return document.getElementById(getIdDivAdminTextsConcert());
 
 } // getElementDivUploadTextsConcert
 
 // Returns the identity of the container div for the upload texts concert control
-function getIdDivUploadTextsConcert()
+function getIdDivAdminTextsConcert()
 {
-    return 'id_div_upload_texts_concert';
+    return 'id_div_admin_texts_concert';
 
 } // getIdDivUploadTextsConcert
 

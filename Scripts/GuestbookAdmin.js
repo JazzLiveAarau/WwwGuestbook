@@ -115,20 +115,16 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     createAdminControls();
 
-    //QQQ setGuestbookNamesAndEmailFromLocalStorage();
-
-    //QQQ setGuestbookNamesAndEmailForTestVersionMobile();
-
     hideElementDivUploadContainerTwo();
 
     // Alternative to instructions with text
     hideElementDivImageUploadIcon();
 
-    hideElementDivUploadTexts();
+    hideElementDivAdminTexts();
 
-    hideElementDivUploadButtonForwardTwo();
+    hideElementDivAdminButtonForwardTwo();
 
-    hideElementDivUploadButtonForwardThree();
+    hideElementDivAdminButtonForwardThree();
 
     hideElementDivInputCode();
 
@@ -137,8 +133,6 @@ function callbackAllXmlObjectsCreatedForAdmin()
     hideElementDivSearchButton();
 
     hideElementDivSearchRecordContainer();
-
-    //QQQQ hideDivUploadTextsRemark();
 
     var upload_path = 'https://jazzliveaarau.ch/JazzGuests/Uploaded/';
 
@@ -489,7 +483,7 @@ function eventImageIsUploaded(i_b_hide)
     // console.log("eventImageIsUploaded called with i_b_hide =", i_b_hide);
     if (i_b_hide)
     {
-        hideElementDivUploadButtonForwardTwo();
+        hideElementDivAdminButtonForwardTwo();
 
         console.log("eventImageIsUploaded Forward button hidden");
     }
@@ -504,9 +498,9 @@ function eventImageIsUploaded(i_b_hide)
 // TODO An event function should be implemented when the new image has been displayed
 function displayForwardAndBackButtons()
 {
-    displayElementDivUploadButtonForwardTwo();
+    displayElementDivAdminButtonForwardTwo();
 
-    displayElementDivUploadButtonBackTwo();
+    displayElementDivAdminButtonBackTwo();
 
     console.log("displayForwardAndBackButtons Forward and Back buttons displayed");
 
@@ -516,9 +510,9 @@ function displayForwardAndBackButtons()
 // Hide the forward and back buttons when the new image is being uploaded
 function eventUserselectedImage()
 {
-    hideElementDivUploadButtonForwardTwo();
+    hideElementDivAdminButtonForwardTwo();
 
-    hideElementDivUploadButtonBackTwo();
+    hideElementDivAdminButtonBackTwo();
 
     console.log("eventUserselectedImage Forward and Back buttons hidden");
 
@@ -806,12 +800,12 @@ function continueChangingEmailAddress()
 } // continueChangingEmailAddress
 
 // User selected a concert
-function eventSelectUploadConcertDropDown()
+function eventSelectAdminConcertDropDown()
 {
-    var selected_concert_option_number = g_upload_concert_drop_down.getSelectOptionNumber();
+    var selected_concert_option_number = g_admin_concert_drop_down.getSelectOptionNumber();
 
     // Append is 'No concert' here
-    var b_append = g_upload_concert_drop_down.selectedOptionNumberIsAppendItem(selected_concert_option_number);
+    var b_append = g_admin_concert_drop_down.selectedOptionNumberIsAppendItem(selected_concert_option_number);
 
     if (b_append)
     {
@@ -861,7 +855,7 @@ function eventSelectUploadConcertDropDown()
 
     g_guestbook_data.setDay(concert_day);
 
-} // eventSelectUploadConcertDropDown
+} // eventSelectAdminConcertDropDown
 
 // User input of text in the title textbox
 function onInputTextBoxAdminTitle()
@@ -872,11 +866,11 @@ function onInputTextBoxAdminTitle()
 
     if (titel_text.length > 0)
     {
-        displayElementDivUploadButtonForwardThree()
+        displayElementDivAdminButtonForwardThree()
     }
     else
     {
-        hideElementDivUploadButtonForwardThree();
+        hideElementDivAdminButtonForwardThree();
     }
 
     g_guestbook_data.setImageTitle(titel_text);
@@ -1042,9 +1036,9 @@ function onClickForwardOneButton()
 
     displayElementDivUploadContainerTwo();
 
-    displayElementDivUploadButtonForwardTwo();
+    displayElementDivAdminButtonForwardTwo();
     
-    displayElementDivUploadButtonBackTwo();
+    displayElementDivAdminButtonBackTwo();
 
     g_admin_window.forward();
 
@@ -1071,11 +1065,11 @@ function onClickForwardOneButton()
 
         if (getEditRecordMode())
         {
-            displayElementDivUploadButtonForwardTwo();
+            displayElementDivAdminButtonForwardTwo();
         }
         else if (!g_one_image_is_uploaded)
         {
-            hideElementDivUploadButtonForwardTwo();
+            hideElementDivAdminButtonForwardTwo();
 
             g_one_image_is_uploaded = true;
         }
@@ -1129,13 +1123,13 @@ function onClickForwardTwoButton()
 
     hideElementDivUploadContainerTwo();
 
-    displayElementDivUploadTexts();
+    displayElementDivAdminTexts();
 
     setImageTextContainer();
 
     if (getEditRecordMode())
     {
-        displayElementDivUploadButtonForwardThree();
+        displayElementDivAdminButtonForwardThree();
     }
 
     g_admin_window.forward();
@@ -1172,7 +1166,7 @@ function onClickBackThreeButton()
 {
     // alert("onClickBackThreeButton");
 
-    hideElementDivUploadTexts();
+    hideElementDivAdminTexts();
 
     displayElementDivUploadContainerTwo();
 
@@ -1190,7 +1184,7 @@ function onClickForwardThreeButton()
         return;
     }
 
-    hideElementDivUploadButtonForwardThree();
+    hideElementDivAdminButtonForwardThree();
 
     debugGuestbookAdmin('onClickForwardThreeButton User clicked save record');
 
@@ -1273,21 +1267,21 @@ function setControlsForSelectedRecord()
 // Sets the concert dopd
 function setControlEditConcertDropdown()
 {
-    if (null == g_upload_concert_drop_down)
+    if (null == g_admin_concert_drop_down)
     {
-        alert("setControlEditConcertDropdown g_upload_concert_drop_down is null");
+        alert("setControlEditConcertDropdown g_admin_concert_drop_down is null");
 
         return;
     }
 
-    if (null == g_upload_concert_drop_down.m_drop_down_name_array)
+    if (null == g_admin_concert_drop_down.m_drop_down_name_array)
     {
         alert("Warnung setControlEditConcertDropdown m_drop_down_name_array is null");
 
         return;    
     }
 
-    var n_names = g_upload_concert_drop_down.m_drop_down_name_array.length;
+    var n_names = g_admin_concert_drop_down.m_drop_down_name_array.length;
 
     if (n_names == 0)
     {
@@ -1300,7 +1294,7 @@ function setControlEditConcertDropdown()
 
     for (var index_name = 0; index_name < n_names; index_name++)
     {
-        var current_name = g_upload_concert_drop_down.m_drop_down_name_array[index_name];
+        var current_name = g_admin_concert_drop_down.m_drop_down_name_array[index_name];
 
         if (current_name == band_name)
         {
@@ -1316,16 +1310,16 @@ function setControlEditConcertDropdown()
         return;
     }
 
-    var n_option_numbers = g_upload_concert_drop_down.m_drop_down_number_array.length;
+    var n_option_numbers = g_admin_concert_drop_down.m_drop_down_number_array.length;
 
     if (index_found >=  n_option_numbers)
     {
         return;
     }
 
-    var select_option_number = g_upload_concert_drop_down.m_drop_down_number_array[index_found];
+    var select_option_number = g_admin_concert_drop_down.m_drop_down_number_array[index_found];
 
-    g_upload_concert_drop_down.setSelectOptionNumber(select_option_number);
+    g_admin_concert_drop_down.setSelectOptionNumber(select_option_number);
 
 } // setControlEditConcertDropdown
 

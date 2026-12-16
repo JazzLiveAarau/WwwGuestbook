@@ -44,19 +44,19 @@ var g_code_five_text_box = null;
 var g_edit_record_button = null;
 
 // The back two button
-var g_upload_back_two_button = null;
+var g_admin_back_two_button = null;
 
 // The forward two button
 var g_upload_forward_two_button = null;
 
 // The back three button
-var g_upload_back_three_button = null;
+var g_admin_back_three_button = null;
 
 // The forward three button (Send/Save)
-var g_upload_forward_three_button = null;
+var g_admin_forward_three_button = null;
 
 // The upload concert dropdown control
-var g_upload_concert_drop_down = null;
+var g_admin_concert_drop_down = null;
 
 // Textbox upload title
 var g_admin_title_text_box = null;
@@ -124,7 +124,7 @@ function createAdminControls()
 
     createForwardThreeButton();
 
-    createUploadConcertDropdown();
+    createAdminConcertDropdown();
 
     createTextBoxAdminTitle();
 
@@ -232,7 +232,7 @@ function getTextBoxMaxCharsMobile()
 // Create and set text image container
 function createTextImageContainer()
 {
-    g_display_image_text = new DisplayImageText('upload', 'id_div_upload_image_text');
+    g_display_image_text = new DisplayImageText('admin', 'id_div_admin_image_text');
 
     g_display_image_text.setLabelText(GuestStr.labelUploadedAllTexts());
 
@@ -472,22 +472,22 @@ function createEditRecordButton()
 // Creates the back two button
 function createBackTwoButton()
 {
-    g_upload_back_two_button = new JazzButton('id_upload_button_back_part_two', 'id_div_upload_button_back_part_two');
+    g_admin_back_two_button = new JazzButton('id_admin_button_back_part_two', 'id_div_admin_button_back_part_two');
 
-    g_upload_back_two_button.setOnclickFunctionName("onClickBackTwoButton");
+    g_admin_back_two_button.setOnclickFunctionName("onClickBackTwoButton");
 
-    g_upload_back_two_button.setCaption(GuestStr.captionButtonBack());
+    g_admin_back_two_button.setCaption(GuestStr.captionButtonBack());
 
-    g_upload_back_two_button.setLabelText("");
+    g_admin_back_two_button.setLabelText("");
 
-    g_upload_back_two_button.setTitle(GuestStr.titleButtonBack());
+    g_admin_back_two_button.setTitle(GuestStr.titleButtonBack());
 
 } // createBackTwoButton
 
 // Creates the forward two button
 function createForwardTwoButton()
 {
-    g_upload_forward_two_button = new JazzButton('id_upload_button_forward_part_two', 'id_div_upload_button_forward_part_two');
+    g_upload_forward_two_button = new JazzButton('id_admi_button_forward_part_two', 'id_div_admin_button_forward_part_two');
 
     g_upload_forward_two_button.setOnclickFunctionName("onClickForwardTwoButton");
 
@@ -502,30 +502,30 @@ function createForwardTwoButton()
 // Creates the back three button (Send/Save)
 function createBackThreeButton()
 {
-    g_upload_back_three_button = new JazzButton('id_upload_button_back_part_three', 'id_div_upload_button_back_part_three');
+    g_admin_back_three_button = new JazzButton('id_admin_button_back_part_three', 'id_div_admin_button_back_part_three');
 
-    g_upload_back_three_button.setOnclickFunctionName("onClickBackThreeButton");
+    g_admin_back_three_button.setOnclickFunctionName("onClickBackThreeButton");
 
-    g_upload_back_three_button.setCaption(GuestStr.captionButtonBack());
+    g_admin_back_three_button.setCaption(GuestStr.captionButtonBack());
 
-    g_upload_back_three_button.setLabelText("");
+    g_admin_back_three_button.setLabelText("");
 
-    g_upload_back_three_button.setTitle(GuestStr.titleButtonBack());
+    g_admin_back_three_button.setTitle(GuestStr.titleButtonBack());
 
 } // createBackThreeButton
 
 // Creates the forward three button (Send/Save)
 function createForwardThreeButton()
 {
-    g_upload_forward_three_button = new JazzButton('id_upload_button_forward_part_three', 'id_div_upload_button_forward_part_three');
+    g_admin_forward_three_button = new JazzButton('id_admin_button_forward_part_three', 'id_div_admin_button_forward_part_three');
 
-    g_upload_forward_three_button.setOnclickFunctionName("onClickForwardThreeButton");
+    g_admin_forward_three_button.setOnclickFunctionName("onClickForwardThreeButton");
 
-    g_upload_forward_three_button.setCaption(GuestStr.captionButtonSave());
+    g_admin_forward_three_button.setCaption(GuestStr.captionButtonSave());
 
-    g_upload_forward_three_button.setLabelText("");
+    g_admin_forward_three_button.setLabelText("");
 
-    g_upload_forward_three_button.setTitle(GuestStr.titleButtonSave());
+    g_admin_forward_three_button.setTitle(GuestStr.titleButtonSave());
 
 } // createForwardThreeButton
 
@@ -534,7 +534,7 @@ function createForwardThreeButton()
 // This means that the concert must have been played, i.e. the date is passed
 // Before a new season has started, i.e. from april to the first concert in october,
 // there will be no concerts to select. For this case the control will not be created.
-function createUploadConcertDropdown()
+function createAdminConcertDropdown()
 {
     // The day of the concert the concert will be in the array
     var n_days = 0; 
@@ -545,31 +545,32 @@ function createUploadConcertDropdown()
     {
         // The first concert of the season has not yet taken place
         // This control will not be created and the div will be hidden
-        hideElementDivUploadTextsConcert()
+        hideElementDivAdminTextsConcert()
 
         return;
     }
 
-    g_upload_concert_drop_down = new JazzDropdown('id_upload_texts_concert', getIdDivUploadTextsConcert());
+    // TODO Not the right id
+    g_admin_concert_drop_down = new JazzDropdown('id_admin_texts_concert', getIdDivAdminTextsConcert());
 
     var max_n_chars = 40;
     concert_array = limitStringLengthOfArray(concert_array, max_n_chars);
 
-    g_upload_concert_drop_down.setAppendString(GuestStr.appendDropdownConcert());
+    g_admin_concert_drop_down.setAppendString(GuestStr.appendDropdownConcert());
 
-    g_upload_concert_drop_down.setNameArray(concert_array);
+    g_admin_concert_drop_down.setNameArray(concert_array);
 
-    g_upload_concert_drop_down.setOnchangeFunctionName("eventSelectUploadConcertDropDown");
+    g_admin_concert_drop_down.setOnchangeFunctionName("eventSelectAdminConcertDropDown");
 
-    g_upload_concert_drop_down.setLabelText(GuestStr.labelDropdownConcert());
+    g_admin_concert_drop_down.setLabelText(GuestStr.labelDropdownConcert());
 
-    g_upload_concert_drop_down.setLabelTextPositionAbove();
+    g_admin_concert_drop_down.setLabelTextPositionAbove();
 
-    g_upload_concert_drop_down.setTitle(GuestStr.titleDropdownConcert());
+    g_admin_concert_drop_down.setTitle(GuestStr.titleDropdownConcert());
 
-    g_upload_concert_drop_down.setSelectOptionNumber(concert_array.length + 1);
+    g_admin_concert_drop_down.setSelectOptionNumber(concert_array.length + 1);
 
-} // createUploadConcertDropdown
+} // createAdminConcertDropdown
 
 // Limit the string length in an array
 function limitStringLengthOfArray(i_array, i_max_n_chars)
@@ -642,13 +643,11 @@ function setTextBoxUpdateTitleMobile()
 // Creates the textarea for the guest text
 function createTextTextArea()
 {
-    g_text_textarea = new JazzTextArea("id_upload_texts_text", "id_div_upload_texts_text", "5", "39");
+    g_text_textarea = new JazzTextArea("id_admin_texts_text", "id_div_admin_texts_text", "5", "39");
 
     g_text_textarea.setLabelText(GuestStr.labelTextAreaText());
 
     g_text_textarea.setLabelTextPositionAbove();
-
-    //QQQ g_text_textarea.setPlaceholderText(GuestStr.placeholderTextareaUpload());
 
     g_text_textarea.setValue("");
 
@@ -663,7 +662,7 @@ function createTextTextArea()
 // Create the upload remark text box
 function createTextBoxUpdateRemark()
 {
-    g_upload_remark_text_box = new JazzTextBox("id_upload_texts_remark", 'id_div_upload_texts_remark');
+    g_upload_remark_text_box = new JazzTextBox("id_admin_texts_remark", 'id_div_admin_texts_remark');
 
     g_upload_remark_text_box.setLabelText(GuestStr.labelTextBoxRemark());
 

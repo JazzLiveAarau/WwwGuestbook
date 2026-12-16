@@ -1,5 +1,5 @@
 /* 
-File: GuestbookAdmin.css Date: 2026-12-14
+File: GuestbookAdmin.css Date: 2026-12-16
 
 Author: Gunnar Liden
 
@@ -286,14 +286,14 @@ button
 }
 
 
-.cl_div_upload_button_back_forward_part_two
+.cl_div_admin_button_back_forward_part_two
 {
     /* border: solid 1px green; */
     overflow: hidden;   
     clear: both;
 }
 
-.cl_div_upload_button_back_part_two
+.cl_div_admin_button_back_part_two
 {
     /* border: solid 1px yellow; */
     margin-left: 10px;
@@ -302,7 +302,7 @@ button
     float: left;
 }
 
-.cl_div_upload_button_forward_part_two
+.cl_div_admin_button_forward_part_two
 {
     /* border: solid 1px yellow; */
     margin-right: 10px;
@@ -311,7 +311,7 @@ button
     float: right;
 }
 
-.cl_div_upload_button_back_part_three
+.cl_div_admin_button_back_part_three
 {
     /* border: solid 1px yellow; */
     margin-left: 10px;
@@ -320,7 +320,7 @@ button
     float: left;
 }
 
-.cl_div_upload_button_forward_part_three
+.cl_div_admin_button_forward_part_three
 {
     /* border: solid 1px yellow; */
     margin-right: 10px;
@@ -329,8 +329,7 @@ button
     float: right;
 }
 
-
-.cl_div_upload_texts
+.cl_div_admin_texts
 {
     /* border: solid 1px black; */
     margin-top: 10px;
@@ -359,7 +358,7 @@ button
 }
 
 /* For part three <button> elements */
-.cl_div_upload_texts button
+.cl_div_admin_texts button
 {
     padding-top: 5px;
     padding-bottom: 5px;
@@ -369,36 +368,36 @@ button
     width: 110px;
 }
 
-.cl_div_upload_texts_concert
+.cl_div_admin_texts_concert
 {
     margin-top: 10px;
     clear: both;
 }
 
-.cl_div_upload_texts_concert select
+.cl_div_admin_texts_concert select
 {
     font-size: 15px;
 }
 
-.cl_div_upload_texts_title
+.cl_div_admin_texts_title
 {
     margin-top: 10px;
     clear: both;
 }
 
-.cl_div_upload_texts_text
+.cl_div_admin_texts_text
 {
     margin-top: 10px;
     clear: both;
 }
 
-.cl_div_upload_texts_remark
+.cl_div_admin_texts_remark
 {
     margin-top: 10px;
     clear: both;
 }
 
-.cl_div_upload_image_text
+.cl_div_admin_image_text
 {
     min-height: 30px;
     clear: both;    
