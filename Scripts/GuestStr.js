@@ -1097,7 +1097,7 @@ class GuestStr
     // Caption for the button edit record
     static captionButtonEditRecord()
     {
-        return 'Weiter zum Editieren';
+        return 'Editiere Beitrag Nummer ';
 
     } // captionButtonEditRecord
 
@@ -1107,5 +1107,19 @@ class GuestStr
         return 'Bitte klicken für eine Änderung des Beitrags';
 
     } // titleButtonEditRecord
+
+    // Caption that is a prompt for the button edit record
+    static captionButtonEditRecordPrompt()
+    {
+        return 'Beitrag wählen zum Editieren';
+
+    } // captionButtonEditRecordPrompt
+
+    // Error message when no record is selected for edit
+    static errorRecordForEditNotSelected()
+    {
+        return 'Bitte Beitrag zum Editieren zuerst auswählen';
+
+    } // errorRecordForEditNotSelected
 
 } // GuestStr

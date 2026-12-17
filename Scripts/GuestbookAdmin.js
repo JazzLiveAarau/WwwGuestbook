@@ -11,8 +11,28 @@
 ///////////////////////// Start Global Parameters /////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-
+// Parameter telling if the administrator has selected a guestbook record to edit
 var g_active_guestbook_xml_record_number = null;
+
+// Returns true if a guestbook record has been selected for editing
+function editRecordSelected(){ return g_active_guestbook_xml_record_number !== null; }
+
+// Sets the selected guestbook record number for editing to false (no record selected)
+function editRecordSetSelectedToFalse()
+{
+    g_active_guestbook_xml_record_number = null;
+    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt());
+    
+} // editRecordSetSelectedToFalse
+
+// Sets the selected guestbook record number for editing
+function editRecordSetSelectedNumber(i_record_number)
+{
+    g_active_guestbook_xml_record_number = i_record_number;
+
+    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecord() + i_record_number.toString());
+
+} // editRecordSetSelectedNumber
 
 // Guestbook admin name and email
 var g_guestbook_admin_name = '';
@@ -150,6 +170,8 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     UtilImage.initDebugFile();
 
+    editRecordSetSelectedToFalse();
+
 } // callbackAllXmlObjectsCreatedForAdmin
 
 // Execute actions for the selected record in the guestbook admin interface
@@ -161,8 +183,6 @@ function callbackAllXmlObjectsCreatedForAdmin()
 //    Call of JazzGuestsXml.getRecordNumberForRegistrationNumber
 // 3. Set the guestbook data from the XML record
 //    Call of setGuestBookDataFromXml
-// 4. Update the controls for the selected record
-//    Call of setControlsForSelectedRecord
 function executeForSelectedRecord(i_record_index)
 {
     var register_guest_number = g_jazz_guests_grid_rec_number_array[i_record_index];
@@ -170,8 +190,6 @@ function executeForSelectedRecord(i_record_index)
     g_active_guestbook_xml_record_number = g_guests_xml.getRecordNumberForRegistrationNumber(register_guest_number);
 
     setGuestBookDataFromXml(g_active_guestbook_xml_record_number);
-
-    setControlsForSelectedRecord();
 
 } // executeForSelectedRecord
 
@@ -256,6 +274,8 @@ function setGuestBookDataFromXml(i_record_number)
      g_guestbook_data.setFileName(guest_file_name);
 
      g_guestbook_data.setRegNumber(guest_record_number);
+
+     editRecordSetSelectedNumber(guest_record_number);
 
      debugGuestbookAdmin(g_guestbook_data);
 
@@ -887,8 +907,6 @@ function clickGuestbookInfo()
 {
     var file_name = 'https://jazzliveaarau.ch/Tasks/Documents/A0168.pdf';
 
-    var file_name = g_admin_window.getInfoUrl();
-
     window.open(file_name, '_blank');
 
 } // clickGuestbookInfo
@@ -918,6 +936,8 @@ function onClickOpenSearchRecordButton()
 function onClickDeleteRecordButton()
 {
     alert("Delete record button clicked");
+
+    editRecordSetSelectedToFalse();
 
     /* TODO Set publish to false, save XML and open Search page 
     hideElementDivSearchRecordContainer();
@@ -994,8 +1014,6 @@ function onClickRequestAdminCodeButton()
         return;
     }
 
-    //QQQQ hideElementDivUploadStartInstructions();
-
     sendGuestbookCodeEmailToUser();
 
     displayElementDivInputCode();
@@ -1018,10 +1036,19 @@ function onClickRequestAdminCodeButton()
 //    Call of displayElementDivUploadButtonBackTwo
 // 6. Set the title for the next window when the user klicks a forward button
 //    Call of AdminWindow.forward()
+// 7. Update the controls for the selected record
+//    Call of setControlsForSelectedRecord
 function onClickForwardOneButton()
 {
     if (!getGuestbookAdminName())
     {
+        return;
+    }
+
+    if (!editRecordSelected())
+    {
+        alert(GuestStr.errorRecordForEditNotSelected());
+
         return;
     }
 
@@ -1034,6 +1061,8 @@ function onClickForwardOneButton()
     displayElementDivAdminButtonBackTwo();
 
     g_admin_window.forward();
+
+    setControlsForSelectedRecord();
 
 } // onClickForwardOneButton
 
@@ -1150,10 +1179,12 @@ function onClickForwardThreeButton()
     }
     else
     {
-        AppendBothXml.start(callbackAppendBothXml);
+        alert("onClickForwardThreeButton: Error This application is always in edit mode");
+
+        return;
     }
 
-    
+    editRecordSetSelectedToFalse();
 
 } // onClickForwardThreeButton
 
@@ -2139,38 +2170,6 @@ class AdminWindow
         this.setTitle();
 
     } // cancelContact
-
-    // Returns the URL to the page information HTML file
-    getInfoUrl()
-    {
-        var ret_url = null;
-
-        var dir_url = 'https://jazzliveaarau.ch/Guestbook/Info/';
-
-        if (0 == this.m_active_window_index)
-        {
-            var ret_url = dir_url + 'InfoGuestbookUploadNameEmailCode.htm';
-        }
-        else if (1 == this.m_active_window_index)
-        {
-            var ret_url = dir_url + 'InfoGuestbookUploadSelectPicture.htm';
-        }
-        else if (2 == this.m_active_window_index)
-        {
-            var ret_url = dir_url + 'InfoGuestbookUploadSetTexts.htm';
-        }
-        else if (3 == this.m_active_window_index)
-        {
-            var ret_url = dir_url + 'InfoGuestbookUploadContact.htm';
-        }
-        else
-        {
-            alert("AdminWindow.getInfoUrl m_active_window_index is not between 0 and 3");
-        }
-
-        return ret_url;
-
-    } // getInfoUrl
     
 } // AdminWindow
 

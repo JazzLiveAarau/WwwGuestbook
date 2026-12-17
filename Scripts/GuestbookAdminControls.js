@@ -460,7 +460,7 @@ function createEditRecordButton()
 
     g_edit_record_button.setOnclickFunctionName("onClickForwardOneButton");
 
-    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecord());
+    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt());
 
     g_edit_record_button.setLabelText("");
 
