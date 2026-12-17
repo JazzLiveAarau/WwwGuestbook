@@ -161,8 +161,13 @@ function modifyGuiForMobile()
 {
     if (!UtilDevice.isMobile())
     {
+        debugGuestbookAdmin("modifyGuiForMobile Not mobile");
+
         return;
     }
+
+    debugGuestbookAdmin("modifyGuiForMobile Mobile device detected");
+
     var el_guestbook_page = getElementDivGuestbookAdminPage();
 
     if (null == el_guestbook_page)
@@ -186,19 +191,11 @@ function modifyGuiForMobile()
 
     el_guestbook_page.style.marginLeft = '0px';
 
-    // TODO setTextBoxUpdateNamesSizeMobile();
-
-    // TODOsetTextBoxUpdateEmailSizeMobile();
-
     setTextBoxAdminTitleMobile();
 
     setTextBoxAdminRemarkMobile();
 
-    setTextBoxContactFromSizeMobile(); // Search page
-
-    setTextBoxContactEmailSizeMobile(); // TODO Not used in Admin
-
-    setTextBoxLastRecordSizeMobile(); // TODO Not used in Admin
+    // TODO Wrong conztol setTextBoxContactFromSizeMobile(); // Search page
 
 } // modifyGuiForMobile
 
@@ -786,13 +783,6 @@ function createTextBoxRecordEmail()
     g_record_email_text_box.setTitle(GuestStr.titleAdminTextBoxEmail());
 
 } // createTextBoxRecordEmail
-
-// Sets the size for the contact email text box
-function setTextBoxContactEmailSizeMobile()
-{
-    g_record_email_text_box.setSize(getTextBoxMaxCharsMobile());
-
-} // setTextBoxContactEmailSizeMobile
 
 // Create the last uploaded record text box
 function createTextBoxSearchRecord()

@@ -33,12 +33,6 @@ var g_jazz_guests_grid_rec_number_array = null;
 // Array of JazzGuest records to be displayed
 var g_display_guest_records = null;
 
-/*QQQQQQ
-// Flag telling if guestbook app is a test version for the JAZZ live AARAU mobile telephon
-// Querystring shall be ?TestVersion&MobileTelephone for this case
-var g_upload_test_version_mobile_telephone = false;
-QQQQQ*/
-
 // Instance of class AdminWindow handling the title and infor for the active window
 var g_admin_window = null;  
 
@@ -2194,7 +2188,7 @@ function debugGuestbookAdmin(i_msg_str)
 {
     console.log('GuestbookAdmin: ' + i_msg_str);
 
-    UtilServer.appendDebugFile('GuestbookAdmin: ' + i_msg_str, 'GuestbookAdminSave');
+    UtilServer.appendDebugFile('GuestbookAdmin: ' + i_msg_str, 'GuestbookAdmin');
 
     if (g_debug_to_file != null)
     {
