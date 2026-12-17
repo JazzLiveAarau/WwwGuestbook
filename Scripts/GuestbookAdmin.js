@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-16
+// Date: 2026-12-17
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -87,14 +87,6 @@ function initGuestbookAdmin()
 
     setEditRecordModeToTrue();
 
-    /*QQQQ
-    if (UtilQuery.isParamCurrentUrl('TestVersion') && UtilQuery.isParamCurrentUrl('MobileTelephone'))
-    {
-        g_upload_test_version_mobile_telephone = true;
-
-    }
-        QQQQQ */
-
     if (g_make_debug_to_files)
     {
         alert("initGuestbookAdmin Debug files will be initialized");
@@ -118,7 +110,7 @@ function callbackAllXmlObjectsCreatedForAdmin()
     hideElementDivUploadContainerTwo();
 
     // Alternative to instructions with text
-    hideElementDivImageUploadIcon();
+    hideElementDivImageAdminIcon();
 
     hideElementDivAdminTexts();
 
@@ -134,6 +126,8 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     hideElementDivSearchRecordContainer();
 
+    // TODO Replace some of the below variables/functions with global variables in GuestbookCommon.js
+
     var upload_path = 'https://jazzliveaarau.ch/JazzGuests/Uploaded/';
 
     var upload_file_name = 'Image_' + UtilDate.getTimeStamp();
@@ -143,7 +137,7 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     var image_max_size_mb = 9.5; // TODO After compress with different images more than once the wrong picture may appear
 
-    console.log("callbackAllXmlObjectsCreatedForUpload Maximum MByte image size: ", image_max_size_mb);
+    debugGuestbookAdmin("callbackAllXmlObjectsCreatedForUpload Maximum MByte image size: ", image_max_size_mb);
 
     // 20241111 var default_img = 'https://jazzliveaarau.ch/Guestbook/Icons/default_upload_image.jpg';
 
@@ -281,6 +275,8 @@ function setGuestBookDataFromXml(i_record_number)
 ///////////////////////// Start GridList Functions ////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+// Please note these GridList functions are copied from application WwwHomepage
+
 // Get the array of JazzGuest records to be displayed (g_display_guest_records)
 function getDisplayJazzGuestRecordArray()
 {
@@ -290,8 +286,8 @@ function getDisplayJazzGuestRecordArray()
 
     g_display_guest_records = orderDisplayJazzGuestRecordArray(g_display_guest_records);
 
-    console.log('getDisplayJazzGuestRecordArray g_display_guest_records:');
-    console.log(g_display_guest_records);
+    debugGuestbookAdmin('getDisplayJazzGuestRecordArray g_display_guest_records:');
+    debugGuestbookAdmin(g_display_guest_records);
 
     return g_display_guest_records;
 
@@ -428,13 +424,14 @@ function displayJazzGuestRecord(i_jazz_guest_rec)
         return false;
     }
 
-    // Homepage only var b_member_logged_in = getStorageValueMemberLoggedIn();
+    /* START Homepage only
+    
+    var b_member_logged_in = getStorageValueMemberLoggedIn();
 
     var b_user_uploaded_to_homepage = i_jazz_guest_rec.isGuestStatusUploadedByGuestToHomepage();
 
     var b_admin_test_added_or_checked = i_jazz_guest_rec.isGuestStatusTestAddedOrCheckedByAdmin();
 
-    /* Homepage only
     if (!b_member_logged_in)
     {
         if (b_user_uploaded_to_homepage || b_admin_test_added_or_checked)
@@ -442,7 +439,7 @@ function displayJazzGuestRecord(i_jazz_guest_rec)
             return false;
         }       
     }
-        Homepage only */
+       END Homepage only */
 
     return true;
 
@@ -470,6 +467,8 @@ function getDivIdEqual()
 ///////////////////////// Start Event Code ////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+// TODO Some of these event functions should be moved to GuestbookCommon.js
+
 // Event default image is uploaded
 // i_b_hide: true or false
 // There is (or was) a default image in the class JazzUploadImageInput. The object
@@ -480,12 +479,12 @@ function getDivIdEqual()
 // Parameter g_one_image_is_uploaded should also be deleted
 function eventImageIsUploaded(i_b_hide)
 {
-    // console.log("eventImageIsUploaded called with i_b_hide =", i_b_hide);
+    // debugGuestbookAdmin("eventImageIsUploaded called with i_b_hide =", i_b_hide);
     if (i_b_hide)
     {
         hideElementDivAdminButtonForwardTwo();
 
-        console.log("eventImageIsUploaded Forward button hidden");
+        debugGuestbookAdmin("eventImageIsUploaded Forward button hidden");
     }
     else
     {
@@ -502,7 +501,7 @@ function displayForwardAndBackButtons()
 
     displayElementDivAdminButtonBackTwo();
 
-    console.log("displayForwardAndBackButtons Forward and Back buttons displayed");
+    debugGuestbookAdmin("displayForwardAndBackButtons Forward and Back buttons displayed");
 
 } // displayForwardAndBackButtons
 
@@ -514,7 +513,7 @@ function eventUserselectedImage()
 
     hideElementDivAdminButtonBackTwo();
 
-    console.log("eventUserselectedImage Forward and Back buttons hidden");
+    debugGuestbookAdmin("eventUserselectedImage Forward and Back buttons hidden");
 
 } // eventUserselectedImage
 
@@ -728,7 +727,7 @@ function onClickGridListGuestRecord(i_record_index)
 
     var guest_record_number = g_guestbook_data.getRegNumber();
 
-    console.log("onClickGridListGuestRecord i_record_index= " + i_record_index.toString() + " guest_record_number= " + guest_record_number);
+    debugGuestbookAdmin("onClickGridListGuestRecord i_record_index= " + i_record_index.toString() + " guest_record_number= " + guest_record_number);
 
 
 } // onClickGridListGuestRecord
@@ -889,10 +888,10 @@ function onInputTextTextArea()
 
 } // onInputTextTextArea
 
-// User clicked the information icon
+// Administrator clicked the information icon. Guestbook manual opens in a new tab
 function clickGuestbookInfo()
 {
-    var file_name = 'https://jazzliveaarau.ch/Guestbook/Info/InfoGuestbookUpload.htm';
+    var file_name = 'https://jazzliveaarau.ch/Tasks/Documents/A0168.pdf';
 
     var file_name = g_admin_window.getInfoUrl();
 
@@ -926,14 +925,13 @@ function onClickDeleteRecordButton()
 {
     alert("Delete record button clicked");
 
-    /* TODO
+    /* TODO Set publish to false, save XML and open Search page 
     hideElementDivSearchRecordContainer();
 
     displayElementDivAdminLogin();
 
     g_admin_window.cancelContact();
-
-    TODO */
+        */
 
 } // onClickDeleteRecordButton
 
@@ -986,6 +984,7 @@ function eventSelectAdminNameDropdown()
 ///////////////////////// Start Process Event Functions ///////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+// TODO Implement some of the functionality as functions for Upload and Admin in file GuestbookCommon.js
 // User clicked the request admin login code button
 function onClickRequestAdminCodeButton()
 {
@@ -1043,45 +1042,6 @@ function onClickForwardOneButton()
     g_admin_window.forward();
 
 } // onClickForwardOneButton
-
-/* QQQQQ Version GuestbookUpload.htm
-// User clicked the forward part one button, i.e. the code input is valid
-// and the user can in part two upload an image if the code is correct
-// The names are checked when the user requires the code, but has to be
-// checked here again for the case that the user returned to part one
-// and changed the names
-function onClickForwardOneButton()
-{
-    if (g_guestbook_data.inputCodeEqualToRandomCode())
-    {
-        if (!getGuestbookAdminName())
-        {
-            return;
-        }
-
-        hideElementDivAdminLogin();
-
-        displayElementDivUploadContainerTwo();
-
-        if (getEditRecordMode())
-        {
-            displayElementDivAdminButtonForwardTwo();
-        }
-        else if (!g_one_image_is_uploaded)
-        {
-            hideElementDivAdminButtonForwardTwo();
-
-            g_one_image_is_uploaded = true;
-        }
-    }
-    else
-    {
-        alert(GuestStr.inputCodeError());
-    }
-    g_admin_window.forward();
-
-} // onClickForwardOneButton
-QQQQQ Version GuestbookUpload.htm */
 
 // User clicked the back part two (upload of image) button, i.e.
 // the user comes back to the page "Search Record"
@@ -1339,6 +1299,7 @@ function callbackAppendBothXml()
 
 } // callbackAppendBothXml
 
+/* QQQQQQQ Only use by GuestbookUpdate. htm START 
 // The class AppendBothXml appends a new record to both XML files JazzGuestsUploaded.xml
 // and JazzGuests.xml. Input data is the global variable g_guestbook_data and the
 // name of the function that shall be called when all steps are executed
@@ -1614,6 +1575,9 @@ class AppendBothXml
 
 } // AppendBothXml
 
+QQQQQQQ Only use by GuestbookUpdate. htm START */
+
+// TODO Move to GuestbookCommon.js
 // Save after editing a record
 class SaveEditedRecord
 {
@@ -1867,6 +1831,7 @@ class SaveEditedRecord
 ///////////////////////// Start Get User Input ////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+// TODO Implement in GuestbookCommon.js
 // Get and check the guestbook admin name
 // This is a program error message (and not a user error)
 function getGuestbookAdminName()
@@ -1925,7 +1890,7 @@ function getCheckGuestbookDataPartThree()
 
     g_guestbook_data.setImageText(image_text);
 
-    var image_renark = g_upload_remark_text_box.getValue();
+    var image_renark = g_admin_remark_text_box.getValue();
 
     g_guestbook_data.setImageRemark(image_renark);
 
@@ -1989,6 +1954,8 @@ function setImageTextContainer()
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// Start Email Functions ///////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
+
+// TODO Implemet in a separate file, e.g., GuestbookCode.js
 
 // Sends an email with code to the user
 function sendGuestbookCodeEmailToUser()

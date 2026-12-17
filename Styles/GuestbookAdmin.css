@@ -1,5 +1,5 @@
 /* 
-File: GuestbookAdmin.css Date: 2026-12-16
+File: GuestbookAdmin.css Date: 2026-12-17
 
 Author: Gunnar Liden
 
@@ -44,7 +44,7 @@ button
 }
 
 /* Logo <div> element */
-.cl_upload_logo
+.cl_admin_logo
 {
     /* border: solid 2px yellow; */
     text-align: center;
@@ -168,7 +168,7 @@ button
     margin-right: 10px;
 }
 
-.cl_div_upload_names_email_code
+.cl_div_admin_names_email_code
 {
     /*  border: solid 1px black; */
     margin-top: 10px;
@@ -178,14 +178,14 @@ button
     clear: both;    
 }
 
-.cl_div_upload_names
+.cl_div_admin_names
 {
     /* border: solid 1px yellow; */
     margin-bottom: 10px;
     clear: both;    
 }
 
-.cl_div_upload_names input
+.cl_div_admin_names input
 {
     font-weight: bold;
 }
@@ -261,12 +261,12 @@ button
 }
 
 /* Alternative start instructions with a picture  */
-.cl_div_upload_icon
+.cl_div_admin_icon
 {
     clear: both;   
 }
 
-.cl_div_upload_icon img
+.cl_div_admin_icon img
 {
     margin-top: 5px;
     margin-left: 2px;
@@ -339,7 +339,7 @@ button
     clear: both;    
 }
 
-.cl_div_upload_button_back_forward_part_three
+.cl_div_admin_button_back_forward_part_three
 {
     /* border: solid 1px green; */
     overflow: hidden;   

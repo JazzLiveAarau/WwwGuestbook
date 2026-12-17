@@ -1,5 +1,5 @@
 // File: GuestbookAdminElements.js
-// Date: 2026-11-14
+// Date: 2026-11-17
 // Author: Gunnar Liden
 
 // File content
@@ -162,30 +162,30 @@ function getIdDivButtonEditRecord()
 } // getIdDivButtonSendCode
 
 // Hides the container element div for the upload icon
-function hideElementDivImageUploadIcon()
+function hideElementDivImageAdminIcon()
 {
-    getElementDivImageUploadIcon().style.display = 'none';
+    getElementDivImageAdminIcon().style.display = 'none';
 
 } // hideElementDivImageUploadIcon
 
 // Displays the container element div for the upload icon
-function displayElementDivImageUploadIcon()
+function displayElementDivImageAdminIcon()
 {
-    getElementDivImageUploadIcon().style.display = 'block';
+    getElementDivImageAdminIcon().style.display = 'block';
 
 } // displayElementDivImageUploadIcon
 
 // Returns the container element div for the upload icon
-function getElementDivImageUploadIcon()
+function getElementDivImageAdminIcon()
 {
-    return document.getElementById(getIdDivImageUploadIcon());
+    return document.getElementById(getIdDivImageAdminIcon());
 
 } // getElementDivImageUploadIcon
 
 // Returns the identity of the container div for the upload icon
-function getIdDivImageUploadIcon()
+function getIdDivImageAdminIcon()
 {
-    return 'id_div_upload_icon';
+    return 'id_div_admin_icon';
 
 } // getIdDivImageUploadIcon
 

@@ -65,7 +65,7 @@ var g_admin_title_text_box = null;
 var g_text_textarea = null;
 
 // Textbox upload remark
-var g_upload_remark_text_box = null;
+var g_admin_remark_text_box = null;
 
 // The search record button
 var g_search_record_button = null;
@@ -130,7 +130,7 @@ function createAdminControls()
 
     createTextTextArea();
     
-    createTextBoxUpdateRemark();
+    createTextBoxAdminRemark();
 
     createSearchRecordButton();
 
@@ -186,19 +186,19 @@ function modifyGuiForMobile()
 
     el_guestbook_page.style.marginLeft = '0px';
 
-    setTextBoxUpdateNamesSizeMobile();
+    // TODO setTextBoxUpdateNamesSizeMobile();
 
-    setTextBoxUpdateEmailSizeMobile();
+    // TODOsetTextBoxUpdateEmailSizeMobile();
 
-    setTextBoxUpdateTitleMobile();
+    setTextBoxAdminTitleMobile();
 
-    setTextBoxUpdateRemarkMobile();
+    setTextBoxAdminRemarkMobile();
 
-    setTextBoxContactFromSizeMobile();
+    setTextBoxContactFromSizeMobile(); // Search page
 
-    setTextBoxContactEmailSizeMobile();
+    setTextBoxContactEmailSizeMobile(); // TODO Not used in Admin
 
-    setTextBoxLastRecordSizeMobile();
+    setTextBoxLastRecordSizeMobile(); // TODO Not used in Admin
 
 } // modifyGuiForMobile
 
@@ -303,6 +303,8 @@ function setTextBoxAdminEmailSizeMobile()
     g_admin_email_text_box.setSize(getTextBoxMaxCharsMobile());
 
 } // setTextBoxAdminEmailSizeMobile
+
+// TODO All with the code in a separate file JazzGuestAdminCode.js
 
 // Creates the request login code button
 function createRequestLoginCodeButton()
@@ -529,6 +531,7 @@ function createForwardThreeButton()
 
 } // createForwardThreeButton
 
+// TODO Move to JazzGuestAdminCommon.js
 // Creates the upload concert dropdown control.
 // The control lets the user select a concert for the image that shall be uploaded.
 // This means that the concert must have been played, i.e. the date is passed
@@ -572,6 +575,7 @@ function createAdminConcertDropdown()
 
 } // createAdminConcertDropdown
 
+// TODO Move to JazzGuestUtils.js
 // Limit the string length in an array
 function limitStringLengthOfArray(i_array, i_max_n_chars)
 {
@@ -634,11 +638,11 @@ function createTextBoxAdminTitle()
 } // createTextBoxAdminTitle
 
 // Sets the size for the upload title text box
-function setTextBoxUpdateTitleMobile()
+function setTextBoxAdminTitleMobile()
 {
     g_admin_title_text_box.setSize(getTextBoxMaxCharsMobile());
 
-} // setTextBoxUpdateTitleMobile
+} // setTextBoxAdminTitleMobile
 
 // Creates the textarea for the guest text
 function createTextTextArea()
@@ -660,30 +664,30 @@ function createTextTextArea()
 } // createTextTextArea
 
 // Create the upload remark text box
-function createTextBoxUpdateRemark()
+function createTextBoxAdminRemark()
 {
-    g_upload_remark_text_box = new JazzTextBox("id_admin_texts_remark", 'id_div_admin_texts_remark');
+    g_admin_remark_text_box = new JazzTextBox("id_admin_texts_remark", 'id_div_admin_texts_remark');
 
-    g_upload_remark_text_box.setLabelText(GuestStr.labelTextBoxRemark());
+    g_admin_remark_text_box.setLabelText(GuestStr.labelTextBoxRemark());
 
-    g_upload_remark_text_box.setLabelTextPositionAbove();
+    g_admin_remark_text_box.setLabelTextPositionAbove();
 
-    g_upload_remark_text_box.setSize("39");
+    g_admin_remark_text_box.setSize("39");
 
-    g_upload_remark_text_box.setValue("");
+    g_admin_remark_text_box.setValue("");
 
-    g_upload_remark_text_box.setReadOnlyFlag(false);
+    g_admin_remark_text_box.setReadOnlyFlag(false);
 
-    g_upload_remark_text_box.setTitle(GuestStr.titleTextBoxRemark());
+    g_admin_remark_text_box.setTitle(GuestStr.titleTextBoxRemark());
 
-} // createTextBoxUpdateRemark
+} // createTextBoxAdminRemark
 
 // Sets the size for the upload remark text box
-function setTextBoxUpdateRemarkMobile()
+function setTextBoxAdminRemarkMobile()
 {
-    g_upload_remark_text_box.setSize(getTextBoxMaxCharsMobile());
+    g_admin_remark_text_box.setSize(getTextBoxMaxCharsMobile());
 
-} // setTextBoxUpdateRemarkMobile
+} // setTextBoxAdminRemarkMobile
 
 // Create button open page "Search Record"
 function createSearchRecordButton()
