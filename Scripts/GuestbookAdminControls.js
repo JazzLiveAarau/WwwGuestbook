@@ -455,7 +455,7 @@ function createEditRecordButton()
 {
     g_edit_record_button = new JazzButton('id_admin_button_edit', 'id_div_admin_button_edit');
 
-    g_edit_record_button.setOnclickFunctionName("onClickEditSelectedButton");
+    g_edit_record_button.setOnclickFunctionName("onClickEditSelectedRecordButton");
 
     g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt());
 

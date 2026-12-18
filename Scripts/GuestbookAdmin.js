@@ -754,26 +754,6 @@ function onClickGridListGuestRecord(i_record_index)
 ///////////////////////// Start GUI Event Functions ///////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-/*QQQQQQ
-// Administrator input of names character
-function onInputTextAdminNames()
-{
-    var guestbook_names = g_record_name_text_box.getValue();
-
-    g_guestbook_data.setImageNames(guestbook_names);
-
-} // onInputTextAdminNames
-
-// Administrator input of email character
-function onInputTextAdminEmail()
-{
-    var guestbook_email = g_admin_email_text_box.getValue();
-
-     g_guestbook_data.setImageEmail(guestbook_email);
-
-} // onInputTextAdminEmail
-QQQQQQ */
-
 // User selected a concert
 function eventSelectAdminConcertDropDown()
 {
@@ -884,8 +864,6 @@ function clickGuestbookInfo()
 // User clicked the open search record button
 function onClickOpenSearchRecordButton()
 {
-    //QQQ setContactDropdownTexts();
-    
     hideElementDivAdminLogin();
 
     displayElementDivSearchRecordContainer();
@@ -974,18 +952,6 @@ function onClickRequestAdminCodeButton()
     {
         return;
     }
-    
-    /*QQQQQQQ
-    if (!getGuestbookAdminName())
-    {
-        return;
-    }
-
-    if (!getGuestbookAdminEmail())
-    {
-        return;
-    }
-        QQQQQ*/
 
     sendLoginCodeEmailToAdministrator(admin_name, admin_email);
 
@@ -1011,7 +977,7 @@ function onClickRequestAdminCodeButton()
 //    Call of AdminWindow.forward()
 // 7. Update the controls for the selected record
 //    Call of setControlsForSelectedRecord
-function onClickEditSelectedButton()
+function onClickEditSelectedRecordButton()
 {
     if (g_guestbook_admin_name.length == 0)
     {
@@ -1037,7 +1003,7 @@ function onClickEditSelectedButton()
 
     setControlsForSelectedRecord();
 
-} // onClickEditSelectedButton
+} // onClickEditSelectedRecordButton
 
 // User clicked the back part two (upload of image) button, i.e.
 // the user comes back to the page "Search Record"
@@ -1215,8 +1181,6 @@ function setControlsForSelectedRecord()
     var text_area = g_guestbook_data.getImageText();
 
     g_text_textarea.setValue(text_area);
-
-    //QQ setControlEditConcertDropdown();
 
     displayElementDivUploadContainerTwo();
 
@@ -1985,7 +1949,7 @@ function sendLoginCodeEmailToAdministrator(i_admin_name, i_admin_email)
 
     var image_names = '<b>' + i_admin_name +  '</b>';
 
-    var email_message = GuestStr.emailCodeMessage(image_names) + random_code;
+    var email_message = GuestStr.emailLoginCodeMessage(image_names) + random_code;
 
     var email_to = i_admin_email;
     

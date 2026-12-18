@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-16
+// Date: 2026-12-18
 // Author: Gunnar Liden
 
 // File content
@@ -1121,5 +1121,12 @@ class GuestStr
         return 'Bitte Beitrag zum Editieren zuerst auswählen';
 
     } // errorRecordForEditNotSelected
+
+    // Text for the login code email
+    static emailLoginCodeMessage(i_names)
+    {
+        return 'Admin Gästebuch Login-Code für ' + i_names + ':<br>';
+        
+    } // emailLoginCodeMessage
 
 } // GuestStr
