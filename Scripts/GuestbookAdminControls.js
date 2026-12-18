@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-12-14
+// Date: 2026-12-18
 // Authors: Gunnar Lidén
 
 // Content
@@ -15,9 +15,6 @@
 
 // Object DisplayImageText for the display of image text
 var g_display_image_text = null;
-
-// Admin names
-//QQQ var g_admin_names_text_box = null;
 
 // Admin email
 var g_admin_email_text_box = null;
@@ -458,7 +455,7 @@ function createEditRecordButton()
 {
     g_edit_record_button = new JazzButton('id_admin_button_edit', 'id_div_admin_button_edit');
 
-    g_edit_record_button.setOnclickFunctionName("onClickForwardOneButton");
+    g_edit_record_button.setOnclickFunctionName("onClickEditSelectedButton");
 
     g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt());
 
@@ -513,12 +510,12 @@ function createBackThreeButton()
 
 } // createBackThreeButton
 
-// Creates the forward three button (Send/Save)
+// Creates the forward three button: Save record and proceed to page Search (next) record to edit
 function createForwardThreeButton()
 {
     g_admin_forward_three_button = new JazzButton('id_admin_button_forward_part_three', 'id_div_admin_button_forward_part_three');
 
-    g_admin_forward_three_button.setOnclickFunctionName("onClickForwardThreeButton");
+    g_admin_forward_three_button.setOnclickFunctionName("onClickSaveEditedRecordButton");
 
     g_admin_forward_three_button.setCaption(GuestStr.captionButtonSave());
 
@@ -748,7 +745,7 @@ function createTextBoxRecordName()
 
     //QQ g_record_name_text_box.setPlaceholderText("Current record name");
 
-    g_record_name_text_box.setOninputFunctionName("onInputTextAdminNames");
+    //QQQ g_record_name_text_box.setOninputFunctionName("onInputTextAdminNames");
 
     g_record_name_text_box.setReadOnlyFlag(false);
 
@@ -776,7 +773,7 @@ function createTextBoxRecordEmail()
 
     g_record_email_text_box.setValue("");
 
-    g_record_email_text_box.setOninputFunctionName("onInputTextAdminEmail");
+    // QQQQQ g_record_email_text_box.setOninputFunctionName("onInputTextAdminEmail");
 
     g_record_email_text_box.setReadOnlyFlag(false);
 
@@ -815,19 +812,19 @@ function setTextBoxLastRecordSizeMobile()
 // Creates the admin name dropdown control
 function createAdminNameDropdown()
 {
-    g_contact_case_drop_down = new JazzDropdown('id_admin_name_dropdown', 'id_div_admin_name_dropdown');
+    g_admin_name_drop_down = new JazzDropdown('id_admin_name_dropdown', 'id_div_admin_name_dropdown');
 
-    g_contact_case_drop_down.setNameArray(GuestStr.getAdminNameDropdownArray());
+    g_admin_name_drop_down.setNameArray(GuestStr.getAdminNameDropdownArray());
 
-    g_contact_case_drop_down.setOnchangeFunctionName("eventSelectAdminNameDropdown");
+    g_admin_name_drop_down.setOnchangeFunctionName("eventSelectAdminNameDropdown");
 
-    g_contact_case_drop_down.setLabelText(GuestStr.labelDropdownAdminName());
+    g_admin_name_drop_down.setLabelText(GuestStr.labelDropdownAdminName());
 
-    g_contact_case_drop_down.setLabelTextPositionAbove();
+    g_admin_name_drop_down.setLabelTextPositionAbove();
 
-    g_contact_case_drop_down.setTitle(GuestStr.titleDropdownAdminName());
+    g_admin_name_drop_down.setTitle(GuestStr.titleDropdownAdminName());
 
-    g_contact_case_drop_down.setSelectOptionNumber(1);
+    g_admin_name_drop_down.setSelectOptionNumber(1);
 
 } // createAdminNameDropdown
 

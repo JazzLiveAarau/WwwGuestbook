@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-17
+// Date: 2026-12-18
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -754,7 +754,8 @@ function onClickGridListGuestRecord(i_record_index)
 ///////////////////////// Start GUI Event Functions ///////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// User input of names character
+/*QQQQQQ
+// Administrator input of names character
 function onInputTextAdminNames()
 {
     var guestbook_names = g_record_name_text_box.getValue();
@@ -763,54 +764,15 @@ function onInputTextAdminNames()
 
 } // onInputTextAdminNames
 
-// User input of email character
+// Administrator input of email character
 function onInputTextAdminEmail()
 {
     var guestbook_email = g_admin_email_text_box.getValue();
 
-    if (!g_guestbook_data.inputCodeEqualToRandomCode())
-    {
-        g_guestbook_data.m_email = guestbook_email;
-    }
-    else
-    {
-        if (g_guestbook_data.m_email != guestbook_email)
-        {
-            if (!continueChangingEmailAddress())
-            {
-                return;
-            }
-
-            hideElementDivButtonEditRecord();
-
-            hideElementDivInputCode();
-    
-            initAllInputCodes();
-    
-            alert(GuestStr.emailChangedNewCodeRequired());
-        }
-    }
+     g_guestbook_data.setImageEmail(guestbook_email);
 
 } // onInputTextAdminEmail
-
-// Returns true if the user will change the email address
-// Resets the email control and returns false if not
-function continueChangingEmailAddress()
-{
-
-    var prompt_str = GuestStr.changedEmailRequiresNewCode();
-
-    var b_confirm = confirm(prompt_str);
-
-    if (b_confirm == true)
-    {
-        return true;
-    }
-    g_admin_email_text_box.setValue(g_guestbook_data.m_email);
-
-    return false;
-    
-} // continueChangingEmailAddress
+QQQQQQ */
 
 // User selected a concert
 function eventSelectAdminConcertDropDown()
@@ -963,7 +925,7 @@ function onClickEndSessionButton()
 // User selected selected an admin name from the dropdown
 function eventSelectAdminNameDropdown()
 {
-    var selected_contact_case_number = g_contact_case_drop_down.getSelectOptionNumber();
+    var selected_contact_case_number = g_admin_name_drop_down.getSelectOptionNumber();
 
     var index_case = parseInt(selected_contact_case_number) - 1;
 
@@ -1004,6 +966,16 @@ function onClickRequestAdminCodeButton()
 {
     initAllInputCodes();
 
+    var admin_name = g_guestbook_admin_name;
+
+    var admin_email = g_guestbook_admin_email;
+
+    if (admin_name.length == 0 || admin_email.length == 0)
+    {
+        return;
+    }
+    
+    /*QQQQQQQ
     if (!getGuestbookAdminName())
     {
         return;
@@ -1013,8 +985,9 @@ function onClickRequestAdminCodeButton()
     {
         return;
     }
+        QQQQQ*/
 
-    sendGuestbookCodeEmailToUser();
+    sendLoginCodeEmailToAdministrator(admin_name, admin_email);
 
     displayElementDivInputCode();
 
@@ -1038,9 +1011,9 @@ function onClickRequestAdminCodeButton()
 //    Call of AdminWindow.forward()
 // 7. Update the controls for the selected record
 //    Call of setControlsForSelectedRecord
-function onClickForwardOneButton()
+function onClickEditSelectedButton()
 {
-    if (!getGuestbookAdminName())
+    if (g_guestbook_admin_name.length == 0)
     {
         return;
     }
@@ -1064,7 +1037,7 @@ function onClickForwardOneButton()
 
     setControlsForSelectedRecord();
 
-} // onClickForwardOneButton
+} // onClickEditSelectedButton
 
 // User clicked the back part two (upload of image) button, i.e.
 // the user comes back to the page "Search Record"
@@ -1160,16 +1133,16 @@ function onClickBackThreeButton()
 // User clicked the forward three part three (texts input) button. i.e.
 // the user wants to save the data (finish the input of data)
 // Button is hidden in order to avoid double-click
-function onClickForwardThreeButton()
+function onClickSaveEditedRecordButton()
 {
-    if(!getCheckGuestbookDataPartThree())
+    if(!getCheckEditedGuestbookDataPartThree())
     {
         return;
     }
 
     hideElementDivAdminButtonForwardThree();
 
-    debugGuestbookAdmin('onClickForwardThreeButton User clicked save record');
+    debugGuestbookAdmin('onClickSaveEditedRecordButton User clicked save record');
 
     var b_edited_record_mode = getEditRecordMode();
 
@@ -1179,14 +1152,14 @@ function onClickForwardThreeButton()
     }
     else
     {
-        alert("onClickForwardThreeButton: Error This application is always in edit mode");
+        alert("onClickSaveEditedRecordButton: Error This application is always in edit mode");
 
         return;
     }
 
     editRecordSetSelectedToFalse();
 
-} // onClickForwardThreeButton
+} // onClickSaveEditedRecordButton
 
 // Set controls for edit of the last uploaded record
 // 1. Close the contact page (with the open button)
@@ -1856,6 +1829,7 @@ class SaveEditedRecord
 ///////////////////////// Start Get User Input ////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+/*QQQQQQ
 // TODO Implement in GuestbookCommon.js
 // Get and check the guestbook admin name
 // This is a program error message (and not a user error)
@@ -1894,9 +1868,10 @@ function getGuestbookAdminEmail()
     return true;
 
 } // getGuestbookAdminEmail
+QQQQ*/
 
 // Get the texts from the part three user input. Returns false if data not is OK
-function getCheckGuestbookDataPartThree()
+function getCheckEditedGuestbookDataPartThree()
 {
     var image_title = g_admin_title_text_box.getValue();
 
@@ -1915,13 +1890,30 @@ function getCheckGuestbookDataPartThree()
 
     g_guestbook_data.setImageText(image_text);
 
+    var guestbook_names = g_record_name_text_box.getValue();
+
+    g_guestbook_data.setImageNames(guestbook_names);
+
+    var guestbook_email = g_record_email_text_box.getValue();
+
+    g_guestbook_data.setImageEmail(guestbook_email);
+
     var image_renark = g_admin_remark_text_box.getValue();
 
     g_guestbook_data.setImageRemark(image_renark);
 
+    var debug_txt = "getCheckEditedGuestbookDataPartThree Retrieved and set data:" 
+        + "\nNames: " + guestbook_names 
+        + ",\nTitle: " + image_title
+        + ",\nEmail: " + guestbook_email 
+        + ",\nRemark: " + image_renark
+        + ",\nText: " + image_text;
+
+    debugGuestbookAdmin(debug_txt);
+
     return true;
 
-} // getGuestbookDataPartThree
+} // getCheckEditedGuestbookDataPartThree
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Get User Input //////////////////////////////////////////////
@@ -1983,7 +1975,7 @@ function setImageTextContainer()
 // TODO Implemet in a separate file, e.g., GuestbookCode.js
 
 // Sends an email with code to the user
-function sendGuestbookCodeEmailToUser()
+function sendLoginCodeEmailToAdministrator(i_admin_name, i_admin_email)
 {
     var random_code = g_guestbook_data.getRandomCode();
 
@@ -1991,11 +1983,11 @@ function sendGuestbookCodeEmailToUser()
 
     var email_subject = GuestStr.emailCodeSubject() + random_code;
 
-    var image_names = '<b>' + g_guestbook_data.getImageNames() +  '</b>';
+    var image_names = '<b>' + i_admin_name +  '</b>';
 
     var email_message = GuestStr.emailCodeMessage(image_names) + random_code;
 
-    var email_to = g_guestbook_data.getImageEmail();
+    var email_to = i_admin_email;
     
     // var email_bcc = GuestStr.emailCodeFrom();
     // Not necessary that we see that somebody has got a code
@@ -2003,17 +1995,17 @@ function sendGuestbookCodeEmailToUser()
 
     if (!UtilServer.execApplicationOnServer())
     {
-        alert("sendGuestbookCodeEmailToUser PHP cannot execute with Visual Studio Live Server. The code: " + random_code);
+        alert("sendLoginCodeEmailToAdministrator PHP cannot execute with Visual Studio Live Server. The code: " + random_code);
 
         return;
     }
 
-    UtilEmail.sendSecureCallback(email_from, email_subject, email_message, email_to, email_bcc, g_email_secure, callbackSendGuestbookCodeEmailToUser);
+    UtilEmail.sendSecureCallback(email_from, email_subject, email_message, email_to, email_bcc, g_email_secure, callbacksendLoginCodeEmailToAdministrator);
 
-} // sendGuestbookCodeEmailToUser
+} // sendLoginCodeEmailToAdministrator
 
 // Callback from 
-function callbackSendGuestbookCodeEmailToUser()
+function callbacksendLoginCodeEmailToAdministrator()
 {
     /*
     if (!g_upload_test_version_mobile_telephone)
@@ -2027,7 +2019,7 @@ function callbackSendGuestbookCodeEmailToUser()
     }
     */
 
-} // callbackSendGuestbookCodeEmailToUser
+} // callbacksendLoginCodeEmailToAdministrator
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Email Functions /////////////////////////////////////////////
