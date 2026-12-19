@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-18
+// Date: 2026-12-19
 // Author: Gunnar Liden
 
 // File content
@@ -1128,5 +1128,23 @@ class GuestStr
         return 'Admin Gästebuch Login-Code für ' + i_names + ':<br>';
         
     } // emailLoginCodeMessage
+
+    // Subject for the guestbook email record edited by administrator
+    static emailGuestbookRecordAdminEditedSubject(i_title)
+    {
+        return 'Administrator änderte Beitrag: "' + i_title + '"';
+
+    } // emailGuestbookRecordAdminEditedSubject
+
+    // Message to the administrator that the edited record is saved
+    static guestbookAdminEditedRecordIsSaved(i_title)
+    {
+        var ret_str = '';
+
+        ret_str = ret_str + 'Beitrag "' + i_title + '" ist gespeichert' + '\n';
+
+        return  ret_str;
+
+    } // guestbookAdminEditedRecordIsSaved
 
 } // GuestStr

@@ -236,7 +236,7 @@ function callbackApplicationXml()
 
     // Sends a notification email to the administrator
     // Input data:
-    // i_case: last_deleted, last_edited or new_uploaded
+    // i_case: last_deleted, last_edited, admin_edited or new_uploaded
     // i_guestbook_data: Instance of the class GuestbookData
     // i_callback_function: Callback function
     //
@@ -260,6 +260,10 @@ function callbackApplicationXml()
         else if (i_case == 'last_edited')
         {
             email_subject = GuestStr.emailGuestbookRecordEditedSubject() + i_guestbook_data.getImageNames();
+        }
+        else if (i_case == 'admin_edited')
+        {
+            email_subject = GuestStr.emailGuestbookRecordAdminEditedSubject(i_guestbook_data.getImageTitle());
         }
         else if (i_case == 'new_uploaded')
         {

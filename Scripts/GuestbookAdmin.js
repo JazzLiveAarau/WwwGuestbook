@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-18
+// Date: 2026-12-19
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -274,6 +274,8 @@ function setGuestBookDataFromXml(i_record_number)
      g_guestbook_data.setFileName(guest_file_name);
 
      g_guestbook_data.setRegNumber(guest_record_number);
+
+     g_guestbook_data.setPublish(guest_publish); // Admin
 
      editRecordSetSelectedNumber(guest_record_number);
 
@@ -1099,7 +1101,7 @@ function onClickBackThreeButton()
 // User clicked the forward three part three (texts input) button. i.e.
 // the user wants to save the data (finish the input of data)
 // Button is hidden in order to avoid double-click
-function onClickSaveEditedRecordButton()
+function onClickEditedRecordSaveButton()
 {
     if(!getCheckEditedGuestbookDataPartThree())
     {
@@ -1108,24 +1110,30 @@ function onClickSaveEditedRecordButton()
 
     hideElementDivAdminButtonForwardThree();
 
-    debugGuestbookAdmin('onClickSaveEditedRecordButton User clicked save record');
+    debugGuestbookAdmin('onClickEditedRecordSaveButton User clicked save record');
 
     var b_edited_record_mode = getEditRecordMode();
 
     if (b_edited_record_mode)
     {  
-        SaveEditedRecord.start();
+        SaveAdminEditedRecord.start();
     }
     else
     {
-        alert("onClickSaveEditedRecordButton: Error This application is always in edit mode");
+        alert("onClickEditedRecordSaveButton: Error This application is always in edit mode");
 
         return;
     }
 
     editRecordSetSelectedToFalse();
 
-} // onClickSaveEditedRecordButton
+    hideElementDivAdminTexts();
+
+    displayElementDivSearchRecordContainer();
+
+    g_admin_window.forward();
+
+} // onClickEditedRecordSaveButton
 
 // Set controls for edit of the last uploaded record
 // 1. Close the contact page (with the open button)
@@ -1541,38 +1549,38 @@ QQQQQQQ Only use by GuestbookUpdate. htm START */
 
 // TODO Move to GuestbookCommon.js
 // Save after editing a record
-class SaveEditedRecord
+class SaveAdminEditedRecord
 {
     // Start function saving data after editing a record
     // 1. Debug output defining input data and actions
-    //    Call of SaveEditedRecord.debugStart
+    //    Call of SaveAdminEditedRecord.debugStart
     // 2. Lock the XML file. Set callback to function reloadJazzGuestsObject
     //    Call of UtilLock functionns setUserEmail, setLockedCallbackFunctionName and lock
     static start()
     {
-        SaveEditedRecord.debugStart();
+        SaveAdminEditedRecord.debugStart();
 
-        debugGuestbookAdmin("SaveEditedRecord.start Enter");
+        debugGuestbookAdmin("SaveAdminEditedRecord.start Enter");
 
-        var user_email = g_guestbook_data.getImageEmail();
+        var user_email = g_guestbook_admin_email;
 
-        g_util_lock_object.setUserEmail(user_email);
+        g_util_lock_object.setUserEmail(user_email); // Only used for debugging purposes
 
-        g_util_lock_object.setLockedCallbackFunctionName(SaveEditedRecord.copyNewImageFile);
+        g_util_lock_object.setLockedCallbackFunctionName(SaveAdminEditedRecord.copyNewImageFile);
 
         g_util_lock_object.lock();
 
     } // start
 
     // Copy image file from directory JazzGuests/Uploaded to JazzGuests if user changed the image
-    // 1. Call SaveEditedRecord.reloadJazzGuestsObject if no new picture was selected
+    // 1. Call SaveAdminEditedRecord.reloadJazzGuestsObject if no new picture was selected
     //    Call of userUploadedAnImageInEditMode
     // 2. Get file names and copy (overwrite) registered image file.
-    //    Callback function SaveEditedRecord.reloadJazzGuestsObject. Call of GuestbookData.getImageFile, 
+    //    Callback function SaveAdminEditedRecord.reloadJazzGuestsObject. Call of GuestbookData.getImageFile, 
     //    GuestbookData.getFileName and UtilServer.copyFileCallback
     static copyNewImageFile()
     {
-        debugGuestbookAdmin("SaveEditedRecord.copyNewImageFile Enter");
+        debugGuestbookAdmin("SaveAdminEditedRecord.copyNewImageFile Enter");
 
         var b_user_uploaded_new_image = userUploadedAnImageInEditMode();
 
@@ -1582,36 +1590,36 @@ class SaveEditedRecord
 
             var abs_reg_image_file_name = g_guestbook_data.getAbsoluteFileName();
     
-            UtilServer.copyFileCallback(new_image_file_name, abs_reg_image_file_name, SaveEditedRecord.reloadJazzGuestsObject);
+            UtilServer.copyFileCallback(new_image_file_name, abs_reg_image_file_name, SaveAdminEditedRecord.reloadJazzGuestsObject);
         }
         else
         {
-            debugGuestbookAdmin("SaveEditedRecord.copyNewImageFile User did not upload a new window. Call reloadJazzGuestsObject direct");
+            debugGuestbookAdmin("SaveAdminEditedRecord.copyNewImageFile User did not upload a new window. Call reloadJazzGuestsObject direct");
 
-            SaveEditedRecord.reloadJazzGuestsObject();
+            SaveAdminEditedRecord.reloadJazzGuestsObject();
         }
 
     } // copyNewImageFile
 
-    // Reloads the JazzGuests.xml object with callback function SaveEditedRecord.backupJazzGuests
+    // Reloads the JazzGuests.xml object with callback function SaveAdminEditedRecord.backupJazzGuests
     // Call of reloadJazzGuestXmlObject
     static reloadJazzGuestsObject()
     {
-        debugGuestbookAdmin("SaveEditedRecord.reloadJazzGuestsObject Enter");
+        debugGuestbookAdmin("SaveAdminEditedRecord.reloadJazzGuestsObject Enter");
 
-        reloadJazzGuestXmlObject(SaveEditedRecord.backupJazzGuests);
+        reloadJazzGuestXmlObject(SaveAdminEditedRecord.backupJazzGuests);
 
     } // reloadJazzGuestsObject
 
-   // Make a backup of JazzGuests.xml with callback function SaveEditedRecord.changeXmlRecordAndSaveFile
+   // Make a backup of JazzGuests.xml with callback function SaveAdminEditedRecord.changeXmlRecordAndSaveFile
    // Call of UtilServer.copyFileCallback
    static backupJazzGuests()
    {
-       debugGuestbookAdmin("SaveEditedRecord.backupJazzGuests Enter");
+       debugGuestbookAdmin("SaveAdminEditedRecord.backupJazzGuests Enter");
 
        UtilServer.copyFileCallback(GuestbookServer.absoluteUrlJazzGuests(), 
                                    GuestbookServer.absoluteUrlJazzGuestsBackup(), 
-                                   SaveEditedRecord.changeXmlRecordAndSaveFile);
+                                   SaveAdminEditedRecord.changeXmlRecordAndSaveFile);
    } // backupJazzGuests
 
     // Changes the record in the JazzGuests XML object and save JazzGuests.xml
@@ -1624,11 +1632,11 @@ class SaveEditedRecord
     //    getImageTitle, getImageText and getImageNames
     //    Call of JazzGuestsXml functions: setGuestYear, setGuestMonth, setGuestDay,
     //    setGuestBand, setGuestMusicians, setGuestHeader, setGuestText and setGuestNames 
-    // 4. Save the XML file with callback function SaveEditedRecord.unlockFiles
+    // 4. Save the XML file with callback function SaveAdminEditedRecord.unlockFiles
     //    Call of UtilServer.saveFileCallback
     static changeXmlRecordAndSaveFile()
     {
-        debugGuestbookAdmin("SaveEditedRecord.changeXmlRecordAndSaveFile Enter");
+        debugGuestbookAdmin("SaveAdminEditedRecord.changeXmlRecordAndSaveFile Enter");
 
         var registration_number = g_guestbook_data.getRegNumber();
 
@@ -1636,7 +1644,7 @@ class SaveEditedRecord
 
         if (record_number < 0)
         {
-            alert("saveEditedRecord.changeXmlRecordAndSaveFile getRecordNumberForRegistrationNumber failed for registration_number= " + registration_number);
+            alert("SaveAdminEditedRecord.changeXmlRecordAndSaveFile getRecordNumberForRegistrationNumber failed for registration_number= " + registration_number);
 
             return;
         }
@@ -1657,7 +1665,9 @@ class SaveEditedRecord
 
         g_guests_xml.setGuestNames(record_number, g_guestbook_data.getImageNamesEscaped());
 
-        // Not set by edit g_guests_xml.setGuestRemark(record_number, g_guestbook_data.getImageRemarkEscaped());
+        g_guests_xml.setGuestRemark(record_number, g_guestbook_data.getImageRemarkEscaped()); // Admin
+
+        g_guests_xml.setGuestPublish(record_number, g_guestbook_data.getPublish()); // Admin
 
         // Registered file name not changed g_guests_xml.setGuestFileName(record_number, g_guestbook_data.getFileName());
 
@@ -1669,41 +1679,41 @@ class SaveEditedRecord
 
         // g_guests_xml.setGuestAvatar(record_number, Not yet used ...
 
-        // Not allowed to change g_guests_xml.setGuestEmail(record_number, g_guestbook_data.getImageEmail());
+        g_guests_xml.setGuestEmail(record_number, g_guestbook_data.getImageEmail()); // Admin
 
         // g_guests_xml.setGuestTelephone(record_number, Not yet used ...
 
 
         UtilServer.saveFileCallback(GuestbookServer.absoluteUrlJazzGuests(), 
         GuestbookServer.getPrettyPrintContent(g_guests_xml), 
-        SaveEditedRecord.unlockFiles);
+        SaveAdminEditedRecord.unlockFiles);
 
     } // changeXmlRecordAndSaveFile
 
    // Unlock the file JazzGuests.xml 
     // (making it possible for other users and Guestbook functions to add, delete and
     //  change Guestbook data on the server)
-    // 1. Set unlock callback function to SaveEditedRecord.sendNotificationEmail
+    // 1. Set unlock callback function to SaveAdminEditedRecord.sendNotificationEmail
     // 2. Unlock. Call UtilLock.unlock
     static unlockFiles()
     {
-        debugGuestbookAdmin("SaveEditedRecord.unlockFiles Enter");
+        debugGuestbookAdmin("SaveAdminEditedRecord.unlockFiles Enter");
 
-        g_util_lock_object.setUnlockedCallbackFunctionName(SaveEditedRecord.sendNotificationEmail);
+        g_util_lock_object.setUnlockedCallbackFunctionName(SaveAdminEditedRecord.sendNotificationEmail);
 
         g_util_lock_object.unlock();
 
     } // unlockFiles
 
     // Send a notificatin email to the administrator
-    // Call of sendNoticationEmailToAdministrator. Callback function SaveEditedRecord.finish
+    // Call of sendNoticationEmailToAdministrator. Callback function SaveAdminEditedRecord.finish
     static sendNotificationEmail()
     {
-        debugGuestbookAdmin("SaveEditedRecord.sendNotificationEmail Enter");
+        debugGuestbookAdmin("SaveAdminEditedRecord.sendNotificationEmail Enter");
 
-        var email_case = 'last_edited';
+        var email_case = 'admin_edited'; // Admin
 
-        sendNoticationEmailToAdministrator(email_case, g_guestbook_data, SaveEditedRecord.finish);
+        sendNoticationEmailToAdministrator(email_case, g_guestbook_data, SaveAdminEditedRecord.finish);
 
     } // sendNotificationEmail
 
@@ -1714,13 +1724,13 @@ class SaveEditedRecord
     //    Call of GuestStr.TODO and alert
     static finish()
     {
-        debugGuestbookAdmin("SaveEditedRecord.finish Enter");
+        debugGuestbookAdmin("SaveAdminEditedRecord.finish Enter");
 
         GuestStorage.setGuestbookData(g_guestbook_data);
 
-        alert(GuestStr.guestbookEditedRecordIsSaved(g_guestbook_data.getImageNames()));
+        alert(GuestStr.guestbookAdminEditedRecordIsSaved(g_guestbook_data.getImageTitle())); // Admin
 
-        location.reload();
+        //QQQ location.reload(); // Admin
 
     } // finish
 
@@ -1728,7 +1738,7 @@ class SaveEditedRecord
     // Bebug output for the start situation
     static debugStart()
     {
-        debugGuestbookAdmin('SaveEditedRecord.debugStart ***************** Start **********************************');
+        debugGuestbookAdmin('SaveAdminEditedRecord.debugStart ***************** Start **********************************');
 
         debugGuestbookAdmin('User has edited a record and klicked save (on page 3)');
 
@@ -1776,13 +1786,13 @@ class SaveEditedRecord
 
         debugGuestbookAdmin('Data that shall be written to the XML file is in the GuestbookData object g_guestbook_data');
 
-        debugGuestbookAdmin('SaveEditedRecord.debugStart ***************** End ************************************');
+        debugGuestbookAdmin('SaveAdminEditedRecord.debugStart ***************** End ************************************');
 
         g_guestbook_data.debugOutput();
         
     } // debugStart
 
-} // saveEditedRecord
+} // SaveAdminEditedRecord
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -1793,46 +1803,6 @@ class SaveEditedRecord
 ///////////////////////// Start Get User Input ////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-/*QQQQQQ
-// TODO Implement in GuestbookCommon.js
-// Get and check the guestbook admin name
-// This is a program error message (and not a user error)
-function getGuestbookAdminName()
-{
-    var guestbook_admin_name = g_guestbook_admin_name;
-
-    if (!UtilString.twoOrMoreWordsInString(guestbook_admin_name))
-    {
-        alert("Error: Nicht Vorname und Nachname!");
-
-        return false;
-    }
-
-    // TODO This member shall be the edit record name an not the admin name
-    g_guestbook_data.m_names = guestbook_admin_name; 
-
-    return true;
-
-} // getGuestbookAdminName
-
-// Get and check the guestbook admin email
-function getGuestbookAdminEmail()
-{
-    var guestbook_email = g_guestbook_admin_email;
-
-    if (!UtilString.validEmailAddress(guestbook_email))
-    {
-        alert("E-Mail Adresse nicht gültig");
-
-        return false;
-    }
-
-    g_guestbook_data.m_email = guestbook_email; // TODO Replace with global variable
-
-    return true;
-
-} // getGuestbookAdminEmail
-QQQQ*/
 
 // Get the texts from the part three user input. Returns false if data not is OK
 function getCheckEditedGuestbookDataPartThree()
@@ -2059,6 +2029,10 @@ class AdminWindow
         if (this.m_active_window_index == 4) // Page Search
         {
             this.m_active_window_index = 1; // Page Select image
+        }
+        else if (this.m_active_window_index == 2) // Texte eingeben
+        {
+            this.m_active_window_index = 4; // Page search
         }
         else if (this.m_active_window_index < this.m_n_forward_max)
         {

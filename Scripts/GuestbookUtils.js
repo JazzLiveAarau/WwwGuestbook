@@ -1,5 +1,5 @@
 // File: GuestbookUtils.js
-// Date: 2025-04-15
+// Date: 2026-12-19
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -50,6 +50,8 @@ class GuestbookData
 
         this.m_reg_number = '';
 
+        this.m_publish = ""; // Admin
+
         this.m_random = null;
 
         // Generated code
@@ -85,23 +87,24 @@ class GuestbookData
     // Debug output of the data 
     debugOutput()
     {
-        debugGuestbookUpload('GuestbookData.debugOutput ***************** Start **********************************');
+        console.log('GuestbookData.debugOutput ***************** Start **********************************');
 
-        debugGuestbookUpload('m_names=      ' + this.m_names);
-        debugGuestbookUpload('m_email=      ' + this.m_email);
-        debugGuestbookUpload('m_title=      ' + this.m_title);
-        debugGuestbookUpload('m_text=       ' + this.m_text);
-        debugGuestbookUpload('m_remark=     ' + this.m_remark);
-        debugGuestbookUpload('m_band=       ' + this.m_band);
-        debugGuestbookUpload('m_musicians=  ' + this.m_musicians);
-        debugGuestbookUpload('m_year=       ' + this.m_year);
-        debugGuestbookUpload('m_month=      ' + this.m_month);
-        debugGuestbookUpload('m_day=        ' + this.m_day);
-        debugGuestbookUpload('m_image_file= ' + this.m_image_file);
-        debugGuestbookUpload('m_file_name=  ' + this.m_file_name);
-        debugGuestbookUpload('m_reg_number= ' + this.m_reg_number);
+        console.log('m_names=      ' + this.m_names);
+        console.log('m_email=      ' + this.m_email);
+        console.log('m_title=      ' + this.m_title);
+        console.log('m_text=       ' + this.m_text);
+        console.log('m_remark=     ' + this.m_remark);
+        console.log('m_band=       ' + this.m_band);
+        console.log('m_musicians=  ' + this.m_musicians);
+        console.log('m_year=       ' + this.m_year);
+        console.log('m_month=      ' + this.m_month);
+        console.log('m_day=        ' + this.m_day);
+        console.log('m_image_file= ' + this.m_image_file);
+        console.log('m_file_name=  ' + this.m_file_name);
+        console.log('m_reg_number= ' + this.m_reg_number);
+        console.log('m_publish=    ' + this.m_publish);
  
-        debugGuestbookUpload('GuestbookData.debugOutput ***************** End ************************************');
+        console.log('GuestbookData.debugOutput ***************** End ************************************');
 
     } // debugOutput
 
@@ -419,6 +422,20 @@ class GuestbookData
         return UtilXml.escapeString(this.m_remark);
         
     } // getImageRemarkEscaped
+
+    // Sets the publish flag
+    setPublish(i_musicians)
+    {
+        this.m_publish = i_musicians;
+
+    } // setPublish
+
+    // Returns the publish flag
+    getPublish()
+    {
+        return this.m_publish;
+        
+    } // getPublish
 
     // Generate random code
     setRandomCode()

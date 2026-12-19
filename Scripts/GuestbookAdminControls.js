@@ -515,7 +515,7 @@ function createForwardThreeButton()
 {
     g_admin_forward_three_button = new JazzButton('id_admin_button_forward_part_three', 'id_div_admin_button_forward_part_three');
 
-    g_admin_forward_three_button.setOnclickFunctionName("onClickSaveEditedRecordButton");
+    g_admin_forward_three_button.setOnclickFunctionName("onClickEditedRecordSaveButton");
 
     g_admin_forward_three_button.setCaption(GuestStr.captionButtonSave());
 
