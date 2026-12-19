@@ -303,7 +303,7 @@ function getDisplayJazzGuestRecordArray()
     g_display_guest_records = orderDisplayJazzGuestRecordArray(g_display_guest_records);
 
     debugGuestbookAdmin('getDisplayJazzGuestRecordArray g_display_guest_records:');
-    debugGuestbookAdmin(g_display_guest_records);
+    //debugGuestbookAdmin(g_display_guest_records);
 
     return g_display_guest_records;
 
@@ -874,23 +874,6 @@ function onClickOpenSearchRecordButton()
 
 } // onClickOpenSearchRecordButton
 
-// User clicked the delete record button
-function onClickDeleteRecordButton()
-{
-    alert("Delete record button clicked");
-
-    editRecordSetSelectedToFalse();
-
-    /* TODO Set publish to false, save XML and open Search page 
-    hideElementDivSearchRecordContainer();
-
-    displayElementDivAdminLogin();
-
-    g_admin_window.cancelContact();
-        */
-
-} // onClickDeleteRecordButton
-
 // User clicked the end sessionbutton
 function onClickEndSessionButton()
 {
@@ -981,6 +964,8 @@ function onClickRequestAdminCodeButton()
 //    Call of setControlsForSelectedRecord
 function onClickEditSelectedRecordButton()
 {
+    debugGuestbookAdmin("onClickEditSelectedRecordButton User clicked save edited record.");
+
     if (g_guestbook_admin_name.length == 0)
     {
         return;
@@ -1098,34 +1083,41 @@ function onClickBackThreeButton()
 
 } // onClickBackThreeButton
 
-// User clicked the forward three part three (texts input) button. i.e.
-// the user wants to save the data (finish the input of data)
-// Button is hidden in order to avoid double-click
+// Administrator clicked the forward three part three (texts input) button. i.e.
+// the user wants to save the data (finish editing the data)
+// 1. Get (to GuestbookData) and check the edited guestbook data for validity
+//  Call of getCheckEditedGuestbookDataPartThree
+// 2. Hide the forward three button to prevent double-click
+//    Call of hideElementDivAdminButtonForwardThree
+// 3. Save the edited record to XML file JazzGuests.xml
+//    Call of SaveAdminEditedRecord.start
+// 4. Change GUI: Hide save button, hide Texts page, display page Search record
+//    and set page header to Seach record
+//    Call of hideElementDivAdminButtonForwardThree, hideElementDivAdminTexts, 
+//    displayElementDivSearchRecordContainer and AdminWindow.forward
+// 5. Reset the edit record selection and initialize guestbook data
+//    Call of editRecordSetSelectedToFalse and GuestbookData.init
 function onClickEditedRecordSaveButton()
 {
+    debugGuestbookAdmin('onClickEditedRecordSaveButton Administrator clicked save record');
+
     if(!getCheckEditedGuestbookDataPartThree())
     {
         return;
     }
 
-    hideElementDivAdminButtonForwardThree();
-
-    debugGuestbookAdmin('onClickEditedRecordSaveButton User clicked save record');
-
     var b_edited_record_mode = getEditRecordMode();
 
-    if (b_edited_record_mode)
-    {  
-        SaveAdminEditedRecord.start();
-    }
-    else
+    if (!b_edited_record_mode) // TODO Remove this check once the application is guaranteed to always be in edit mode
     {
-        alert("onClickEditedRecordSaveButton: Error This application is always in edit mode");
+         alert("onClickEditedRecordSaveButton: Error This application is always in edit mode");
 
         return;
     }
 
-    editRecordSetSelectedToFalse();
+    SaveAdminEditedRecord.start();
+
+    hideElementDivAdminButtonForwardThree();
 
     hideElementDivAdminTexts();
 
@@ -1133,7 +1125,22 @@ function onClickEditedRecordSaveButton()
 
     g_admin_window.forward();
 
+    editRecordSetSelectedToFalse();
+
+    g_guestbook_data.init();
+
 } // onClickEditedRecordSaveButton
+
+// User clicked the delete record button
+function onClickDeleteRecordButton()
+{
+    debugGuestbookAdmin("onClickDeleteRecordButton User clickt delete. Publish flag is set to FALSE");
+
+    g_guestbook_data.setPublish("FALSE");
+
+    onClickEditedRecordSaveButton();
+
+} // onClickDeleteRecordButton
 
 // Set controls for edit of the last uploaded record
 // 1. Close the contact page (with the open button)
@@ -1189,6 +1196,10 @@ function setControlsForSelectedRecord()
     var text_area = g_guestbook_data.getImageText();
 
     g_text_textarea.setValue(text_area);
+
+    var remark_txt = g_guestbook_data.getImageRemark();
+
+    g_admin_remark_text_box.setValue(remark_txt);
 
     displayElementDivUploadContainerTwo();
 
@@ -1727,6 +1738,8 @@ class SaveAdminEditedRecord
         debugGuestbookAdmin("SaveAdminEditedRecord.finish Enter");
 
         GuestStorage.setGuestbookData(g_guestbook_data);
+
+         createAndSetGridListControl(); // TODO Add callback function
 
         alert(GuestStr.guestbookAdminEditedRecordIsSaved(g_guestbook_data.getImageTitle())); // Admin
 

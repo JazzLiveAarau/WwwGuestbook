@@ -143,15 +143,23 @@ function createAdminControls()
 
     createAdminNameDropdown();
 
+   createAndSetGridListControl();
+
+    modifyGuiForMobile();
+
+} // createAdminControls
+
+// Create and set the grid list control for displaying guest records
+function createAndSetGridListControl()
+{
     var b_desktop = false;
 
     var display_guest_array = getDisplayJazzGuestRecordArray();
 
     defineJazzGuestsGridListControl(display_guest_array, b_desktop);
 
-    modifyGuiForMobile();
+} // createAndSetGridListControl
 
-} // createAdminControls
 
 // Modify GUI for a smartphone
 function modifyGuiForMobile()
