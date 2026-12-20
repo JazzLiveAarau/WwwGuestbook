@@ -879,9 +879,7 @@ function onClickEndSessionButton()
 {
     debugGuestbookAdmin('onClickEndSessionButton User clicked the end session button');
 
-    alert("End session button clicked");
-
-    //TODO Implement end session functionality
+    window.close()
 
 } // onClickEndSessionButton
 
@@ -1737,9 +1735,9 @@ class SaveAdminEditedRecord
     {
         debugGuestbookAdmin("SaveAdminEditedRecord.finish Enter");
 
-        GuestStorage.setGuestbookData(g_guestbook_data);
+        //QQ GuestStorage.setGuestbookData(g_guestbook_data); // Admin
 
-         createAndSetGridListControl(); // TODO Add callback function
+         createAndSetGridListControl(); // TODO Add callback function Admin
 
         alert(GuestStr.guestbookAdminEditedRecordIsSaved(g_guestbook_data.getImageTitle())); // Admin
 

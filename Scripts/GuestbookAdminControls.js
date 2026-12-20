@@ -529,7 +529,7 @@ function createForwardThreeButton()
 
     g_admin_forward_three_button.setLabelText("");
 
-    g_admin_forward_three_button.setTitle(GuestStr.titleButtonSave());
+    g_admin_forward_three_button.setTitle(GuestStr.titleAdminButtonSave());
 
 } // createForwardThreeButton
 

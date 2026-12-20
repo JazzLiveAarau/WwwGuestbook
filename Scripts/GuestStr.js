@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-19
+// Date: 2026-12-20
 // Author: Gunnar Liden
 
 // File content
@@ -1076,7 +1076,9 @@ class GuestStr
     // Title (tooltip) for the the button delete record
     static titleButtonDeleteRecord()
     {
-        return 'Den gewählten Eintrag wird gelöscht beim Klicken auf diesen Button';
+        return 'Den gewählten Eintrag wird nicht länger veröffentlicht beim Klicken auf diesen Button'
+            + 'Der Beitrag ist aber immer noch in der XML Datei JazzGuestbook.xml'
+            + 'Löschen in der XML Datei kann nur manuell gemacht werden, d.h. nicht mit der Admin App';
 
     } // titleButtonDeleteRecord
 
@@ -1090,7 +1092,7 @@ class GuestStr
     // Title (tooltip) for the end session button
     static titleButtonEndSession()
     {
-        return 'Beendet die Admin Sitzung';
+        return 'Beendet diese Admin Gästebuch Applikation';
 
     } // titleButtonEndSession
 
@@ -1146,5 +1148,12 @@ class GuestStr
         return  ret_str;
 
     } // guestbookAdminEditedRecordIsSaved
+
+    // Title (tooltip) for the button save
+    static titleAdminButtonSave()
+    {
+        return 'XML Datei JazzGuests.xml aktualisieren für den geänderten Beitrag und zum Server hochladen';
+
+    } // titleAdminButtonSave
 
 } // GuestStr
