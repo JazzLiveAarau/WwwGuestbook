@@ -763,6 +763,8 @@ function onInputTextBoxAdminTitle()
 
     titel_text = titel_text.trim();
 
+    /*QQQQQQQQ
+
     if (titel_text.length > 0)
     {
         displayElementDivAdminButtonForwardThree()
@@ -771,10 +773,10 @@ function onInputTextBoxAdminTitle()
     {
         hideElementDivAdminButtonForwardThree();
     }
+        setImageTextContainer();
+    QQQQQQ*/
 
     g_guestbook_data.setImageTitle(titel_text);
-
-    setImageTextContainer();
 
 } // onInputTextBoxAdminTitle
 
@@ -784,7 +786,7 @@ function onInputTextTextArea()
 
     g_guestbook_data.setImageText(image_text);
 
-    setImageTextContainer();
+   //QQ setImageTextContainer();
 
 } // onInputTextTextArea
 
@@ -872,6 +874,17 @@ function getDayFromIsoDateString(i_iso_date_str)
     return ret_day;
 
 } // getDayFromIsoDateString
+
+// User input of text musician names textbox
+function onInputTextBoxMusicians()
+{
+    var musicians_txt = g_admin_musicians_text_box.getValue();
+
+    musicians_txt = musicians_txt.trim();
+
+    g_guestbook_data.setMusicians(musicians_txt);
+
+} // onInputTextBoxMusicians
 
 // Administrator clicked the information icon. Guestbook manual opens in a new tab
 function clickGuestbookInfo()
@@ -1059,7 +1072,7 @@ function onClickForwardTwoButton()
 
     displayElementDivAdminTexts();
 
-    setImageTextContainer();
+    //QQ setImageTextContainer();
 
     if (getEditRecordMode())
     {
@@ -1254,6 +1267,10 @@ function setControlsForSelectedRecord()
     var remark_txt = g_guestbook_data.getImageRemark();
 
     g_admin_remark_text_box.setValue(remark_txt);
+
+    var musicians_txt = g_guestbook_data.getMusicians();
+
+    g_admin_musicians_text_box.setValue(musicians_txt);
 
     displayElementDivUploadContainerTwo();
 
@@ -1627,12 +1644,17 @@ function getCheckEditedGuestbookDataPartThree()
 
     g_guestbook_data.setImageRemark(image_renark);
 
+    var musicians_txt = g_admin_musicians_text_box.getValue();	
+	
+    g_guestbook_data.setMusicians(musicians_txt);	
+	
     var debug_txt = "getCheckEditedGuestbookDataPartThree Retrieved and set data:" 
         + "\nNames: " + guestbook_names 
         + ",\nTitle: " + image_title
         + ",\nEmail: " + guestbook_email 
         + ",\nRemark: " + image_renark
-        + ",\nText: " + image_text;
+        + ",\nText: " + image_text
+        + ",\nMusicians: " + musicians_txt;
 
     // debugGuestbookAdmin(debug_txt);
 
@@ -1651,6 +1673,7 @@ function getCheckEditedGuestbookDataPartThree()
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Sets the image text container
+// TODO Remove since it is not used in the Admin application
 function setImageTextContainer()
 {
     var guest_year = g_guestbook_data.getYear();

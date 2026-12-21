@@ -41,13 +41,6 @@ class GuestbookData
         this.m_month = "";
 
         this.m_day = "";
-
-        // Added for the problem with the Admin application date handling
-       this.m_admin_year = "";
-
-        this.m_admin_month = "";
-
-        this.m_admin_day = "";
         
         // Uploaded image relative name (URL)
         this.m_image_file = '';

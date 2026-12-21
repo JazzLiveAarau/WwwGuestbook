@@ -1156,4 +1156,18 @@ class GuestStr
 
     } // titleAdminButtonSave
 
+    // Label for the textbox musician names
+    static labelTextBoxMusicians()
+    {
+        return 'Musiker';
+
+    } // labelTextBoxMusicians
+
+    // Title (tooltip) for the textbox musician names
+    static titleTextBoxMusicians()
+    {
+        return 'Musiker Namen gerne mit Komma trennen';
+
+    } // titleTextBoxMusicians
+
 } // GuestStr

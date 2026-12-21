@@ -85,6 +85,8 @@ var g_record_email_text_box = null;
 // Textbox last uploaded record
 var g_search_string_text_box = null;
 
+// Textbox musician names
+var g_admin_musicians_text_box = null;
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Global Parameters ///////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -97,8 +99,6 @@ var g_search_string_text_box = null;
 function createAdminControls()
 {
     createTextImageContainer();
-
-    //QQQQ createTextBoxAdminNames();
 
     createTextBoxAdminEmail();
 
@@ -126,8 +126,6 @@ function createAdminControls()
 
     createConcertPublishDatePickerControl();
 
-    //QQQQ createAdminConcertDropdown();
-
     createTextBoxAdminTitle();
 
     createTextTextArea();
@@ -148,7 +146,9 @@ function createAdminControls()
 
     createAdminNameDropdown();
 
-   createAndSetGridListControl();
+    createAndSetGridListControl();
+
+    createTextBoxMusicians();
 
     modifyGuiForMobile();
 
@@ -557,53 +557,6 @@ function createConcertPublishDatePickerControl()
   
 } // createConcertPublishDatePickerControl
 
-/* QQQQQQQQQQ
-// TODO Move to JazzGuestAdminCommon.js
-// Creates the upload concert dropdown control.
-// The control lets the user select a concert for the image that shall be uploaded.
-// This means that the concert must have been played, i.e. the date is passed
-// Before a new season has started, i.e. from april to the first concert in october,
-// there will be no concerts to select. For this case the control will not be created.
-function createAdminConcertDropdown()
-{
-    // The day of the concert the concert will be in the array
-    var n_days = 0; 
-
-    var concert_array = g_season_xml.bandNamePassedDateArray(n_days);
-
-    if (concert_array.length == 0)
-    {
-        // The first concert of the season has not yet taken place
-        // This control will not be created and the div will be hidden
-        hideElementDivAdminTextsConcert()
-
-        return;
-    }
-
-    // TODO Not the right id
-    g_admin_concert_drop_down = new JazzDropdown('id_admin_texts_concert', getIdDivAdminTextsConcert());
-
-    var max_n_chars = 40;
-    concert_array = limitStringLengthOfArray(concert_array, max_n_chars);
-
-    g_admin_concert_drop_down.setAppendString(GuestStr.appendDropdownConcert());
-
-    g_admin_concert_drop_down.setNameArray(concert_array);
-
-    g_admin_concert_drop_down.setOnchangeFunctionName("eventSelectAdminConcertDropDown");
-
-    g_admin_concert_drop_down.setLabelText(GuestStr.labelDropdownConcert());
-
-    g_admin_concert_drop_down.setLabelTextPositionAbove();
-
-    g_admin_concert_drop_down.setTitle(GuestStr.titleDropdownConcert());
-
-    g_admin_concert_drop_down.setSelectOptionNumber(concert_array.length + 1);
-
-} // createAdminConcertDropdown
-
-QQQQ */
-
 // TODO Move to JazzGuestUtils.js
 // Limit the string length in an array
 function limitStringLengthOfArray(i_array, i_max_n_chars)
@@ -896,6 +849,27 @@ function defineJazzGuestsGridListControl(i_display_guest_array, i_b_desktop)
     getElementDivJazzGuestsGridListContainer().innerHTML = g_jazz_guests_grid_list_obj.getHtmlString();
 
 } // defineJazzGuestsGridListControl
+
+// Create the musician names text box
+function createTextBoxMusicians()
+{
+    g_admin_musicians_text_box = new JazzTextBox("id_textbox_musicians", 'id_div_textbox_musicians');
+
+    g_admin_musicians_text_box.setLabelText(GuestStr.labelTextBoxMusicians());
+
+    g_admin_musicians_text_box.setLabelTextPositionAbove();
+
+    g_admin_musicians_text_box.setSize("39");
+
+    g_admin_musicians_text_box.setValue("");
+
+    g_admin_musicians_text_box.setOninputFunctionName("onInputTextBoxMusicians")
+
+    g_admin_musicians_text_box.setReadOnlyFlag(false);
+
+    g_admin_musicians_text_box.setTitle(GuestStr.titleTextBoxMusicians());
+
+} // createTextBoxMusicians
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Create Controls /////////////////////////////////////////////
