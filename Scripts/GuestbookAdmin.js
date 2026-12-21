@@ -1120,8 +1120,6 @@ function onClickBackThreeButton()
 //    and set page header to Seach record
 //    Call of hideElementDivAdminButtonForwardThree, hideElementDivAdminTexts, 
 //    displayElementDivSearchRecordContainer and AdminWindow.forward
-// 5. Reset the edit record selection and initialize guestbook data
-//    Call of editRecordSetSelectedToFalse and GuestbookData.init
 function onClickEditedRecordSaveButton()
 {
     debugGuestbookAdmin('onClickEditedRecordSaveButton Administrator clicked save record');
@@ -1153,6 +1151,30 @@ function onClickEditedRecordSaveButton()
     g_admin_window.forward();
 
 } // onClickEditedRecordSaveButton
+
+// Callback function for claaa SaveAdminEditedRecord: Edited record has been saved on the server
+// 1. Update the GridList control. The record in the XML file JazzGuests.xml may no longer be published
+//    Call of createAndSetGridListControl
+// 2. Reset the edit record selection and initialize guestbook data
+//    Call of editRecordSetSelectedToFalse and GuestbookData.init and g_upload_image_object.init
+// 3. Reset the upload state. Set member variable m_n_uploaded_images to zero
+//    ( variable m_n_uploaded_images is used to determine if the user has uploaded a new image)
+//    Call of g_upload_image_object.init
+// 4. Popup message to the used that the changed record has been saved
+//    Call of GuestStr.guestbookAdminEditedRecordIsSaved and alert
+function callbackSaveAdminEditedRecordFinish()
+{
+	createAndSetGridListControl(); 
+	 
+	editRecordSetSelectedToFalse();
+
+	g_guestbook_data.init();
+
+	g_upload_image_object.init(); // Sets the m_n_uploaded_images property to zero, resetting the upload state
+
+	alert(GuestStr.guestbookAdminEditedRecordIsSaved(g_guestbook_data.getImageTitle())); 
+		
+ } // callbackSaveAdminEditedRecordFinish
 
 // User clicked the delete record button
 function onClickDeleteRecordButton()
@@ -1492,18 +1514,9 @@ class SaveAdminEditedRecord
         debugGuestbookAdmin("SaveAdminEditedRecord.finish Enter");
 
         //QQ GuestStorage.setGuestbookData(g_guestbook_data); // Admin
-
-         createAndSetGridListControl(); // TODO Add callback function Admin
-
-        editRecordSetSelectedToFalse();
-
-        g_guestbook_data.init();
-
-        g_upload_image_object.init(); // Sets the m_n_uploaded_images property to zero, resetting the upload state
-
-        alert(GuestStr.guestbookAdminEditedRecordIsSaved(g_guestbook_data.getImageTitle())); // Admin
-
         //QQQ location.reload(); // Admin
+
+        callbackSaveAdminEditedRecordFinish(); // Admin
 
     } // finish
 
