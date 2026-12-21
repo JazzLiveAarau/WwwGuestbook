@@ -1,5 +1,5 @@
 // File: GuestbookUtils.js
-// Date: 2026-12-19
+// Date: 2026-12-21
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -42,6 +42,13 @@ class GuestbookData
 
         this.m_day = "";
 
+        // Added for the problem with the Admin application date handling
+       this.m_admin_year = "";
+
+        this.m_admin_month = "";
+
+        this.m_admin_day = "";
+        
         // Uploaded image relative name (URL)
         this.m_image_file = '';
 
@@ -60,13 +67,6 @@ class GuestbookData
         this.m_random_three = "";
         this.m_random_four = "";
         this.m_random_five = "";
-
-        // Input code from user (guest)
-        this.m_input_one = "";
-        this.m_input_two = "";
-        this.m_input_three = "";
-        this.m_input_four = "";
-        this.m_input_five = "";
 
         // Callback function after execution of AppendBothXml
         this.m_append_both_callback = null;
@@ -107,6 +107,13 @@ class GuestbookData
         console.log('GuestbookData.debugOutput ***************** End ************************************');
 
     } // debugOutput
+
+    // Debug: Get the date in the format YYYY-MM-DD
+    getDate()
+    {
+        return this.m_year + '-' + this.m_month + '-' + this.m_day;
+
+    } // getDate
 
     // Initialization
     init()
@@ -185,6 +192,8 @@ class GuestbookData
         this.m_month = (current_date.getMonth() + 1).toString();
 
         this.m_day = current_date.getDate().toString();
+
+        console.log('GuestBookData.setCurrentDate ' + this.m_year + '-' + this.m_month + '-' + this.m_day);
 
     } // setCurrentDate
 

@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-12-18
+// Date: 2026-12-20
 // Authors: Gunnar Lidén
 
 // Content
@@ -52,7 +52,10 @@ var g_admin_back_three_button = null;
 // The forward three button (Send/Save)
 var g_admin_forward_three_button = null;
 
-// The upload concert dropdown control
+// The text box for the concert/publish date picker
+var g_date_text_box = null;
+
+// The admin concert dropdown control
 var g_admin_concert_drop_down = null;
 
 // Textbox upload title
@@ -121,7 +124,9 @@ function createAdminControls()
 
     createForwardThreeButton();
 
-    createAdminConcertDropdown();
+    createConcertPublishDatePickerControl();
+
+    //QQQQ createAdminConcertDropdown();
 
     createTextBoxAdminTitle();
 
@@ -533,6 +538,26 @@ function createForwardThreeButton()
 
 } // createForwardThreeButton
 
+// Create the concert/publish date control
+function createConcertPublishDatePickerControl()
+{
+    g_date_text_box = new JazzDatePicker('id_concert_publish_date', 'id_div_concert_publish_date');
+
+    g_date_text_box.setLabelText("Datum");
+
+    g_date_text_box.setSize("7");
+
+    g_date_text_box.setLabelTextPositionAbove();
+
+    g_date_text_box.setTitle("Datum für ein Konzert oder Hochladen-Datum.");
+
+    g_date_text_box.setOnchangeFunctionName("eventAdministratorSelectedDate");
+
+    g_date_text_box.startDatePicker();
+  
+} // createConcertPublishDatePickerControl
+
+/* QQQQQQQQQQ
 // TODO Move to JazzGuestAdminCommon.js
 // Creates the upload concert dropdown control.
 // The control lets the user select a concert for the image that shall be uploaded.
@@ -576,6 +601,8 @@ function createAdminConcertDropdown()
     g_admin_concert_drop_down.setSelectOptionNumber(concert_array.length + 1);
 
 } // createAdminConcertDropdown
+
+QQQQ */
 
 // TODO Move to JazzGuestUtils.js
 // Limit the string length in an array

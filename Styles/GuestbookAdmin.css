@@ -1,5 +1,5 @@
 /* 
-File: GuestbookAdmin.css Date: 2026-12-17
+File: GuestbookAdmin.css Date: 2026-12-20
 
 Author: Gunnar Liden
 
@@ -366,6 +366,18 @@ button
     margin-top: 10px;
     margin-bottom: 5px;
     width: 110px;
+}
+
+.cl_div_concert_publish_date
+{
+    margin-top: 10px;
+    clear: both;
+}
+
+.cl_div_textbox_concert_musicians
+{
+    margin-top: 10px;
+    clear: both;
 }
 
 .cl_div_admin_texts_concert

@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-19
+// Date: 2026-12-20
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -756,64 +756,6 @@ function onClickGridListGuestRecord(i_record_index)
 ///////////////////////// Start GUI Event Functions ///////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// User selected a concert
-function eventSelectAdminConcertDropDown()
-{
-    var selected_concert_option_number = g_admin_concert_drop_down.getSelectOptionNumber();
-
-    // Append is 'No concert' here
-    var b_append = g_admin_concert_drop_down.selectedOptionNumberIsAppendItem(selected_concert_option_number);
-
-    if (b_append)
-    {
-        g_guestbook_data.setCurrentDate();
-
-        g_guestbook_data.setBand('');
-
-        g_guestbook_data.setMusicians('');
-
-        return;
-    }
-
-    var concert_number = parseInt(selected_concert_option_number);
-
-    var band_name = g_season_xml.getBandName(concert_number);
-
-    var concert_year = g_season_xml.getYear(concert_number);
-
-    var concert_month = g_season_xml.getMonth(concert_number);
-
-    var concert_day = g_season_xml.getDay(concert_number);
-
-    var n_musicians = g_season_xml.getNumberOfMusicians(concert_number);
-
-    var musicians_str = '';
-
-    for (var musician_number=1; musician_number <= n_musicians; musician_number++)
-    {
-        var musician_name = g_season_xml.getMusicianName(concert_number, musician_number);
-
-        musicians_str = musicians_str + musician_name;
-
-        if (musician_number < n_musicians)
-        {
-            musicians_str = musicians_str + ', ';
-        }
-
-    }
-
-    g_guestbook_data.setBand(band_name);
-
-    g_guestbook_data.setMusicians(musicians_str);
-
-    g_guestbook_data.setYear(concert_year);
-
-    g_guestbook_data.setMonth(concert_month);
-
-    g_guestbook_data.setDay(concert_day);
-
-} // eventSelectAdminConcertDropDown
-
 // User input of text in the title textbox
 function onInputTextBoxAdminTitle()
 {
@@ -845,6 +787,91 @@ function onInputTextTextArea()
     setImageTextContainer();
 
 } // onInputTextTextArea
+
+// Event function when the administrator changed the concert/publish date
+function eventAdministratorSelectedDate()
+{
+    debugGuestbookAdmin('eventAdministratorSelectedDate Enter');
+
+    setGuestBookDataDateFromControl();
+
+} // eventAdministratorSelectedDate
+
+function setGuestBookDataDateFromControl() 
+{
+    var date_str = g_date_text_box.getValue();
+
+    debugGuestbookAdmin('setGuestBookDataDateFromControl Date selected = ' + date_str);
+
+    var year_str = getYearFromIsoDateString(date_str);
+
+    var month_str = getMonthFromIsoDateString(date_str);
+
+    var day_str = getDayFromIsoDateString(date_str);
+
+    g_guestbook_data.setYear(year_str);
+
+    g_guestbook_data.setMonth(month_str);
+
+    g_guestbook_data.setDay(day_str);
+
+    var debug_txt = "setGuestBookDataDateFromControl Retrieved and set data:" 
+        + ",\year_str: " + year_str 
+        + ",\month_str: " + month_str
+        + ",\day_str: " + day_str;
+
+    // debugGuestbookAdmin(debug_txt);
+
+    debugGuestbookAdmin("setGuestBookDataDateFromControl Date: " + g_guestbook_data.getDate());
+
+} // setGuestBookDataDateFromControl
+
+// Returns the year from an iso-date string
+function getYearFromIsoDateString(i_iso_date_str)
+{
+    var ret_year = '';
+
+    ret_year = i_iso_date_str.substring(0, 4);
+    
+    return ret_year;
+
+} // getYearFromIsoDateString
+
+// Returns the month from an iso-date string
+function getMonthFromIsoDateString(i_iso_date_str)
+{
+    var ret_month = '';
+
+    ret_month = i_iso_date_str.substring(5, 7);
+
+    var first_char = ret_month.substring(0,1);
+
+    if (first_char == '0')
+    {
+      ret_month = ret_month.substring(1);
+    }
+
+    return ret_month;
+
+} // getMonthFromIsoDateString
+
+// Returns the day from an iso-date string
+function getDayFromIsoDateString(i_iso_date_str)
+{
+    var ret_day = '';
+
+    ret_day = i_iso_date_str.substring(8);
+
+    var first_char = ret_day.substring(0,1);
+
+    if (first_char == '0')
+    {
+      ret_day = ret_day.substring(1);
+    }
+
+    return ret_day;
+
+} // getDayFromIsoDateString
 
 // Administrator clicked the information icon. Guestbook manual opens in a new tab
 function clickGuestbookInfo()
@@ -1099,6 +1126,8 @@ function onClickEditedRecordSaveButton()
 {
     debugGuestbookAdmin('onClickEditedRecordSaveButton Administrator clicked save record');
 
+    debugGuestbookAdmin("onClickEditedRecordSaveButton(1) Date: " + g_guestbook_data.getDate());
+
     if(!getCheckEditedGuestbookDataPartThree())
     {
         return;
@@ -1122,10 +1151,6 @@ function onClickEditedRecordSaveButton()
     displayElementDivSearchRecordContainer();
 
     g_admin_window.forward();
-
-    editRecordSetSelectedToFalse();
-
-    g_guestbook_data.init();
 
 } // onClickEditedRecordSaveButton
 
@@ -1186,6 +1211,15 @@ function setControlsForSelectedRecord()
     var guest_email = g_guestbook_data.getImageEmail();
 
     g_record_email_text_box.setValue(guest_email);
+
+    var year_str = g_guestbook_data.getYear();
+    var month_str = g_guestbook_data.getMonth();
+    var day_str = g_guestbook_data.getDay();
+
+    var date_iso_str = UtilDate.getIsoDateString(year_str, month_str, day_str);
+
+    g_date_text_box.setValue(date_iso_str);
+
 
     var header_txt = g_guestbook_data.getImageTitle();
 
@@ -1278,284 +1312,6 @@ function callbackAppendBothXml()
 
 } // callbackAppendBothXml
 
-/* QQQQQQQ Only use by GuestbookUpdate. htm START 
-// The class AppendBothXml appends a new record to both XML files JazzGuestsUploaded.xml
-// and JazzGuests.xml. Input data is the global variable g_guestbook_data and the
-// name of the function that shall be called when all steps are executed
-class AppendBothXml
-{
-    // Start function that backups the file JazzGuestsUploaded.xml and calls the next
-    // function appendXmlUserInputData
-    static start(i_append_both_callback)
-    {
-        g_guestbook_data.setAppendBothXmlCallback(i_append_both_callback);
-
-        var user_email = g_guestbook_data.getImageEmail();
-
-        g_util_lock_object.setUserEmail(user_email);
-
-        g_util_lock_object.setLockedCallbackFunctionName(AppendBothXml.reloadJazzGuestsObject);
-
-        g_util_lock_object.lock();
-
-    } // start
-
-    // Reloads the JazzGuests.xml object
-    static reloadJazzGuestsObject()
-    {
-        reloadJazzGuestXmlObject(AppendBothXml.reloadJazzGuestsUploadedObject);
-
-    } // reloadJazzGuestsObject
-
-    // Reloads the JazzGuestsUploaded.xml object
-    static reloadJazzGuestsUploadedObject()
-    {
-        reloadJazzGuestUploadedXmlObject(AppendBothXml.backupJazzGuestsUploaded);
-
-    } // reloadJazzGuestsUploadedObject
-
-    // Make a backup of JazzGuestsUploaded.xml
-    static backupJazzGuestsUploaded()
-    {
-        UtilServer.copyFileCallback(GuestbookServer.absoluteUrlJazzGuestsUploaded(), 
-                                    GuestbookServer.absoluteUrlJazzGuestsUploadedBackup(), 
-                                    AppendBothXml.appendXmlUserInputData);
-
-    } // backupJazzGuestsUploaded
-
-    // Appends a new record, sets it with g_guestbook_data and saves JazzGuestsUploaded.xml.
-    // The next function to be called is sendNotificationEmail
-    static appendXmlUserInputData()
-    {
-        debugGuestbookAdmin('AppendBothXml.appendUploaded Enter');
-
-        var b_upload_also_to_homepage = true;
-    
-        g_guests_uploaded_xml.appendGuestNode();
-    
-        var n_records = g_guests_uploaded_xml.getNumberOfGuestRecords();
-
-        g_guestbook_data.setUploadedXmlNewRecordNumber(n_records);
-    
-        debugGuestbookAdmin('Record appended to JazzGuestsUploaded.xml. Number of records is ' + n_records.toString());
-    
-        var escaped_data = '';
-    
-        g_guests_uploaded_xml.setGuestYear(n_records, g_guestbook_data.getYear());
-    
-        g_guests_uploaded_xml.setGuestMonth(n_records, g_guestbook_data.getMonth());
-    
-        g_guests_uploaded_xml.setGuestDay(n_records, g_guestbook_data.getDay());
-
-        g_guests_uploaded_xml.setGuestBand(n_records, g_guestbook_data.getBandEscaped());  
-    
-        g_guests_uploaded_xml.setGuestMusicians(n_records, g_guestbook_data.getMusiciansEscaped());
-    
-        g_guests_uploaded_xml.setGuestHeader(n_records, g_guestbook_data.getImageTitleEscaped());
-    
-        g_guests_uploaded_xml.setGuestText(n_records,  g_guestbook_data.getImageTextEscaped());
-    
-        g_guests_uploaded_xml.setGuestNames(n_records, g_guestbook_data.getImageNamesEscaped());
-    
-        g_guests_uploaded_xml.setGuestRemark(n_records, g_guestbook_data.getImageRemarkEscaped());
-    
-        g_guests_uploaded_xml.setGuestFileName(n_records, g_guestbook_data.getImageFile());
-    
-        g_guests_uploaded_xml.setGuestFileType(n_records, 'IMG');
-    
-        // Not used here g_guests_uploaded_xml.JazzGuestAvatar(n_records, '');
-    
-        g_guests_uploaded_xml.setGuestEmail(n_records, g_guestbook_data.getImageEmail());
-    
-        // Not used here g_guests_uploaded_xml.setGuestTelephone(n_records, '');
-    
-        if (b_upload_also_to_homepage)
-        {
-            g_guests_uploaded_xml.setGuestStatusUploadedByGuestToHomepage(n_records);
-        }
-        else
-        {
-            g_guests_uploaded_xml.setGuestStatusPendingRecordInUpdate(n_records);
-        }
-    
-        g_guests_uploaded_xml.setGuestPublishBool(n_records, true);
-    
-        g_guests_uploaded_xml.setGuestRegNumber(n_records, 'Will be set when moved to JazzGuests.xml');
-    
-        debugGuestbookAdmin('AppendBothXml.appendUploaded All members set. Status= ' + g_guests_uploaded_xml.getGuestStatus(n_records));
-
-        UtilServer.saveFileCallback(GuestbookServer.absoluteUrlJazzGuestsUploaded(), 
-                                    GuestbookServer.getPrettyPrintContent(g_guests_uploaded_xml), 
-                                    AppendBothXml.backupJazzGuests);
-    
-    } // appendXmlUserInputData
-
-    // Make a backup of JazzGuests.xml and call AppendBothXml.constructImageFileNameAndCopy
-    static backupJazzGuests()
-    {
-        UtilServer.copyFileCallback(GuestbookServer.absoluteUrlJazzGuests(), 
-                                    GuestbookServer.absoluteUrlJazzGuestsBackup(), 
-                                    AppendBothXml.constructImageFileNameAndCopy);
-    }
-
-    // Construct the name of the image file for the registered record of JazzGuests.xml
-    static constructImageFileNameAndCopy()
-    {
-        var record_uploaded_number = g_guestbook_data.getUploadedXmlNewRecordNumber();
-
-        var next_reg_number_int = g_guests_xml.getNextRegNumberInt();
-
-        g_guestbook_data.setXmlNewRegisterNumber(next_reg_number_int);
-
-        var next_reg_number_str = 'REG' + UtilDate.getFormattedThousandNumber(next_reg_number_int);
-
-        var guest_year = g_guests_uploaded_xml.getGuestYear(record_uploaded_number);
-
-        var guest_month = g_guests_uploaded_xml.getGuestMonth(record_uploaded_number);
-
-        var guest_day = g_guests_uploaded_xml.getGuestDay(record_uploaded_number);
-
-        var date_str = 'd' + UtilDate.getYyyyMmDdDateString(guest_year, guest_month, guest_day);
-
-        var uploaded_file_name = g_guests_uploaded_xml.getGuestFileName(record_uploaded_number);
-
-        var file_ext = UtilServer.getFileExtension(uploaded_file_name);
-
-        var output_image_file_name = GuestbookServer.getJazzGuestsDirUrl() + date_str + '_' + next_reg_number_str + file_ext;
-
-        var uploaded_file_name = g_guests_uploaded_xml.getGuestFileName(record_uploaded_number);
-
-        var name_no_path = UtilServer.getFileName(uploaded_file_name);
-    
-        var input_image_file_name = GuestbookServer.getUploadedXmlDirUrl() + name_no_path;
-    
-        var length_homepage = GuestbookServer.getHomepageUrl().length;
-    
-        var rel_output_file_name= output_image_file_name.substring(length_homepage);
-    
-        debugGuestbookAdmin('AppendBothXml.constructImageFileNameAndCopy Image input name =    ' + input_image_file_name);
-    
-        debugGuestbookAdmin('AppendBothXml.constructImageFileNameAndCopy Image output name =   ' + output_image_file_name);
-    
-        debugGuestbookAdmin('AppendBothXml.constructImageFileNameAndCopy Image relative name = ' + rel_output_file_name);
-    
-        // Please not that this relative path will be stored in the XML JazzGuests.xml
-        g_guestbook_data.setXmlNewRegisterImageFileName(rel_output_file_name);
-
-        UtilServer.copyFileCallback(input_image_file_name, output_image_file_name, AppendBothXml.appendXmlUploadedData);
-
-    } // constructImageFileNameAndCopy
-
-    // Appends the new record and saves JazzGuests.xml. 
-    // Input data is from JazzGuestsUploaded.xml
-    // The next function to be called is sendNotificationEmail
-    static appendXmlUploadedData()
-    {
-        g_guests_xml.appendGuestNode();
-
-        var n_records = g_guests_xml.getNumberOfGuestRecords();
-
-        debugGuestbookAdmin('AppendBothXml.appendXmlUploadedData Record was added to JazzGuests.xml. Number of records= ' + n_records.toString());
-
-        // TODO var b_case_admin = false;
-
-        var b_case_admin = true;
-
-        var record_uploaded_number = g_guestbook_data.getUploadedXmlNewRecordNumber();
-
-        g_guests_xml.setGuestYear(n_records, g_guests_uploaded_xml.getGuestYear(record_uploaded_number));
-
-        g_guests_xml.setGuestMonth(n_records, g_guests_uploaded_xml.getGuestMonth(record_uploaded_number));
-
-        g_guests_xml.setGuestDay(n_records, g_guests_uploaded_xml.getGuestDay(record_uploaded_number));
-
-        g_guests_xml.setGuestBand(n_records, g_guests_uploaded_xml.getGuestBand(record_uploaded_number));
-
-        g_guests_xml.setGuestMusicians(n_records, g_guests_uploaded_xml.getGuestMusicians(record_uploaded_number));
-
-        g_guests_xml.setGuestHeader(n_records, g_guests_uploaded_xml.getGuestHeader(record_uploaded_number));
-
-        g_guests_xml.setGuestText(n_records, g_guests_uploaded_xml.getGuestText(record_uploaded_number));
-
-        g_guests_xml.setGuestNames(n_records, g_guests_uploaded_xml.getGuestNames(record_uploaded_number));
-
-        g_guests_xml.setGuestRemark(n_records, g_guests_uploaded_xml.getGuestRemark(record_uploaded_number));
-
-        g_guests_xml.setGuestFileName(n_records, g_guestbook_data.getXmlNewRegisterImageFileName());
-
-        g_guests_xml.setGuestFileType(n_records, g_guests_uploaded_xml.getGuestFileType(record_uploaded_number));
-
-        g_guests_xml.setGuestAvatar(n_records, g_guests_uploaded_xml.getGuestAvatar(record_uploaded_number));
-
-        g_guests_xml.setGuestEmail(n_records, g_guests_uploaded_xml.getGuestEmail(record_uploaded_number));
-
-        g_guests_xml.setGuestTelephone(n_records, g_guests_uploaded_xml.getGuestTelephone(record_uploaded_number));
-
-        if (b_case_admin)
-        {
-            g_guests_xml.setGuestStatusAddedOrCheckedByAdmin(n_records);
-            // 20241006 g_guests_xml.setGuestStatusTestAddedOrCheckedByAdmin(n_records);
-        }
-        else
-        {
-            g_guests_xml.setGuestStatusUploadedByGuestToHomepage(n_records);
-
-        }
-
-        debugGuestbookAdmin('AppendBothXml.appendSetSaveGuestbookData Record status set to: ' + g_guests_xml.getGuestStatus(n_records));
-
-        g_guests_xml.setGuestPublishBool(n_records, true);
-
-        g_guests_xml.setGuestRegNumberInt(n_records, g_guestbook_data.getXmlNewRegisterNumber());
-
-        AppendBothXml.setGuestbookDataFileNameRegNumber(n_records);
-
-        debugGuestbookAdmin('AppendBothXml.appendXmlUploadedData Record appended to JazzGuests.xlm object. Record ' 
-                            + g_guestbook_data.getXmlNewRegisterNumber().toString());
-
-        UtilServer.saveFileCallback(GuestbookServer.absoluteUrlJazzGuests(), 
-        GuestbookServer.getPrettyPrintContent(g_guests_xml), 
-        AppendBothXml.unlockFiles);
-
-    } // appendXmlUploadedData
-
-    // Unlock the files JazzGuests.xml and JazzGuestsUploaded.xml
-    // (making it possible for other users and Guestbook functions to add, delete and
-    //  change Guestbook data on the server)
-    static unlockFiles()
-    {
-        g_util_lock_object.setUnlockedCallbackFunctionName(AppendBothXml.sendNotificationEmail);
-
-        g_util_lock_object.unlock();
-
-    } // unlockFiles
-
-    // Notify the user and send notication email to the administrator
-    static sendNotificationEmail()
-    {
-        alert(GuestStr.guestbookRecordIsUploaded(g_guestbook_data.getImageNames()));
-
-        GuestStorage.setGuestbookData(g_guestbook_data);
-
-        var email_case = 'new_uploaded';
-
-        sendNoticationEmailToAdministrator(email_case, g_guestbook_data, g_guestbook_data.getAppendBothXmlCallback());
-
-    } // sendNotificationEmail
-
-    // Set registered file name and reg number in object GuestbookData (g_guestbook_data)
-    static setGuestbookDataFileNameRegNumber(i_record_number)
-    {
-        g_guestbook_data.setFileName(g_guests_xml.getGuestFileName(i_record_number));
-
-        g_guestbook_data.setRegNumber(g_guests_xml.getGuestRegNumber(i_record_number));
-
-    } // setGuestbookDataFileNameRegNumber
-
-} // AppendBothXml
-
-QQQQQQQ Only use by GuestbookUpdate. htm START */
-
 // TODO Move to GuestbookCommon.js
 // Save after editing a record
 class SaveAdminEditedRecord
@@ -1567,9 +1323,9 @@ class SaveAdminEditedRecord
     //    Call of UtilLock functionns setUserEmail, setLockedCallbackFunctionName and lock
     static start()
     {
-        SaveAdminEditedRecord.debugStart();
-
         debugGuestbookAdmin("SaveAdminEditedRecord.start Enter");
+
+        SaveAdminEditedRecord.debugStart();
 
         var user_email = g_guestbook_admin_email;
 
@@ -1603,7 +1359,7 @@ class SaveAdminEditedRecord
         }
         else
         {
-            debugGuestbookAdmin("SaveAdminEditedRecord.copyNewImageFile User did not upload a new window. Call reloadJazzGuestsObject direct");
+            debugGuestbookAdmin("SaveAdminEditedRecord.copyNewImageFile User did not upload a new image . Call reloadJazzGuestsObject direct");
 
             SaveAdminEditedRecord.reloadJazzGuestsObject();
         }
@@ -1739,6 +1495,12 @@ class SaveAdminEditedRecord
 
          createAndSetGridListControl(); // TODO Add callback function Admin
 
+        editRecordSetSelectedToFalse();
+
+        g_guestbook_data.init();
+
+        g_upload_image_object.init(); // Sets the m_n_uploaded_images property to zero, resetting the upload state
+
         alert(GuestStr.guestbookAdminEditedRecordIsSaved(g_guestbook_data.getImageTitle())); // Admin
 
         //QQQ location.reload(); // Admin
@@ -1783,6 +1545,8 @@ class SaveAdminEditedRecord
         debugGuestbookAdmin('The name of the uploaded file in the directory JazzGuests/Uploaded is ');
         debugGuestbookAdmin(image_file);
 
+        debugGuestbookAdmin("Date: " + g_guestbook_data.getDate());
+
         if (!b_user_uploaded_new_image)
         {
             debugGuestbookAdmin('The user did not upload a new image:');
@@ -1815,7 +1579,8 @@ class SaveAdminEditedRecord
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 
-// Get the texts from the part three user input. Returns false if data not is OK
+// Get the texts from the part three user input (Texts page). 
+// Returns false if data not is OK
 function getCheckEditedGuestbookDataPartThree()
 {
     var image_title = g_admin_title_text_box.getValue();
@@ -1843,6 +1608,8 @@ function getCheckEditedGuestbookDataPartThree()
 
     g_guestbook_data.setImageEmail(guestbook_email);
 
+    setGuestBookDataDateFromControl();
+
     var image_renark = g_admin_remark_text_box.getValue();
 
     g_guestbook_data.setImageRemark(image_renark);
@@ -1854,7 +1621,9 @@ function getCheckEditedGuestbookDataPartThree()
         + ",\nRemark: " + image_renark
         + ",\nText: " + image_text;
 
-    debugGuestbookAdmin(debug_txt);
+    // debugGuestbookAdmin(debug_txt);
+
+    debugGuestbookAdmin("getCheckEditedGuestbookDataPartThree Date: " + g_guestbook_data.getDate());
 
     return true;
 
