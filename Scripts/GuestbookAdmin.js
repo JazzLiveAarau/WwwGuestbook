@@ -786,7 +786,7 @@ function onInputTextTextArea()
 
     g_guestbook_data.setImageText(image_text);
 
-   //QQ setImageTextContainer();
+    setImageTextContainer();
 
 } // onInputTextTextArea
 
@@ -880,11 +880,18 @@ function onInputTextBoxMusicians()
 {
     var musicians_txt = g_admin_musicians_text_box.getValue();
 
-    musicians_txt = musicians_txt.trim();
-
     g_guestbook_data.setMusicians(musicians_txt);
 
 } // onInputTextBoxMusicians
+
+// User input of text band textbox
+function onInputTextBoxBand()
+{
+    var band_text = g_band_text_box.getValue();
+
+    g_guestbook_data.setBand(band_text);
+
+} // onInputTextBoxBand
 
 // Administrator clicked the information icon. Guestbook manual opens in a new tab
 function clickGuestbookInfo()
@@ -1072,7 +1079,7 @@ function onClickForwardTwoButton()
 
     displayElementDivAdminTexts();
 
-    //QQ setImageTextContainer();
+    setImageTextContainer();
 
     if (getEditRecordMode())
     {
@@ -1272,6 +1279,10 @@ function setControlsForSelectedRecord()
 
     g_admin_musicians_text_box.setValue(musicians_txt);
 
+    var band_text = g_guestbook_data.getBand();
+
+    g_band_text_box.setValue(band_text);
+
     displayElementDivUploadContainerTwo();
 
 } // setControlsForSelectedRecord
@@ -1351,7 +1362,6 @@ function callbackAppendBothXml()
 
 } // callbackAppendBothXml
 
-// TODO Move to GuestbookCommon.js
 // Save after editing a record
 class SaveAdminEditedRecord
 {
@@ -1647,6 +1657,10 @@ function getCheckEditedGuestbookDataPartThree()
     var musicians_txt = g_admin_musicians_text_box.getValue();	
 	
     g_guestbook_data.setMusicians(musicians_txt);	
+
+    var band_text = g_band_text_box.getValue();	
+	
+    g_guestbook_data.setBand(band_text);
 	
     var debug_txt = "getCheckEditedGuestbookDataPartThree Retrieved and set data:" 
         + "\nNames: " + guestbook_names 
@@ -1654,7 +1668,8 @@ function getCheckEditedGuestbookDataPartThree()
         + ",\nEmail: " + guestbook_email 
         + ",\nRemark: " + image_renark
         + ",\nText: " + image_text
-        + ",\nMusicians: " + musicians_txt;
+        + ",\nMusicians: " + musicians_txt
+        + ",\nBand: " + band_text;
 
     // debugGuestbookAdmin(debug_txt);
 
@@ -1673,7 +1688,6 @@ function getCheckEditedGuestbookDataPartThree()
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Sets the image text container
-// TODO Remove since it is not used in the Admin application
 function setImageTextContainer()
 {
     var guest_year = g_guestbook_data.getYear();

@@ -1169,5 +1169,18 @@ class GuestStr
         return 'Musiker Namen gerne mit Komma trennen';
 
     } // titleTextBoxMusicians
+    
+    // Label for the textbox band
+    static labelTextBoxBand()
+    {
+        return 'Band';
 
+    } // labelTextBoxBand
+
+    // Title (tooltip) for the textbox band
+    static titleTextBoxBand()
+    {
+        return 'Band Name';
+
+    } // titleTextBoxBand
 } // GuestStr

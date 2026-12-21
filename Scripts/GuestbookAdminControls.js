@@ -87,6 +87,10 @@ var g_search_string_text_box = null;
 
 // Textbox musician names
 var g_admin_musicians_text_box = null;
+
+// Textbox band
+var g_band_text_box = null;
+
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Global Parameters ///////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -149,6 +153,8 @@ function createAdminControls()
     createAndSetGridListControl();
 
     createTextBoxMusicians();
+
+    createTextBoxBand();
 
     modifyGuiForMobile();
 
@@ -295,8 +301,6 @@ function createTextBoxAdminEmail()
     g_admin_email_text_box.setSize("39");
 
     g_admin_email_text_box.setValue(""); 
-
-    //QQQ g_admin_email_text_box.setOninputFunctionName("onInputTextAdminEmail");
 
     g_admin_email_text_box.setReadOnlyFlag(true);
 
@@ -870,6 +874,27 @@ function createTextBoxMusicians()
     g_admin_musicians_text_box.setTitle(GuestStr.titleTextBoxMusicians());
 
 } // createTextBoxMusicians
+
+// Create the band text box
+function createTextBoxBand()
+{
+    g_band_text_box = new JazzTextBox("id_textbox_band", 'id_div_textbox_band');
+
+    g_band_text_box.setLabelText(GuestStr.labelTextBoxBand());
+
+    g_band_text_box.setLabelTextPositionAbove();
+
+    g_band_text_box.setSize("25");
+
+    g_band_text_box.setValue("");
+
+    g_band_text_box.setOninputFunctionName("onInputTextBoxBand")
+
+    g_band_text_box.setReadOnlyFlag(false);
+
+    g_band_text_box.setTitle(GuestStr.titleTextBoxBand());
+
+} // createTextBoxBand
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Create Controls /////////////////////////////////////////////

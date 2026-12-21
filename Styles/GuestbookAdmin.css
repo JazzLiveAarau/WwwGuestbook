@@ -368,10 +368,22 @@ button
     width: 110px;
 }
 
+.cl_div_date_band
+{
+    clear: both;
+}
+
 .cl_div_concert_publish_date
 {
-    margin-top: 10px;
-    clear: both;
+    margin-top: 8px;
+    float: left;
+}
+
+.cl_div_textbox_band
+{
+    margin-top: 9px;
+    margin-left: 10px;
+    float: left;
 }
 
 .cl_div_textbox_musicians
