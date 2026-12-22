@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-12-20
+// Date: 2026-12-22
 // Authors: Gunnar Lidén
 
 // Content
@@ -14,7 +14,7 @@
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Object DisplayImageText for the display of image text
-var g_display_image_text = null;
+//QQQ var g_display_image_text = null;
 
 // Admin email
 var g_admin_email_text_box = null;
@@ -102,7 +102,7 @@ var g_band_text_box = null;
 // Creates all the controls for the web page
 function createAdminControls()
 {
-    createTextImageContainer();
+    //QQ createTextImageContainer();
 
     createTextBoxAdminEmail();
 
@@ -242,6 +242,7 @@ function getTextBoxMaxCharsMobile()
 
 } // getTextBoxMaxCharsMobile
 
+/* QQQQ
 // Create and set text image container
 function createTextImageContainer()
 {
@@ -280,7 +281,7 @@ function createTextImageContainer()
     g_display_image_text.display();
 
 } // createTextImageContainer
-
+QQQQ */
 
 // Sets the size for the update names text box
 function setTextBoxAdminNamesSizeMobile()

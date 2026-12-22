@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-20
+// Date: 2026-12-22
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -786,7 +786,7 @@ function onInputTextTextArea()
 
     g_guestbook_data.setImageText(image_text);
 
-    setImageTextContainer();
+    //QQ setImageTextContainer();
 
 } // onInputTextTextArea
 
@@ -1079,7 +1079,7 @@ function onClickForwardTwoButton()
 
     displayElementDivAdminTexts();
 
-    setImageTextContainer();
+    //QQ ();
 
     if (getEditRecordMode())
     {
@@ -1687,6 +1687,7 @@ function getCheckEditedGuestbookDataPartThree()
 ///////////////////////// Start Image Text Container //////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+/*QQQQQ
 // Sets the image text container
 function setImageTextContainer()
 {
@@ -1717,7 +1718,7 @@ function setImageTextContainer()
     g_display_image_text.setTextFour(guest_text);
 
 } // setImageTextContainer
-
+QQQQ*/
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Image Text Container ////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
