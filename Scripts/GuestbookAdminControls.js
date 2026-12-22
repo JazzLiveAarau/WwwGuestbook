@@ -13,9 +13,6 @@
 ///////////////////////// Start Global Parameters /////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// Object DisplayImageText for the display of image text
-//QQQ var g_display_image_text = null;
-
 // Admin email
 var g_admin_email_text_box = null;
 
@@ -241,47 +238,6 @@ function getTextBoxMaxCharsMobile()
     return ret_number_chars_str;
 
 } // getTextBoxMaxCharsMobile
-
-/* QQQQ
-// Create and set text image container
-function createTextImageContainer()
-{
-    g_display_image_text = new DisplayImageText('admin', 'id_div_admin_image_text');
-
-    g_display_image_text.setLabelText(GuestStr.labelUploadedAllTexts());
-
-    g_display_image_text.setTitle(GuestStr.titleUploadedAllTexts());
-
-    var font_size = '; font-size: 10px';
-
-    var style_label_all_text = 'clear: both; padding-left: 5px;';
-    g_display_image_text.setStyleLabelAllTextString(style_label_all_text);
-
-    var style_text_group_all = 'clear: both; overflow: hidden; background-color: black; color: white';
-    g_display_image_text.setStyleTextGroupAll(style_text_group_all);
-
-    var style_text_group_one = 'clear: both; overflow: hidden';
-    g_display_image_text.setStyleTextGroupOne(style_text_group_one);
-
-    var style_text_group_two = 'clear: both; overflow: hidden';
-    g_display_image_text.setStyleTextGroupTwo(style_text_group_two);
-
-    var style_text_one = 'float: left; padding: 5px; font-weight: bold' + font_size;
-    g_display_image_text.setStylTextOneString(style_text_one);
-
-    var style_text_two = 'float: right; padding: 5px; font-weight: bold' + font_size;;
-    g_display_image_text.setStylTextTwoString(style_text_two);
-
-    var style_text_three = 'clear:both; padding: 5px; text-align: center; font-style: italic; font-weight: bold' + font_size;;
-    g_display_image_text.setStylTextThreeString(style_text_three);
-
-    var style_text_four = 'clear:both; padding: 5px; font-style: italic; font-weight: bold' + font_size;;
-    g_display_image_text.setStylTextFourString(style_text_four);
-
-    g_display_image_text.display();
-
-} // createTextImageContainer
-QQQQ */
 
 // Sets the size for the update names text box
 function setTextBoxAdminNamesSizeMobile()

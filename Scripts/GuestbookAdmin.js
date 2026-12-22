@@ -763,19 +763,6 @@ function onInputTextBoxAdminTitle()
 
     titel_text = titel_text.trim();
 
-    /*QQQQQQQQ
-
-    if (titel_text.length > 0)
-    {
-        displayElementDivAdminButtonForwardThree()
-    }
-    else
-    {
-        hideElementDivAdminButtonForwardThree();
-    }
-        setImageTextContainer();
-    QQQQQQ*/
-
     g_guestbook_data.setImageTitle(titel_text);
 
 } // onInputTextBoxAdminTitle
@@ -785,8 +772,6 @@ function onInputTextTextArea()
     var image_text = g_text_textarea.getValue();
 
     g_guestbook_data.setImageText(image_text);
-
-    //QQ setImageTextContainer();
 
 } // onInputTextTextArea
 
@@ -1078,8 +1063,6 @@ function onClickForwardTwoButton()
     hideElementDivUploadContainerTwo();
 
     displayElementDivAdminTexts();
-
-    //QQ ();
 
     if (getEditRecordMode())
     {
@@ -1540,9 +1523,6 @@ class SaveAdminEditedRecord
     {
         debugGuestbookAdmin("SaveAdminEditedRecord.finish Enter");
 
-        //QQ GuestStorage.setGuestbookData(g_guestbook_data); // Admin
-        //QQQ location.reload(); // Admin
-
         callbackSaveAdminEditedRecordFinish(); // Admin
 
     } // finish
@@ -1681,46 +1661,6 @@ function getCheckEditedGuestbookDataPartThree()
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Get User Input //////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////////////////
-
-///////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////// Start Image Text Container //////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////////////////
-
-/*QQQQQ
-// Sets the image text container
-function setImageTextContainer()
-{
-    var guest_year = g_guestbook_data.getYear();
-
-    var guest_month = g_guestbook_data.getMonth();
-
-    var guest_day = g_guestbook_data.getDay();
-
-    var guest_date = UtilDate.getSwissDateString(guest_year, guest_month, guest_day);
-
-    var guest_names = g_guestbook_data.getImageNames();
-
-    var guest_text = g_guestbook_data.getImageText();
-
-    guest_text = UtilString.stringWindowsToHtml(guest_text);
-
-    guest_text = UtilString.stringConvertJazzLiveAarauToHtml(guest_text);
-
-    var guest_header = g_guestbook_data.getImageTitle();
-
-    g_display_image_text.setTextOne(guest_header);
-
-    g_display_image_text.setTextTwo(guest_date);
-
-    g_display_image_text.setTextThree(guest_names);
-
-    g_display_image_text.setTextFour(guest_text);
-
-} // setImageTextContainer
-QQQQ*/
-///////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////// End Image Text Container ////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////////
