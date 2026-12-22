@@ -1,5 +1,5 @@
 // File: GuestbookContact.js
-// Date: 2025-04-15
+// Date: 2025-12-22
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -101,7 +101,7 @@ class ChangeRecord
     {
         alert(GuestStr.emailWasSentToTheAdministrator(""));
 
-        location.reload();
+         closeApplication();
 
     } // finish
 
@@ -141,7 +141,7 @@ class DeleteRecord
     {
         alert(GuestStr.emailWasSentToTheAdministrator(""));
 
-        location.reload();
+         closeApplication();
 
     } // finish
 
@@ -181,7 +181,7 @@ class ReportBug
     {
         alert(GuestStr.emailWasSentToTheAdministrator(""));
 
-        location.reload();
+         closeApplication();
 
     } // finish
 
@@ -221,7 +221,7 @@ class UserProposal
     {
         alert(GuestStr.emailWasSentToTheAdministrator(""));
 
-        location.reload();
+         closeApplication();
 
     } // finish
 
@@ -261,7 +261,7 @@ class OtherCase
     {
         alert(GuestStr.emailWasSentToTheAdministrator(""));
 
-        location.reload();
+         closeApplication();
 
     } // finish
 
@@ -562,7 +562,7 @@ class DeleteLastUploadedRecord
 
         alert(GuestStr.successAutomaticRemovalOfRecord());
 
-        location.reload();
+         closeApplication();
 
     } // finish
 

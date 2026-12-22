@@ -1,5 +1,5 @@
 // File: GuestbookUpload.js
-// Date: 2026-11-28
+// Date: 2026-12-22
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -646,6 +646,44 @@ function eventSelectContactCaseDropdown()
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////// Start Close Application Functions ///////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+// Close the application if opened from the homepage
+// 1. Reload the page (for the case that it wasn't opened from the homepage)
+// 2. If opened from the homepage, reload the opener and close the current window
+function closeApplication()
+{
+    location.reload();
+    
+    if (null != window.opener)
+    {
+        
+        window.opener.location.reload();
+
+        try
+        {
+            if (window.opener && !window.opener.closed)
+            {
+                window.opener.location.reload();
+            }
+        }
+        catch (error)
+        {
+            console.error('Could not reload the opening application:', error);
+        }
+
+         window.close();
+
+    } // Opened by the homepage application
+
+} // closeApplication
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////// End Close Application Functions /////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// Start Process Event Functions ///////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
@@ -959,7 +997,7 @@ function setControlEditConcertDropdown()
 // Callback function after adding new record with class AppendBothXml functions
 function callbackAppendBothXml()
 {
-    location.reload();
+    closeApplication();
 
 } // callbackAppendBothXml
 
@@ -1418,7 +1456,7 @@ class SaveEditedRecord
 
         alert(GuestStr.guestbookEditedRecordIsSaved(g_guestbook_data.getImageNames()));
 
-        location.reload();
+         closeApplication();
 
     } // finish
 

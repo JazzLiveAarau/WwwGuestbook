@@ -1372,13 +1372,6 @@ function setControlEditConcertDropdown()
 ///////////////////////// Start Execution Functions ///////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// Callback function after adding new record with class AppendBothXml functions
-function callbackAppendBothXml()
-{
-    location.reload();
-
-} // callbackAppendBothXml
-
 // Save after editing a record
 class SaveAdminEditedRecord
 {
