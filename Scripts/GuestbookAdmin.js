@@ -910,8 +910,42 @@ function onClickOpenSearchRecordButton()
 function onClickEndSessionButton()
 {
     debugGuestbookAdmin('onClickEndSessionButton User clicked the end session button');
+  
+    if (null != window.opener)
+    {
+        // Code proposed by AI
+        window.opener.location.reload();
 
-    window.close()
+        try
+        {
+            if (window.opener && !window.opener.closed)
+            {
+                window.opener.location.reload();
+            }
+        }
+        catch (error)
+        {
+            console.error('Could not reload the opening application:', error);
+        }
+
+         window.close();
+
+    } // Opened by the homepage application
+    else
+    {
+        alert(GuestStr.msgCheckOnHomepage());
+
+        hideElementDivSearchRecordContainer();
+
+        displayElementDivAdminLogin();
+
+        hideElementDivInputCode();
+
+        hideElementDivSearchButton();
+
+        g_admin_window.backward();
+
+    } // Not opened by the homepage application
 
 } // onClickEndSessionButton
 

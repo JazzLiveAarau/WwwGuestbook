@@ -1085,7 +1085,7 @@ class GuestStr
     // Caption for the end session button
     static captionButtonEndSession()
     {
-        return 'Ende';
+        return 'Ende editieren';
 
     } // captionButtonEndSession	
 
@@ -1183,4 +1183,12 @@ class GuestStr
         return 'Band Name';
 
     } // titleTextBoxBand
+
+    // Message to check on the homepage
+    static msgCheckOnHomepage()
+    {
+        return 'Bitte kontrolliere auf der Homepage, ob die Änderungen übernommen wurden.';
+
+    } // msgCheckOnHomepage
+    
 } // GuestStr
