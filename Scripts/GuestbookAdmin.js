@@ -71,6 +71,9 @@ function setEditRecordModeToFalse(){ g_edit_record_mode = false; }
 // Returns true if the mode is 'Edit of a record'
 function getEditRecordMode(){ return g_edit_record_mode; }
 
+// Instance of class JazzGuestSearch
+var g_jazz_guests_search_object = null;
+
 // For debug to file www/JazzGuests/Debug/GuestbookDebug.txt
 var g_debug_to_file = null;
 
@@ -171,6 +174,8 @@ function callbackAllXmlObjectsCreatedForAdmin()
     UtilImage.initDebugFile();
 
     editRecordSetSelectedToFalse();
+
+    initJazzGuestSearch();
 
 } // callbackAllXmlObjectsCreatedForAdmin
 
@@ -1755,6 +1760,91 @@ function callbacksendLoginCodeEmailToAdministrator()
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Email Functions /////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////// Start Search Record Functions ///////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+// Instantiate class JazzGuestSearch and make settings for the search
+function initJazzGuestSearch()
+{
+    debugGuestbookAdmin("initJazzGuestSearch Enter");
+
+    g_jazz_guests_search_object = new JazzGuestSearch(g_guests_xml);
+
+    g_jazz_guests_search_object.setIncludeNames(true);
+
+    g_jazz_guests_search_object.setIncludeBand(true);
+
+    g_jazz_guests_search_object.setIncludeNames(true);
+
+    g_jazz_guests_search_object.setIncludeMusicians(true);
+
+    g_jazz_guests_search_object.setIncludeHeader(true);
+
+    g_jazz_guests_search_object.setIncludeText(true);
+
+    g_jazz_guests_search_object.setIncludeRemark(true);
+
+    g_jazz_guests_search_object.setIncludeYear(true);
+
+
+
+    // TODO Implement the guestbook search
+    // TODO In file Navigation.js function hideFilterInfoIconsForGuestsSearch
+    //      remove lines so that the search field is displayed.
+    // var el_div_setting_input = getElementDivSettingsInput();
+
+    // el_div_setting_input.style.display = 'none';
+
+    execSearchGuests('Gunnar');
+
+} // initJazzGuestSearch
+
+// Execute guestbook search
+function execSearchGuests(i_search_text)
+{
+    var search_result_array = g_jazz_guests_search_object.execute(i_search_text);
+
+    var n_elements = search_result_array.getList().length;
+
+    debugGuestbookAdmin("execSearchGuests: Found " + n_elements + " PhotoData elements");
+
+    var guest_record_numbers = g_jazz_guests_search_object.executeRegNumber(i_search_text);
+
+    var n_records = guest_record_numbers.length;
+
+    debugGuestbookAdmin("execSearchGuests: Number of guest records: " + n_records);
+    
+} // execSearchGuests
+
+// Search text for guestbook data is changed
+function searchTextChangedGuests(i_search_text)
+{
+    var search_string = i_search_text.trim();
+
+    var photo_data_list = [];
+
+    if (search_string.length > 0)
+    {
+        // TODO Does not work
+        photo_data_list = g_jazz_guests_search_object.execute(search_string);
+    }
+
+    if (photo_data_list.length > 0)
+    {
+
+    }
+    else
+    {
+
+    }
+
+} // searchTextChangedGuests
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////// End Search Record Functions /////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////////
