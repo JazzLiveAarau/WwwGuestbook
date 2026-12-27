@@ -734,7 +734,7 @@ function createTextBoxSearchRecord()
 
     g_search_string_text_box.setValue("");
 
-    g_search_string_text_box.setPlaceholderText("Not yet implemented");
+    // g_search_string_text_box.setPlaceholderText("Not yet implemented");
 
     g_search_string_text_box.setOninputFunctionName("onInputTextBoxSearchRecord");
 

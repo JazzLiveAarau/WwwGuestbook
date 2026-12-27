@@ -325,28 +325,42 @@ function setGuestBookDataFromXml(i_record_number)
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Event handler for input in the search record text box
+// The GridList displaying the found records gets the data from the search XML 
+// object g_guests_search_xml.
+// 1. Get the search string from the text box. Call of JazzTextBox.getValue
+// 2. If the search string has at least 2 characters 
+//        - Update the search XML object.  Call of updateSearchXmlObject.
+//          If no records are found, remove GridList and return.
+//    If the search string is empty or has less than 2 characters 
+//        - Initialize the search XML object. Call of initSearchXmlObject.
+//          All the guest records from the XML object g_guests_xml will be
+//          copied to the search XML object g_guests_search_xml.
+// 3. Create and set the GridList control to display the guest records. 
+//    Call of createAndSetGridListControl that takes data from g_guests_search_xml.
 function onInputTextBoxSearchRecord()
 {
     var search_str = g_search_string_text_box.getValue();
 
     debugGuestbookAdmin("onInputTextBoxSearchRecord search_string: " + search_str);
 
-    if (search_str.length > 2)
+    if (search_str.length >= 2)
     {
         var number_records = updateSearchXmlObject(search_str);
 
         if (number_records == 0)
         { 
-            //QQQQ g_guests_search_xml = g_guests_xml; // Actually not but temporary   
+            alert("No guest records found for the search string."); 
+            
+            getElementDivJazzGuestsGridListContainer().innerHTML = "";
+
             return;
         }
     }
     else
     {
-        // Test g_guests_search_xml = g_guests_xml;
+         initSearchXmlObject();
     }
     
-
     createAndSetGridListControl();
 
     debugGuestbookAdmin("onInputTextBoxSearchRecord Exit");
@@ -354,6 +368,10 @@ function onInputTextBoxSearchRecord()
 } // onInputTextBoxSearchRecord
 
 // Create and set the grid list control for displaying guest records
+// 1. Get the array of guest records to be displayed
+//    Call getDisplayJazzGuestRecordArray that gets data from g_guests_search_xml.
+// 2. Create and set the GridList control using the retrieved array of guest records.
+//    Call defineJazzGuestsGridListControl
 function createAndSetGridListControl()
 {
     debugGuestbookAdmin("createAndSetGridListControl Enter");
@@ -368,13 +386,18 @@ function createAndSetGridListControl()
 
 } // createAndSetGridListControl
 
-
 // Please note the below GridList functions are copied from application WwwHomepage
 
-// Get the array of JazzGuest records to be displayed (g_display_guest_records)
+// Get the array of JazzGuest records to be displayed.
+// 1. Get the array of JazzGuest records from the search XML object g_guests_search_xml.
+//    Call of JazzGusetsXml.getJazzGuestArray for g_guests_search_xml.
+// 2. Remove records that not are allowed to be displayed.
+//    Call filterDisplayJazzGuestRecordArray 
+// 3. Order the remaining records by date.
+//    Call orderDisplayJazzGuestRecordArray
+// 4. Return the final array g_display_guest_records of guest records to be displayed.
 function getDisplayJazzGuestRecordArray()
 {
-    //QQQ var jazz_guest_array = g_guests_xml.getJazzGuestArray();
     var jazz_guest_array = g_guests_search_xml.getJazzGuestArray();
 
     debugGuestbookAdmin('getDisplayJazzGuestRecordArray List of records from g_guests_search_xml is retrieved');
@@ -1825,18 +1848,6 @@ function callbacksendLoginCodeEmailToAdministrator()
 {
     debugGuestbookAdmin("callbacksendLoginCodeEmailToAdministrator Enter");
 
-    /*
-    if (!g_upload_test_version_mobile_telephone)
-    {
-        alert(GuestStr.emailCodeSent(email_to));
-    }
-    else
-    {
-        // For the mobile test version. The user (tester) need not to open the email app
-        alert(GuestStr.emailCodeSent(email_to) + " Der Code (nur im Test-Telefon gezeigt) ist " + random_code);
-    }
-    */
-
 } // callbacksendLoginCodeEmailToAdministrator
 
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -1872,14 +1883,9 @@ function initJazzGuestSearch()
 
     g_jazz_guests_search_object.setIncludeYear(true);
 
-
-    //TODOg_guests_search_xml = g_guests_xml;
-
-    //TODO g_guests_search_xml.deleteAllGuestRecords();
-
-
 } // initJazzGuestSearch
 
+// Update the search XML object based on the search string
 function updateSearchXmlObject(i_search_str)
 {
     debugGuestbookAdmin("updateSearchXmlObject i_search_str= " + i_search_str);
@@ -1894,8 +1900,8 @@ function updateSearchXmlObject(i_search_str)
 
     if (guest_record_numbers.length == 0)
     {
-        alert("No guest records found for the search string."); 
-        // TODO Delete gridlist
+        debugGuestbookAdmin("updateSearchXmlObject: No guest records found for the search string.");
+        
         return guest_record_numbers.length;
     }
 
@@ -1903,9 +1909,30 @@ function updateSearchXmlObject(i_search_str)
 
     debugGuestbookAdmin("updateSearchXmlObject: Number of guest records found: " + guest_record_array.length);
 
-    for (var index_rec = 0; index_rec < guest_record_array.length; index_rec++)
+    appendGuestsToSearchXml(guest_record_array);
+
+    debugGuestbookAdmin("updateSearchXmlObject: Number of guest records appended to g_guests_search_xml: " 
+        + guest_record_array.length);
+
+} // updateSearchXmlObject
+
+// Initializes the search XML object with all guest records
+function initSearchXmlObject()
+{
+    g_guests_search_xml.deleteAllGuestRecords();
+
+     var guest_record_all_array  = g_guests_xml.getJazzGuestArray();
+
+    appendGuestsToSearchXml(guest_record_all_array);
+
+} // initSearchXmlObject
+
+// Appends an array of guest records to the search XML object
+function appendGuestsToSearchXml(i_guest_record_array) 
+{
+    for (var index_rec = 0; index_rec < i_guest_record_array.length; index_rec++)
     {
-        var guest_record = guest_record_array[index_rec];
+        var guest_record = i_guest_record_array[index_rec];
 
         g_guests_search_xml.appendGuestNode();
 
@@ -1913,46 +1940,7 @@ function updateSearchXmlObject(i_search_str)
 
         guest_record.setXmlJazzGuestRecord(g_guests_search_xml, n_records);
     }
-
-    debugGuestbookAdmin("updateSearchXmlObject: Number of guest records appended to g_guests_search_xml: " 
-        + guest_record_array.length);
-
-} // updateSearchXmlObject
-
-// Execute guestbook search
-function execSearchGuests(i_search_text)
-{
-    var guest_record_numbers = g_jazz_guests_object.executeRegNumber(i_search_text);
-
-    var n_records = guest_record_numbers.length;
-
-    debugGuestbookAdmin("execSearchGuests: Number of guest records: " + n_records);
-    
-} // execSearchGuests
-
-// Search text for guestbook data is changed
-function searchTextChangedGuests(i_search_text)
-{
-    var search_string = i_search_text.trim();
-
-    var photo_data_list = [];
-
-    if (search_string.length > 0)
-    {
-        // TODO Does not work
-        photo_data_list = g_jazz_guests_search_object.execute(search_string);
-    }
-
-    if (photo_data_list.length > 0)
-    {
-
-    }
-    else
-    {
-
-    }
-
-} // searchTextChangedGuests
+} // appendGuestsToSearchXml
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Search Record Functions /////////////////////////////////////
