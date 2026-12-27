@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-12-22
+// Date: 2026-12-27
 // Authors: Gunnar Lidén
 
 // Content
@@ -99,6 +99,8 @@ var g_band_text_box = null;
 // Creates all the controls for the web page
 function createAdminControls()
 {
+    debugGuestbookAdmin("createAdminControls Enter");
+
     //QQ createTextImageContainer();
 
     createTextBoxAdminEmail();
@@ -147,7 +149,8 @@ function createAdminControls()
 
     createAdminNameDropdown();
 
-    createAndSetGridListControl();
+    // Called separately when grid list needs to be displayed and when g_guests_search_xml is created
+    // createAndSetGridListControl(); 
 
     createTextBoxMusicians();
 
@@ -156,18 +159,6 @@ function createAdminControls()
     modifyGuiForMobile();
 
 } // createAdminControls
-
-// Create and set the grid list control for displaying guest records
-function createAndSetGridListControl()
-{
-    var b_desktop = false;
-
-    var display_guest_array = getDisplayJazzGuestRecordArray();
-
-    defineJazzGuestsGridListControl(display_guest_array, b_desktop);
-
-} // createAndSetGridListControl
-
 
 // Modify GUI for a smartphone
 function modifyGuiForMobile()
@@ -744,6 +735,8 @@ function createTextBoxSearchRecord()
     g_search_string_text_box.setValue("");
 
     g_search_string_text_box.setPlaceholderText("Not yet implemented");
+
+    g_search_string_text_box.setOninputFunctionName("onInputTextBoxSearchRecord");
 
     g_search_string_text_box.setReadOnlyFlag(false);
 

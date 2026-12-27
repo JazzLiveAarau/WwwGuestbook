@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-22
+// Date: 2026-12-27
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -73,6 +73,9 @@ function getEditRecordMode(){ return g_edit_record_mode; }
 
 // Instance of class JazzGuestSearch
 var g_jazz_guests_search_object = null;
+
+// Object holding XML data from the search
+var g_guests_search_xml = null;
 
 // For debug to file www/JazzGuests/Debug/GuestbookDebug.txt
 var g_debug_to_file = null;
@@ -175,9 +178,34 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     editRecordSetSelectedToFalse();
 
-    initJazzGuestSearch();
+    createSearchJazzGuestXmlObject();
 
 } // callbackAllXmlObjectsCreatedForAdmin
+
+// Creates the XML object for searching JazzGuests.xml records.
+// Initial object is identical to the XML object g_guests_xml
+function createSearchJazzGuestXmlObject()
+{
+    debugGuestbookAdmin("createSearchJazzGuestXmlObject Enter");
+
+    var n_level_xml = 2;
+
+    var update_xml = false;
+
+    g_guests_search_xml = new JazzGuestsXml(callbackAllXmlObjectsCreatedForSearch, n_level_xml, update_xml);
+
+} // createSearchJazzGuestXmlObject
+
+// Callback function executed after the search XML object is created.
+function callbackAllXmlObjectsCreatedForSearch()
+{
+    debugGuestbookAdmin("callbackAllXmlObjectsCreatedForSearch Enter");
+
+    createAndSetGridListControl(); 
+
+    initJazzGuestSearch();
+
+} // callbackAllXmlObjectsCreatedForSearch
 
 // Execute actions for the selected record in the guestbook admin interface
 // i_record_index: Index of the selected record in the guestbook grid
@@ -296,19 +324,66 @@ function setGuestBookDataFromXml(i_record_number)
 ///////////////////////// Start GridList Functions ////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-// Please note these GridList functions are copied from application WwwHomepage
+// Event handler for input in the search record text box
+function onInputTextBoxSearchRecord()
+{
+    var search_str = g_search_string_text_box.getValue();
+
+    debugGuestbookAdmin("onInputTextBoxSearchRecord search_string: " + search_str);
+
+    if (search_str.length > 2)
+    {
+        var number_records = updateSearchXmlObject(search_str);
+
+        if (number_records == 0)
+        { 
+            //QQQQ g_guests_search_xml = g_guests_xml; // Actually not but temporary   
+            return;
+        }
+    }
+    else
+    {
+        // Test g_guests_search_xml = g_guests_xml;
+    }
+    
+
+    createAndSetGridListControl();
+
+    debugGuestbookAdmin("onInputTextBoxSearchRecord Exit");
+
+} // onInputTextBoxSearchRecord
+
+// Create and set the grid list control for displaying guest records
+function createAndSetGridListControl()
+{
+    debugGuestbookAdmin("createAndSetGridListControl Enter");
+
+    var b_desktop = false;
+
+    var display_guest_array = getDisplayJazzGuestRecordArray();
+
+    defineJazzGuestsGridListControl(display_guest_array, b_desktop);
+
+    debugGuestbookAdmin("createAndSetGridListControl Exit");
+
+} // createAndSetGridListControl
+
+
+// Please note the below GridList functions are copied from application WwwHomepage
 
 // Get the array of JazzGuest records to be displayed (g_display_guest_records)
 function getDisplayJazzGuestRecordArray()
 {
-    var jazz_guest_array = g_guests_xml.getJazzGuestArray();
+    //QQQ var jazz_guest_array = g_guests_xml.getJazzGuestArray();
+    var jazz_guest_array = g_guests_search_xml.getJazzGuestArray();
+
+    debugGuestbookAdmin('getDisplayJazzGuestRecordArray List of records from g_guests_search_xml is retrieved');
 
     g_display_guest_records = filterDisplayJazzGuestRecordArray(jazz_guest_array);
 
     g_display_guest_records = orderDisplayJazzGuestRecordArray(g_display_guest_records);
 
-    debugGuestbookAdmin('getDisplayJazzGuestRecordArray g_display_guest_records:');
-    //debugGuestbookAdmin(g_display_guest_records);
+    debugGuestbookAdmin('getDisplayJazzGuestRecordArray g_display_guest_records is set');
 
     return g_display_guest_records;
 
@@ -332,6 +407,8 @@ function filterDisplayJazzGuestRecordArray(i_jazz_guest_array)
             index_out = index_out + 1;
         }
     }
+
+    debugGuestbookAdmin("filterDisplayJazzGuestRecordArray Returns list of JazzGuest records that will be displayed");
 
     return ret_array;
 
@@ -378,6 +455,8 @@ function orderDisplayJazzGuestRecordArray(i_jazz_guest_array)
 
         ret_array[index_out] = i_jazz_guest_array[sorted_index];
     }
+
+    debugGuestbookAdmin("orderDisplayJazzGuestRecordArray Returns date ordered list of JazzGuest records");
     
     return ret_array;
 
@@ -1744,6 +1823,8 @@ function sendLoginCodeEmailToAdministrator(i_admin_name, i_admin_email)
 // Callback from 
 function callbacksendLoginCodeEmailToAdministrator()
 {
+    debugGuestbookAdmin("callbacksendLoginCodeEmailToAdministrator Enter");
+
     /*
     if (!g_upload_test_version_mobile_telephone)
     {
@@ -1767,6 +1848,8 @@ function callbacksendLoginCodeEmailToAdministrator()
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 // Instantiate class JazzGuestSearch and make settings for the search
+// 1. Initialize the JazzGuestSearch object and configure search settings
+// 2. Set the search XML object to the JazzGuests.xml object
 function initJazzGuestSearch()
 {
     debugGuestbookAdmin("initJazzGuestSearch Enter");
@@ -1790,28 +1873,56 @@ function initJazzGuestSearch()
     g_jazz_guests_search_object.setIncludeYear(true);
 
 
+    //TODOg_guests_search_xml = g_guests_xml;
 
-    // TODO Implement the guestbook search
-    // TODO In file Navigation.js function hideFilterInfoIconsForGuestsSearch
-    //      remove lines so that the search field is displayed.
-    // var el_div_setting_input = getElementDivSettingsInput();
+    //TODO g_guests_search_xml.deleteAllGuestRecords();
 
-    // el_div_setting_input.style.display = 'none';
-
-    execSearchGuests('Gunnar');
 
 } // initJazzGuestSearch
+
+function updateSearchXmlObject(i_search_str)
+{
+    debugGuestbookAdmin("updateSearchXmlObject i_search_str= " + i_search_str);
+
+    debugGuestbookAdmin("updateSearchXmlObject: Number of records in g_guests_search_xml " + g_guests_search_xml.getNumberOfGuestRecords());
+
+    g_guests_search_xml.deleteAllGuestRecords();
+
+    debugGuestbookAdmin("updateSearchXmlObject: Number of records in g_guests_search_xml " + g_guests_search_xml.getNumberOfGuestRecords());
+
+    var guest_record_numbers = g_jazz_guests_search_object.executeRegNumber(i_search_str);
+
+    if (guest_record_numbers.length == 0)
+    {
+        alert("No guest records found for the search string."); 
+        // TODO Delete gridlist
+        return guest_record_numbers.length;
+    }
+
+    var guest_record_array  = g_guests_xml.getJazzGuestArrayFromRegNumberList(guest_record_numbers);
+
+    debugGuestbookAdmin("updateSearchXmlObject: Number of guest records found: " + guest_record_array.length);
+
+    for (var index_rec = 0; index_rec < guest_record_array.length; index_rec++)
+    {
+        var guest_record = guest_record_array[index_rec];
+
+        g_guests_search_xml.appendGuestNode();
+
+        var n_records = g_guests_search_xml.getNumberOfGuestRecords();
+
+        guest_record.setXmlJazzGuestRecord(g_guests_search_xml, n_records);
+    }
+
+    debugGuestbookAdmin("updateSearchXmlObject: Number of guest records appended to g_guests_search_xml: " 
+        + guest_record_array.length);
+
+} // updateSearchXmlObject
 
 // Execute guestbook search
 function execSearchGuests(i_search_text)
 {
-    var search_result_array = g_jazz_guests_search_object.execute(i_search_text);
-
-    var n_elements = search_result_array.getList().length;
-
-    debugGuestbookAdmin("execSearchGuests: Found " + n_elements + " PhotoData elements");
-
-    var guest_record_numbers = g_jazz_guests_search_object.executeRegNumber(i_search_text);
+    var guest_record_numbers = g_jazz_guests_object.executeRegNumber(i_search_text);
 
     var n_records = guest_record_numbers.length;
 
