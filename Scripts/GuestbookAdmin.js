@@ -349,7 +349,7 @@ function onInputTextBoxSearchRecord()
 
         if (number_records == 0)
         { 
-            alert("No guest records found for the search string."); 
+            debugGuestbookAdmin("onInputTextBoxSearchRecord No guest records found for the search string.");
             
             getElementDivJazzGuestsGridListContainer().innerHTML = "";
 
@@ -1882,6 +1882,12 @@ function initJazzGuestSearch()
     g_jazz_guests_search_object.setIncludeRemark(true);
 
     g_jazz_guests_search_object.setIncludeYear(true);
+
+    g_jazz_guests_search_object.setIncludeYear(true);
+
+    g_jazz_guests_search_object.setIncludeMonth(true);
+
+    g_jazz_guests_search_object.setIncludeDay(true);
 
 } // initJazzGuestSearch
 
