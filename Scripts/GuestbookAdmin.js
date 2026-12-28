@@ -1889,6 +1889,10 @@ function initJazzGuestSearch()
 
     g_jazz_guests_search_object.setIncludeDay(true);
 
+    g_jazz_guests_search_object.setIncludeEmail(true);
+
+    g_jazz_guests_search_object.setIncludeRegNumber(true);
+
 } // initJazzGuestSearch
 
 // Update the search XML object based on the search string
@@ -1902,7 +1906,7 @@ function updateSearchXmlObject(i_search_str)
 
     debugGuestbookAdmin("updateSearchXmlObject: Number of records in g_guests_search_xml " + g_guests_search_xml.getNumberOfGuestRecords());
 
-    var guest_record_numbers = g_jazz_guests_search_object.executeRegNumber(i_search_str);
+    var guest_record_numbers = g_jazz_guests_search_object.getAndConditionRecordNumberArray(i_search_str);
 
     if (guest_record_numbers.length == 0)
     {
