@@ -339,6 +339,8 @@ function setGuestBookDataFromXml(i_record_number)
 //    Call of createAndSetGridListControl that takes data from g_guests_search_xml.
 function onInputTextBoxSearchRecord()
 {
+    editRecordSetSelectedToFalse();
+    
     var search_str = g_search_string_text_box.getValue();
 
     debugGuestbookAdmin("onInputTextBoxSearchRecord search_string: " + search_str);
@@ -1906,18 +1908,18 @@ function updateSearchXmlObject(i_search_str)
 
     debugGuestbookAdmin("updateSearchXmlObject: Number of records in g_guests_search_xml " + g_guests_search_xml.getNumberOfGuestRecords());
 
-    var guest_record_numbers = g_jazz_guests_search_object.getAndConditionRecordNumberArray(i_search_str);
+    var guest_registration_numbers = g_jazz_guests_search_object.getAndConditionRecordNumberArray(i_search_str);
 
-    if (guest_record_numbers.length == 0)
+    if (guest_registration_numbers.length == 0)
     {
         debugGuestbookAdmin("updateSearchXmlObject: No guest records found for the search string.");
         
-        return guest_record_numbers.length;
+        return guest_registration_numbers.length;
     }
 
-    var guest_record_array  = g_guests_xml.getJazzGuestArrayFromRegNumberList(guest_record_numbers);
+    var guest_record_array  = g_guests_xml.getJazzGuestArrayFromRegNumberList(guest_registration_numbers);
 
-    debugGuestbookAdmin("updateSearchXmlObject: Number of guest records found: " + guest_record_array.length);
+    debugGuestbookAdmin("updateSearchXmlObject: Number of guest records retrieved: " + guest_record_array.length);
 
     appendGuestsToSearchXml(guest_record_array);
 
