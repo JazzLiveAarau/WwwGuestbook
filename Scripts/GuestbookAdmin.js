@@ -1137,7 +1137,7 @@ function onClickRequestAdminCodeButton()
 //    Call of setControlsForSelectedRecord
 function onClickEditSelectedRecordButton()
 {
-    debugGuestbookAdmin("onClickEditSelectedRecordButton User clicked save edited record.");
+    debugGuestbookAdmin("onClickEditSelectedRecordButton User clicked edit selected record.");
 
     if (g_guestbook_admin_name.length == 0)
     {
@@ -1293,6 +1293,8 @@ function onClickEditedRecordSaveButton()
     hideElementDivAdminTexts();
 
     displayElementDivSearchRecordContainer();
+
+    g_search_string_text_box.setValue("");
 
     g_admin_window.forward();
 
