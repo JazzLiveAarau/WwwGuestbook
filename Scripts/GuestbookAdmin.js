@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-27
+// Date: 2026-12-31
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -1295,6 +1295,8 @@ function onClickEditedRecordSaveButton()
     displayElementDivSearchRecordContainer();
 
     g_search_string_text_box.setValue("");
+
+    initSearchXmlObject();
 
     g_admin_window.forward();
 

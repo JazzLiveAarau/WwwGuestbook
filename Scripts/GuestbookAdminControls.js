@@ -1,5 +1,5 @@
 // File: GuestbookAdminControls.js
-// Date: 2026-12-27
+// Date: 2026-12-31
 // Authors: Gunnar Lidén
 
 // Content
@@ -195,11 +195,19 @@ function modifyGuiForMobile()
 
     el_guestbook_page.style.marginLeft = '0px';
 
+    setTextBoxAdminEmailSizeMobile();
+
+    setTextBoxRecordNameMobile()
+
+    setTextBoxRecordEmailSizeMobile();
+
     setTextBoxAdminTitleMobile();
 
     setTextBoxAdminRemarkMobile();
 
-    // TODO Wrong conztol setTextBoxContactFromSizeMobile(); // Search page
+    setTextBoxBandMobile();
+
+    setTextBoxMusiciansMobile();
 
 } // modifyGuiForMobile
 
@@ -230,13 +238,6 @@ function getTextBoxMaxCharsMobile()
 
 } // getTextBoxMaxCharsMobile
 
-// Sets the size for the update names text box
-function setTextBoxAdminNamesSizeMobile()
-{
-    g_admin_names_text_box.setSize(getTextBoxMaxCharsMobile());
-
-} // setTextBoxAdminNamesSizeMobile
-
 // Create the email text box for the administrator email address
 function createTextBoxAdminEmail()
 {
@@ -256,7 +257,7 @@ function createTextBoxAdminEmail()
 
 } // createTextBoxAdminEmail
 
-// Sets the size for the update email text box
+// Sets the size for the login email text box
 function setTextBoxAdminEmailSizeMobile()
 {
     g_admin_email_text_box.setSize(getTextBoxMaxCharsMobile());
@@ -597,7 +598,7 @@ function createTextTextArea()
 
 } // createTextTextArea
 
-// Create the upload remark text box
+// Create the remark text box
 function createTextBoxAdminRemark()
 {
     g_admin_remark_text_box = new JazzTextBox("id_admin_texts_remark", 'id_div_admin_texts_remark');
@@ -693,12 +694,12 @@ function createTextBoxRecordName()
 
 } // createTextBoxRecordName
 
-// Sets the size for the contact from text box
-function setTextBoxContactFromSizeMobile()
+// Sets the size for the record name text box
+function setTextBoxRecordNameMobile()
 {
     g_record_name_text_box.setSize(getTextBoxMaxCharsMobile());
 
-} // setTextBoxContactFromSizeMobile
+} // setTextBoxRecordNameMobile
 
 // Create the contact email text box
 function createTextBoxRecordEmail()
@@ -720,6 +721,13 @@ function createTextBoxRecordEmail()
     g_record_email_text_box.setTitle(GuestStr.titleAdminTextBoxEmail());
 
 } // createTextBoxRecordEmail
+
+// Sets the size for the record email text box
+function setTextBoxRecordEmailSizeMobile()
+{
+    g_record_email_text_box.setSize(getTextBoxMaxCharsMobile());
+
+} // setTextBoxRecordEmailSizeMobile
 
 // Create the last uploaded record text box
 function createTextBoxSearchRecord()
@@ -825,6 +833,13 @@ function createTextBoxMusicians()
 
 } // createTextBoxMusicians
 
+// Sets the size for the last uploaded record text box
+function setTextBoxMusiciansMobile()
+{
+    g_admin_musicians_text_box.setSize(getTextBoxMaxCharsMobile());
+
+} // setTextBoxMusiciansMobile
+
 // Create the band text box
 function createTextBoxBand()
 {
@@ -845,6 +860,13 @@ function createTextBoxBand()
     g_band_text_box.setTitle(GuestStr.titleTextBoxBand());
 
 } // createTextBoxBand
+
+// Sets the mobile teleohone size for the band text box
+function setTextBoxBandMobile()
+{
+    g_band_text_box.setSize("23");
+
+} // setTextBoxBandMobile
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Create Controls /////////////////////////////////////////////
