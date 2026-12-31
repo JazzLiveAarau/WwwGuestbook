@@ -34,6 +34,12 @@ function editRecordSetSelectedNumber(i_record_number)
 
 } // editRecordSetSelectedNumber
 
+// Array guestbook admin names for the dropdown
+var g_admin_name_array = null;
+
+// Array guestbook admin emails for the dropdown
+var g_admin_email_array = null;
+
 // Guestbook admin name and email
 var g_guestbook_admin_name = '';
 var g_guestbook_admin_email = '';
@@ -124,6 +130,8 @@ function initGuestbookAdmin()
 function callbackAllXmlObjectsCreatedForAdmin()
 {
     g_guestbook_data = new GuestbookData();
+
+    setAdminNameEmailDropdownArrays();
 
     createAdminControls();
 
@@ -1076,8 +1084,11 @@ function eventSelectAdminNameDropdown()
     }
     else if (index_case >= 1)
     {
-        var admin_name = GuestStr.getAdminNameDropdownArray()[index_case];
-        var admin_email = GuestStr.getAdminEmailArray()[index_case];
+        // QQQQ var admin_name = GuestStr.getAdminNameDropdownArray()[index_case];
+        // QQQQ var admin_email = GuestStr.getAdminEmailArray()[index_case];
+        var admin_name = g_admin_name_array[index_case];
+        var admin_email = g_admin_email_array[index_case];
+
         debugGuestbookAdmin('eventSelectAdminNameDropdown Admin name = ' + admin_name 
                     + ' email = ' + admin_email);
 
@@ -1417,6 +1428,7 @@ function setControlsForSelectedRecord()
 
 } // setControlsForSelectedRecord
 
+/* QQQQQQQ
 // Sets the concert dopd
 function setControlEditConcertDropdown()
 {
@@ -1475,7 +1487,7 @@ function setControlEditConcertDropdown()
     g_admin_concert_drop_down.setSelectOptionNumber(select_option_number);
 
 } // setControlEditConcertDropdown
-
+QQQQQ */
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////// End Process Event Functions /////////////////////////////////////
@@ -1807,6 +1819,26 @@ function getCheckEditedGuestbookDataPartThree()
 ///////////////////////// Start Set Functions /////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
+// Sets the arrays guestbook admin names and emails for the dropdown 
+function setAdminNameEmailDropdownArrays()
+{
+	g_admin_name_array = [];
+	
+	g_admin_email_array = [];
+	
+	g_admin_name_array[0] = 'Bitte wählen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+	
+	g_admin_email_array[0] = 'Not used .....';
+	
+	var names_emails = g_application_xml.getActiveMemberNameEmailArray();
+	
+	for (var index_name_email= 0; index_name_email < names_emails.length; index_name_email++)
+	{
+		g_admin_name_array[index_name_email + 1] = names_emails[index_name_email].name;
+		g_admin_email_array[index_name_email + 1] = names_emails[index_name_email].email;
+	}
+
+} // setAdminNameEmailDropdownArrays
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////

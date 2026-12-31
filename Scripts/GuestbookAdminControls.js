@@ -53,7 +53,7 @@ var g_admin_forward_three_button = null;
 var g_date_text_box = null;
 
 // The admin concert dropdown control
-var g_admin_concert_drop_down = null;
+//QQ var g_admin_concert_drop_down = null;
 
 // Textbox upload title
 var g_admin_title_text_box = null;
@@ -764,7 +764,9 @@ function createAdminNameDropdown()
 {
     g_admin_name_drop_down = new JazzDropdown('id_admin_name_dropdown', 'id_div_admin_name_dropdown');
 
-    g_admin_name_drop_down.setNameArray(GuestStr.getAdminNameDropdownArray());
+    //QQQ g_admin_name_drop_down.setNameArray(GuestStr.getAdminNameDropdownArray());
+
+    g_admin_name_drop_down.setNameArray(g_admin_name_array);
 
     g_admin_name_drop_down.setOnchangeFunctionName("eventSelectAdminNameDropdown");
 

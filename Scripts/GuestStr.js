@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-20
+// Date: 2026-12-31
 // Author: Gunnar Liden
 
 // File content
@@ -1022,6 +1022,7 @@ class GuestStr
 
     } // titleDropdownAdminName
 
+/*QQQQ
     // Returns the admin name dropdown alternatives
     static getAdminNameDropdownArray()
     {
@@ -1051,6 +1052,7 @@ class GuestStr
         return admin_email_array;
 
     } // getAdminEmailArray
+QQQQ */
 
     // Label for the textbox search record string
     static labelTextBoxSearchRecordString()
