@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2026-12-31
+// Date: 2027-01-01
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -998,7 +998,7 @@ function onInputTextBoxBand()
 // Administrator clicked the information icon. Guestbook manual opens in a new tab
 function clickGuestbookInfo()
 {
-    var file_name = 'https://jazzliveaarau.ch/Tasks/Documents/A0168.pdf';
+    var file_name = 'https://jazzliveaarau.ch/Tasks/Documents/A0207.pdf';
 
     window.open(file_name, '_blank');
 
