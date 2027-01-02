@@ -1,5 +1,5 @@
 // File: GuestbookAdmin.js
-// Date: 2027-01-01
+// Date: 2027-01-02
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -21,7 +21,7 @@ function editRecordSelected(){ return g_active_guestbook_xml_record_number !== n
 function editRecordSetSelectedToFalse()
 {
     g_active_guestbook_xml_record_number = null;
-    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt());
+    // g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt());
     
 } // editRecordSetSelectedToFalse
 
@@ -30,7 +30,7 @@ function editRecordSetSelectedNumber(i_record_number)
 {
     g_active_guestbook_xml_record_number = i_record_number;
 
-    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecord() + i_record_number.toString());
+    //QQQ g_edit_record_button.setCaption(GuestStr.captionButtonEditRecord() + i_record_number.toString());
 
 } // editRecordSetSelectedNumber
 
@@ -135,6 +135,10 @@ function callbackAllXmlObjectsCreatedForAdmin()
 
     createAdminControls();
 
+    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt()); // Actually not used any longer
+
+    hideElementEditRecordButton();
+
     hideElementDivUploadContainerTwo();
 
     // Alternative to instructions with text
@@ -222,17 +226,43 @@ function callbackAllXmlObjectsCreatedForSearch()
 //    The array g_jazz_guests_grid_rec_number_array contains the registration numbers for the guestbook grid records
 // 2. Get the XML record number for the registration number
 //    Call of JazzGuestsXml.getRecordNumberForRegistrationNumber
-// 3. Set the guestbook data from the XML record
+// 3. Set the selected record number for editing g_active_guestbook_xml_record_number
+//    Call of editRecordSetSelectedNumber
+// 4. Set the guestbook data from the XML record
 //    Call of setGuestBookDataFromXml
+// 5. Display the edit record button with the guest header as caption
+//    Call of displaySetEditRecordButton
 function executeForSelectedRecord(i_record_index)
 {
     var register_guest_number = g_jazz_guests_grid_rec_number_array[i_record_index];
 
-    g_active_guestbook_xml_record_number = g_guests_xml.getRecordNumberForRegistrationNumber(register_guest_number);
+    var guest_record_number = g_guests_xml.getRecordNumberForRegistrationNumber(register_guest_number);
+
+    editRecordSetSelectedNumber(guest_record_number);
 
     setGuestBookDataFromXml(g_active_guestbook_xml_record_number);
 
+    displaySetEditRecordButton(guest_record_number);
+
 } // executeForSelectedRecord
+
+// Displays the (forward) edit record button and sets the title as caption
+function displaySetEditRecordButton(i_guest_record_number)
+{
+    displayElementEditRecordButton();
+
+    var guest_header = g_guests_xml.getGuestHeader(i_guest_record_number);
+
+    var n_char_max = 30;
+
+    if (guest_header.length > n_char_max)
+    {
+        guest_header = guest_header.substring(0, n_char_max) + '...';
+    }
+    
+    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecord() + '"' + guest_header + '"');
+
+} // displaySetEditRecordButton
 
 // Set the guestbook data from the XML record for the given record number
 // i_record_number: XML record number for the guestbook entry
@@ -318,8 +348,6 @@ function setGuestBookDataFromXml(i_record_number)
 
      g_guestbook_data.setPublish(guest_publish); // Admin
 
-     editRecordSetSelectedNumber(guest_record_number);
-
      debugGuestbookAdmin(g_guestbook_data);
 
 } // setGuestBookDataFromXml
@@ -348,6 +376,8 @@ function setGuestBookDataFromXml(i_record_number)
 function onInputTextBoxSearchRecord()
 {
     editRecordSetSelectedToFalse();
+
+    hideElementEditRecordButton();
     
     var search_str = g_search_string_text_box.getValue();
 
@@ -777,13 +807,20 @@ function setCurrentMemberValue(i_code_number, i_value)
 } // setCurrentMemberValue
 
 // Actions when input code is equal to random code
+// Do not request the user to klick the faorward button, just blink the button 
 function inputCodeIsEqualToRandomCode()
 {
     if (g_guestbook_data.inputCodeEqualToRandomCode())
     {
         displayElementDivButtonEditRecord();
+
         setBackgroundColorValidElementDivInputCode();
+
         displayElementDivSearchButton();
+
+        var delay = 200; // Set the delay time in milliseconds
+
+        setTimeout(openSearchPageAutomatically, delay)
     }
     else if (g_guestbook_data.allInputCodeAreSet() && !g_guestbook_data.inputCodeEqualToRandomCode())
     {
@@ -796,6 +833,12 @@ function inputCodeIsEqualToRandomCode()
     }
 
 } // inputCodeIsEqualToRandomCode
+
+function openSearchPageAutomatically()
+{
+   onClickOpenSearchRecordButton();
+
+} // openSearchPageAutomatically
 
 // Input of code figure one
 function onInputCodeOne()
@@ -1019,6 +1062,8 @@ function onClickOpenSearchRecordButton()
 
     displayElementDivSearchRecordContainer();
 
+    getElementSearchTextBox().focus();
+
     g_admin_window.toContact();
 
 } // onClickOpenSearchRecordButton
@@ -1182,6 +1227,8 @@ function onClickBackTwoButton()
 {
     displayElementDivSearchRecordContainer();
 
+    getElementSearchTextBox().focus();
+
     hideElementDivUploadContainerTwo();
 
     g_admin_window.backward();
@@ -1305,7 +1352,13 @@ function onClickEditedRecordSaveButton()
 
     displayElementDivSearchRecordContainer();
 
+    g_edit_record_button.setCaption(GuestStr.captionButtonEditRecordPrompt()); // Actually not used any longer
+
+    hideElementEditRecordButton();
+
     g_search_string_text_box.setValue("");
+
+    getElementSearchTextBox().focus();
 
     initSearchXmlObject();
 

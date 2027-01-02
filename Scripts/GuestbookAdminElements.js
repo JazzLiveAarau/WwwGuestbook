@@ -1,5 +1,5 @@
 // File: GuestbookAdminElements.js
-// Date: 2026-11-17
+// Date: 2027-01-02
 // Author: Gunnar Liden
 
 // File content
@@ -610,3 +610,45 @@ function getIdDivJazzGuestsGridListContainer()
     return 'id_div_jazz_guests_grid_list_container';
 
 } // getIdDivJazzGuestsGridListContainer
+
+// Hides the element button edit record
+function hideElementEditRecordButton()
+{
+    getElementEditRecordButton().style.display = 'none';
+
+} // hideElementEditRecordButton
+
+// Displays the element button edit record
+function displayElementEditRecordButton()
+{
+    getElementEditRecordButton().style.display = 'block';
+
+} // displayElementEditRecordButton
+
+// Returns the element button edit record
+function getElementEditRecordButton()
+{
+    return document.getElementById(getIdEditRecordButton());
+
+} // getElementEditRecordButton
+
+// Returns the identity of the element button edit record
+function getIdEditRecordButton()
+{
+    return 'id_admin_button_edit';
+
+} // getIdEditRecordButton
+
+// Returns the textbox element search string
+function getElementSearchTextBox()
+{
+    return document.getElementById(getIdSearchTextBox());
+
+} // getElementSearchTextBox
+
+// Returns the identity of the textbox element search string
+function getIdSearchTextBox()
+{
+    return 'id_string_search_record';
+
+} // getIdSearchTextBox

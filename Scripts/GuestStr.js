@@ -1,5 +1,5 @@
 // File: GuestStr.js
-// Date: 2026-12-31
+// Date: 2027-01-02
 // Author: Gunnar Liden
 
 // File content
@@ -1101,7 +1101,7 @@ QQQQ */
     // Caption for the button edit record
     static captionButtonEditRecord()
     {
-        return 'Editiere Beitrag Nummer ';
+        return 'Editiere:&nbsp;&nbsp;';
 
     } // captionButtonEditRecord
 

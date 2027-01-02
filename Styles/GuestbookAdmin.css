@@ -1,5 +1,5 @@
 /* 
-File: GuestbookAdmin.css Date: 2026-12-21
+File: GuestbookAdmin.css Date: 2027-01-02
 
 Author: Gunnar Liden
 
@@ -248,6 +248,7 @@ button
 {
     /* border: solid 1px yellow; */
     margin-top: 5px;
+    min-height: 50px;
     clear: both;    
 }
 
